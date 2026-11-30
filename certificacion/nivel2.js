@@ -21,7 +21,7 @@ window.CERT_LECTURAS[2] = {
       <li><b>Lo hacemos juntos.</b> Tú tocas o cantas y él te sigue, o tú haces la mitad y él la otra mitad. En línea no se toca a la vez: es la regla del retraso del nivel 1.</li>
       <li><b>Lo haces tú solo.</b> Tú te callas y lo miras. Recién aquí sabes si lo aprendió.</li>
     </ol>
-    <p>El error más común es saltarse el segundo momento: explicar y enseguida pedir «ahora tú». El alumno se queda solo antes de tiempo, falla, y cree que el problema es él.</p>
+    <p>Es fácil saltarse el segundo momento: explicar y enseguida pedir «ahora tú». Entonces el alumno se queda solo antes de tiempo, falla, y cree que el problema es él.</p>
     <h3>Ayuda lo justo, y después suéltalo</h3>
     <p>Lev Vygotsky observó que entre lo que una persona hace sola y lo que todavía no puede hacer hay una zona en el medio: lo que logra con ayuda. Ahí es donde se aprende. Wood, Bruner y Ross le pusieron nombre a esa ayuda: andamiaje. Es como el andamio de una casa en construcción, que sostiene mientras hace falta y después se quita.</p>
     <p>En la clase, el andamio puede ser cantar los nombres de las notas para que él te siga, señalar la nota en la pantalla compartida, marcar tú el pulso o tocar primero para que él repita.</p>

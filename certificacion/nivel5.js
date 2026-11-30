@@ -6,7 +6,7 @@ window.CERT_LECTURAS[5] = {
   educador: { titulo: 'Corregir sin apagar', minutos: 8, html: `
     <p>Corregir es parte de enseñar. El problema nunca es corregir: es <b>cómo</b>. Una corrección puede dejar al alumno con ganas de intentarlo otra vez, o puede apagarlo. En este nivel aprendes a hacer lo primero.</p>
     <p>Cualquier app le dice al alumno que se equivocó de nota. Lo que ninguna hace es estar a su lado cuando se frustra, mirarlo con cariño y decirle «probemos de otra manera». Eso te toca a ti: ser su compañero, no su juez.</p>
-    <div class="clave">El maestro que llega con cara agria «para que quede claro que manda» no consigue respeto. Consigue que el alumno se vaya.</div>
+    <div class="clave">Llegar con la cara agria «para que quede claro quién manda» no consigue respeto. Consigue que el alumno se vaya.</div>
 
     <h3>1. Primero te calmas tú</h3>
     <p>Un niño pequeño todavía no sabe calmarse solo. Toma prestada la calma del adulto que lo acompaña. Un adulto que empieza, nervioso y con vergüenza, hace lo mismo: te mira para saber si lo que pasó es grave.</p>

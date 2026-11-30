@@ -31,7 +31,7 @@ window.CERT_LECTURAS[1] = {
     </ol>
     <p>Con los más pequeños, además, <b>responde a lo que él te muestra</b>: mira lo que mira, ponle nombre («eso es un sol»), espera su turno y recién entonces sigue. Habla con frases cortas, diciendo qué hacer («los dedos redonditos») y no solo qué no hacer.</p>
     <h3>Una clase no es una hora de tocar</h3>
-    <p>Muchos músicos creen que la mejor clase es la que tiene al alumno tocando todo el tiempo. Una maestra, por ejemplo, daba media hora de ejercicios y después media hora de la canción de la niña: una hora seguida con el instrumento. Parece una clase bien aprovechada, pero no lo es, por tres razones:</p>
+    <p>Es fácil pensar que la mejor clase es la que tiene al alumno tocando todo el tiempo: media hora de ejercicios y después media hora de su canción, una hora seguida con el instrumento. Parece una clase bien aprovechada, pero no lo es, por tres razones:</p>
     <ol>
       <li><b>El cuerpo se cansa.</b> El violín se sostiene con el brazo izquierdo levantado, y el arco con el derecho. En pocos minutos se tensan el cuello, los hombros y las manos. En el piano se cansan los antebrazos y la espalda. Un cuerpo cansado toca con tensión, y la tensión que se repite clase tras clase es la puerta de las molestias y las lesiones de los músicos.</li>
       <li><b>La práctica rinde cada vez menos.</b> La atención baja minuto a minuto. Llega un momento en que el alumno sigue repitiendo, pero ya no corrige: está practicando sus errores. Ericsson y sus colegas observaron que incluso los músicos de élite practican en sesiones de alrededor de una hora, con descansos, porque la práctica con atención completa agota.</li>
@@ -70,7 +70,7 @@ window.CERT_LECTURAS[1] = {
       <li><b>Instrumento, segundo bloque (6 a 8 min).</b></li>
       <li><b>Cierre (2 min).</b></li>
     </ol>
-    <p>Cerca de la mitad de la clase es con el instrumento, y casi todo ese tiempo es para su canción: tocar canciones sigue siendo lo segundo más importante, después de la experiencia. Lo que cambia es que se toca en dos bloques, con la cabeza fresca. Ningún bloque de tocar pasa de 15 minutos seguidos en una clase de 60, ni de 10 en una de 30.</p>
+    <p>Cerca de la mitad de la clase es con el instrumento, y casi todo ese tiempo es para su canción, porque tocar canciones es lo segundo más importante, después de la experiencia. Se toca en dos bloques, con la cabeza fresca. Ningún bloque de tocar pasa de 15 minutos seguidos en una clase de 60, ni de 10 en una de 30.</p>
     <p>Los minutos son una guía, no un reloj. Si el alumno se cansa o se frustra, el bloque se corta antes. Y si algo está saliendo muy bien, se cierra en lo alto, cuando todavía quiere más.</p>
     <p><b>La clase no se va en afinar.</b> Si se fue toda la clase en afinar el violín, el alumno no tocó. Se afina rápido, o antes de la clase.</p>
     <p>Al terminar te toca un minuto a ti: anotas en su cuaderno qué trabajaron, lo que te contó de su vida y qué vas a preparar para la próxima clase.</p>
@@ -106,7 +106,7 @@ window.CERT_LECTURAS[1] = {
     <p><b>Un ejemplo, después de las líneas y los espacios:</b> «Ahora que ya sabes las líneas y los espacios, escoge tres stickers de animalitos. Yo pongo notas en el pentagrama y tú me dices su nombre, rápido. Si te demoras o te equivocas, muere un sticker y lo tachas». El alumno va a hacer todo lo posible por salvar a sus animalitos.</p>
     <div class="fotos"><figure><img src="/certificacion/img/clase-juego-stickers.webp" alt="Pizarrón con un pentagrama lleno de notas de colores y, arriba, tres stickers de caritas: dos tachados y uno que se salvó" width="900" height="598" loading="lazy"><figcaption>El juego de los stickers: dos tachados y uno salvado.</figcaption></figure></div>
     <p>Recordar algo a propósito lo fija mucho más que volver a escucharlo. Se llama el efecto de la evocación, y es uno de los hallazgos más sólidos de la psicología del aprendizaje. El juego convierte ese esfuerzo en algo que el alumno quiere hacer.</p>
-    <div class="clave">Cualquier explicación se puede convertir en un juego. Si una explicación tuya no se puede convertir en juego, revísala: casi siempre está mal planteada.</div>
+    <div class="clave">Cualquier explicación se puede convertir en un juego. Si una explicación no se puede convertir en juego, es señal de que hay que plantearla de otra manera.</div>
     <h3>El ritmo, lo que más les gusta</h3>
     <ul>
       <li><b>Ritmos para palmear.</b> Escribe en el pizarrón un ritmo con las figuras que ya conoce (ta, ti-ti, sh) y deja que lo palmee, o que lo toque en una sola nota de su instrumento. Según su nivel, cada ritmo es un poco más difícil que el anterior.</li>
