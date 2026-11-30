@@ -100,6 +100,11 @@
   .lectura li { margin-bottom: .4em; }
   .lectura .clave { border-left: 4px solid var(--acento); background: var(--acento-suave); padding: 12px 14px; border-radius: 0 12px 12px 0; margin: 1em 0; font-weight: 600; }
   .lectura .fuente { font-size: .8rem; color: var(--tinta-2); }
+  /* 30-nov-2026: los pizarrones de ejemplo de la dueña («La clase por bloques», nivel 1) */
+  .lectura .fotos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin: 1em 0 1.2em; }
+  .lectura figure { margin: 0; }
+  .lectura figure img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--linea); background: #fff; }
+  .lectura figcaption { font-size: .82rem; color: var(--tinta-2); margin-top: 6px; }
   .lectura kbd { font: inherit; font-weight: 700; background: var(--superficie-2); padding: 1px 6px; border-radius: 6px; }
 
   /* el libro */
@@ -206,7 +211,7 @@ window.CERT_LECTURAS = window.CERT_LECTURAS || {};
 const PROGRAMA = [
   { nombre: 'Conectar', libro: 'Pulso', horas: 2.5,
     logro: 'Aprendes a recibir a un alumno y a dar una clase por videollamada en la que toca y sale contento.',
-    puedes: ['Dar una primera clase en la que el alumno toca desde el primer día.', 'Preparar tu aula en línea: el sonido, la cámara y la regla del retraso.', 'Poner el nombre de las notas en una partitura con MuseScore 4 y sacarla en PDF.', 'Explicar un tema del libro en un pizarrón de Miro, como para un niño.'] },
+    puedes: ['Dar una primera clase en la que el alumno toca desde el primer día.', 'Armar una clase de 30 o 60 minutos por bloques: el instrumento con pausas, el pizarrón, un juego y el ritmo.','Preparar tu aula en línea: el sonido, la cámara y la regla del retraso.', 'Poner el nombre de las notas en una partitura con MuseScore 4 y sacarla en PDF.', 'Explicar un tema del libro en un pizarrón de Miro, como para un niño.'] },
   { nombre: 'Pasos pequeños', libro: 'Primeras lecturas', horas: 2.5,
     logro: 'Aprendes a enseñar cualquier tema en pasos pequeños y a simplificar una canción.',
     puedes: ['Enseñar algo nuevo en tres momentos: lo muestras, lo hacen juntos y lo hace solo.', 'Comprobar que entendió sin preguntarle «¿entendiste?».', 'Simplificar una canción en MuseScore 4 y entregarla en PDF y MP3.', 'Usar en la clase el piano o el violín virtual, y el bosque.'] },

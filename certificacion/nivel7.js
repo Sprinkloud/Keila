@@ -6,7 +6,7 @@ window.CERT_LECTURAS = window.CERT_LECTURAS || {};
 window.CERT_LECTURAS[7] = {
   educador: { titulo: 'Enseñar a enseñar: los papás y el maestro que no se puede reemplazar', minutos: 10, html: `
     <p>Llegaste al último nivel. Hasta aquí aprendiste a enseñarle a tu alumno. Ahora viene la idea más grande del club: <b>enseñar a enseñar</b>.</p>
-    <h3>El alumno pasa contigo una hora. Con su familia, toda la semana</h3>
+    <h3>El alumno pasa contigo una clase. Con su familia, toda la semana</h3>
     <p>Haz la cuenta. Tú ves a tu alumno una vez por semana. El resto de los días, la música ocurre o no ocurre en su casa. Por eso un maestro Sprinkloud no trabaja solo con el niño: trabaja también con quien lo acompaña.</p>
     <p>Muchos papás quieren ayudar y no saben cómo. No es falta de ganas: nadie les enseñó qué hacer ni cómo hacerlo. Algunos creen que, como no saben música, no pueden aportar nada. Otros ayudan como los ayudaron a ellos: vigilando y regañando.</p>
     <div class="clave">Nuestro trabajo es devolverles a los papás su papel de primeros maestros. No hay maestro más poderoso que mamá o papá cantando y aprendiendo junto a su hijo.</div>

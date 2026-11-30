@@ -54,7 +54,7 @@ window.CERT_LECTURAS[4] = {
       <li><b>Recordar sin mirar.</b> Sacar algo de la memoria lo fija mejor que volver a leerlo. «Antes de abrir la partitura, intenta tocar el comienzo de memoria. Después mira y corrige.»</li>
       <li><b>Repartir la práctica.</b> Diez minutos en cinco días distintos rinden más que cincuenta minutos el día antes de la clase.</li>
     </ul>
-    <p>Por eso una buena tarea es <b>una sola</b>, es <b>corta</b> y dice exactamente qué hacer: «Los compases 5 a 8, tres veces lento, cada día. Primero de memoria y después mirando». Una tarea así se puede cumplir. Y cumplirla es otra forma de sentirse capaz.</p>
+    <p>Por eso una buena tarea es <b>una sola</b>, es <b>corta</b> y dice exactamente qué hacer: «Los compases 5 a 8, cada día: escúchalos en tu MP3, tócalos tres veces lento (primero de memoria y después mirando) y escúchalos otra vez para comparar». Escuchar va siempre, porque es el principio del método (nivel 1). Una tarea así se puede cumplir. Y cumplirla es otra forma de sentirse capaz.</p>
 
     <h3>Cómo sí y cómo no</h3>
     <ul>

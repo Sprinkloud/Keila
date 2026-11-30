@@ -3,7 +3,7 @@
    aquí, hay que revisar que las preguntas sigan saliendo de este texto (node pruebas/revisar_banco.js 1). */
 window.CERT_LECTURAS = window.CERT_LECTURAS || {};
 window.CERT_LECTURAS[1] = {
-  educador: { titulo: 'La conexión va antes que el contenido', minutos: 8, html: `
+  educador: { titulo: 'La conexión va antes que el contenido', minutos: 17, html: `
     <p>Tú ya eres músico. Pero saber algo y saber enseñarlo son dos cosas distintas. Esta certificación es para lo segundo: convertir a un músico en un educador, a la manera de Sprinkloud.</p>
     <h3>Para qué existe Sprinkloud</h3>
     <p>El club nació con una misión: <b>apoyar a los papás en la educación de sus hijos para esta nueva era, y demostrarle a cada adulto que nunca es tarde para aprender</b>.</p>
@@ -30,33 +30,109 @@ window.CERT_LECTURAS[1] = {
       <li><b>Con cariño,</b> y con los papás cerca.</li>
     </ol>
     <p>Con los más pequeños, además, <b>responde a lo que él te muestra</b>: mira lo que mira, ponle nombre («eso es un sol»), espera su turno y recién entonces sigue. Habla con frases cortas, diciendo qué hacer («los dedos redonditos») y no solo qué no hacer.</p>
-    <h3>La forma de una clase Sprinkloud</h3>
-    <p>El orden de lo que importa se ve en el reloj. Una clase de una hora tiene cinco momentos. En una de media hora son los mismos, más cortos:</p>
+    <h3>Una clase no es una hora de tocar</h3>
+    <p>Muchos músicos creen que la mejor clase es la que tiene al alumno tocando todo el tiempo. Una maestra, por ejemplo, daba media hora de ejercicios y después media hora de la canción de la niña: una hora seguida con el instrumento. Parece una clase bien aprovechada, pero no lo es, por tres razones:</p>
     <ol>
-      <li><b>Llegada (unos 3 minutos).</b> El saludo por su nombre, una pregunta sobre su día y el instrumento listo.</li>
-      <li><b>Algo que ya le sale (unos 5 minutos).</b> Empieza tocando lo que ya puede. Así arranca ganando.</li>
-      <li><b>Su canción (la mayor parte de la clase).</b> Un solo paso nuevo, pequeño, en la canción que está aprendiendo.</li>
-      <li><b>La teoría de su libro (unos 10 minutos).</b> La lección en la que va, con su app. Corta: la teoría va tercera.</li>
-      <li><b>Cierre (unos 5 minutos).</b> Le dices una cosa concreta que hoy logró, y se lleva una sola meta pequeña para la semana.</li>
+      <li><b>El cuerpo se cansa.</b> El violín se sostiene con el brazo izquierdo levantado, y el arco con el derecho. En pocos minutos se tensan el cuello, los hombros y las manos. En el piano se cansan los antebrazos y la espalda. Un cuerpo cansado toca con tensión, y la tensión que se repite clase tras clase es la puerta de las molestias y las lesiones de los músicos.</li>
+      <li><b>La práctica rinde cada vez menos.</b> La atención baja minuto a minuto. Llega un momento en que el alumno sigue repitiendo, pero ya no corrige: está practicando sus errores. Ericsson y sus colegas observaron que incluso los músicos de élite practican en sesiones de alrededor de una hora, con descansos, porque la práctica con atención completa agota.</li>
+      <li><b>No queda tiempo para lo demás.</b> Si todo es tocar, no hay tiempo para entender el tema de su libro, para jugar ni para conocer a la persona. Y eso es justamente lo que hace que vuelva.</li>
     </ol>
-    <p>Al terminar te toca un minuto a ti: anotas en su cuaderno qué trabajaron y qué vas a preparar para la próxima clase.</p>
-    <p><b>Una clase es para tocar.</b> Si se fue toda la clase en afinar el violín, el alumno no tocó. Se afina rápido, o antes, y la clase es para hacer música.</p>
-    <p><b>Metas pequeñas.</b> Así se avanza en Sprinkloud: una sola cosa concreta que se puede lograr en una o dos semanas. Una a la vez. Cuando sale, viene la siguiente.</p>
+    <div class="clave">Una clase Sprinkloud alterna un bloque con el instrumento y un bloque sin él. La pausa no es tiempo perdido: es parte del método.</div>
+    <h3>El principio del método: escuchar</h3>
+    <p>Esto no es una recomendación: es el principio del método Sprinkloud. <b>El alumno escucha todo el tiempo lo que está tocando y lo que va a tocar.</b></p>
+    <p>Muchas veces el alumno toca y toca, tan concentrado en las teclas o en los dedos que ya no oye lo que suena. Repite sin saber si se parece a la canción, no nota sus errores y se frustra: siente que trabaja mucho y no avanza.</p>
+    <p>Por eso, con el instrumento, el alumno practica un pedazo y se hace una pausa para escuchar cómo tiene que sonar ese pedazo. Puede sonar desde cualquiera de estas fuentes:</p>
+    <ul>
+      <li>el MP3 de su partitura, o la partitura sonando en MuseScore;</li>
+      <li>tú, tocando ese pedazo;</li>
+      <li>la grabación original, en YouTube o donde esté.</li>
+    </ul>
+    <p>Lo mismo se repite durante todo el bloque: escuchar el pedazo, tocarlo, volver a escucharlo y compararlo con lo que tocó. Con cada pausa, su cerebro conecta lo que hacen sus manos con cómo debería sonar. De ahí sale el logro: el día en que lo toca y suena igual que la grabación, lo reconoce él solo.</p>
+    <div class="clave">Escuchar no es un descanso entre intentos: es la mitad del trabajo. Un bloque con el instrumento sin pausas para escuchar no es una clase Sprinkloud.</div>
+    <p>Es la misma idea del método de la lengua materna que viste arriba: primero se escucha, y mucho. Para que el audio llegue bien por la videollamada, compártelo con el sonido de la pestaña, como explica la lectura de herramientas.</p>
+    <h3>La clase por bloques</h3>
+    <p>El tiempo con el instrumento se reparte en dos bloques cortos. Entre los dos hay actividades que descansan el cuerpo y trabajan la cabeza: el pizarrón, un juego, el ritmo y la conversación.</p>
+    <p><b>Una clase de 60 minutos:</b></p>
+    <ol>
+      <li><b>Llegada (3 a 5 min).</b> El saludo por su nombre, con una sonrisa, y una pregunta sobre su día o sobre algo que te contó (más abajo, en «Conocer a la persona»).</li>
+      <li><b>Instrumento, primer bloque (12 a 15 min).</b> Empieza con algo que ya le sale, para arrancar ganando. Después, el paso nuevo de su canción, con una de las formas de practicar y con pausas para escuchar cada pedazo.</li>
+      <li><b>Pizarrón (8 a 10 min).</b> El tema de su libro, explicado con dibujos. El alumno dibuja contigo en su cuaderno.</li>
+      <li><b>Juego (5 a 8 min).</b> Lo que acaba de entender, convertido en un juego.</li>
+      <li><b>Instrumento, segundo bloque (12 a 15 min).</b> De vuelta a su canción, con otra forma de practicar, y otra vez escuchando antes y después de tocar.</li>
+      <li><b>Ritmo (5 a 7 min).</b> Ritmos para palmear o un dictado rítmico.</li>
+      <li><b>Cierre (3 a 5 min).</b> Una cosa concreta que hoy logró y una sola meta pequeña para la semana.</li>
+    </ol>
+    <p><b>Una clase de 30 minutos:</b></p>
+    <ol>
+      <li><b>Llegada (2 min).</b></li>
+      <li><b>Instrumento, primer bloque (8 a 10 min).</b></li>
+      <li><b>Pizarrón y juego (8 a 10 min).</b> Una explicación corta y un juego de 3 o 4 minutos. Una clase sí y otra no, el juego es de ritmo: palmear o un dictado rítmico.</li>
+      <li><b>Instrumento, segundo bloque (6 a 8 min).</b></li>
+      <li><b>Cierre (2 min).</b></li>
+    </ol>
+    <p>Cerca de la mitad de la clase es con el instrumento, y casi todo ese tiempo es para su canción: tocar canciones sigue siendo lo segundo más importante, después de la experiencia. Lo que cambia es que se toca en dos bloques, con la cabeza fresca. Ningún bloque de tocar pasa de 15 minutos seguidos en una clase de 60, ni de 10 en una de 30.</p>
+    <p>Los minutos son una guía, no un reloj. Si el alumno se cansa o se frustra, el bloque se corta antes. Y si algo está saliendo muy bien, se cierra en lo alto, cuando todavía quiere más.</p>
+    <p><b>La clase no se va en afinar.</b> Si se fue toda la clase en afinar el violín, el alumno no tocó. Se afina rápido, o antes de la clase.</p>
+    <p>Al terminar te toca un minuto a ti: anotas en su cuaderno qué trabajaron, lo que te contó de su vida y qué vas a preparar para la próxima clase.</p>
+    <h3>Las formas de practicar: la misma canción, de varias maneras</h3>
+    <p>Repetir la canción entera de principio a fin, una vez tras otra, es la forma menos eficiente de practicar: se repiten los mismos errores y el alumno se frustra. Cada forma de practicar aísla una sola dificultad, para que el alumno la resuelva y sienta un logro. Y en todas, primero se escucha el pedazo y después se toca.</p>
+    <p><b>En el piano:</b></p>
+    <ol>
+      <li><b>La mano derecha sola:</b> la melodía, con sus notas y su ritmo.</li>
+      <li><b>La mano izquierda sola:</b> el acompañamiento.</li>
+      <li><b>Las manos juntas, con la izquierda en una sola nota.</b> En vez de todas sus notas, la izquierda repite la primera nota de cada acorde, en el ritmo del acompañamiento. Si el acompañamiento es do-mi-sol, fa-la-do, el alumno toca do-do-do, fa-fa-fa. Así su atención está en una sola cosa: caer a tiempo con las dos manos.</li>
+      <li><b>Las manos juntas, completas.</b> Cuando ya coordina, recién pone las notas reales de la mano izquierda.</li>
+    </ol>
+    <p>Una ayuda para ver: en la partitura o en el pizarrón, encierra o une con una línea las notas que suenan a la vez en las dos manos. Así el alumno ve dónde se encuentran las manos antes de tocar.</p>
+    <div class="fotos"><figure><img src="/certificacion/img/clase-manos-juntas-pedal.webp" alt="Una partitura de piano con las notas de las dos manos que suenan a la vez encerradas en óvalos verdes" width="452" height="335" loading="lazy"><figcaption>Lo que suena a la vez, encerrado.</figcaption></figure><figure><img src="/certificacion/img/clase-manos-juntas-lineas.webp" alt="Una partitura de piano con líneas verdes que unen cada nota de la mano derecha con la nota de la izquierda que suena con ella" width="900" height="581" loading="lazy"><figcaption>Lo que suena a la vez, unido con una línea.</figcaption></figure></div>
+    <p><b>En el violín:</b></p>
+    <ol>
+      <li><b>La escala en pizzicato.</b> Sin arco, pulsando la cuerda con el dedo, el alumno aprende dónde va cada dedo sin pensar todavía en el arco.</li>
+      <li><b>La canción en pizzicato,</b> respetando los tiempos. Ya sabe dónde van los dedos; ahora los pone a tiempo.</li>
+      <li><b>La canción con arco.</b> Solo cuando la mano izquierda está segura se suma la mano derecha.</li>
+    </ol>
+    <p>Es el mismo principio en los dos instrumentos: primero una cosa, después la otra y al final las dos juntas. Cada escalón se logra, y el alumno avanza de logro en logro en vez de caer en la frustración.</p>
+    <h3>El pizarrón: el alumno dibuja contigo</h3>
+    <p>El tema de su libro se explica en el pizarrón de Miro, compartido en la videollamada, y nunca es un monólogo: el alumno participa todo el tiempo.</p>
+    <ul>
+      <li><b>Él dibuja lo que tú dibujas.</b> Con un cuaderno y un lápiz, copia lo que vas haciendo: el pentagrama, las figuras, un intervalo. Al final te muestra su cuaderno a la cámara. Dibujar obliga a mirar con atención y deja un recuerdo más firme que solo escuchar: es lo que la investigación llama el efecto del dibujo.</li>
+      <li><b>Siempre dibujos, nunca dictados.</b> Nada de dictarle tres hojas de definiciones. Una imagen grande y pocas palabras, que él construye contigo.</li>
+      <li><b>Pregunta mientras dibujas:</b> «¿dónde pongo la siguiente?», «¿cuánto dura esta?», «¿cuál está más arriba?». Que responda haciendo.</li>
+      <li><b>Usa las imágenes de su libro,</b> como la pizza de las figuras, para que el pizarrón y el libro digan lo mismo.</li>
+    </ul>
+    <div class="fotos"><figure><img src="/certificacion/img/clase-figuras-y-tiempos.webp" alt="Pizarrón con la redonda, la blanca, la negra, las corcheas y las semicorcheas, sus silencios, cuántos tiempos dura cada una y dos pizzas partidas" width="900" height="611" loading="lazy"><figcaption>Las figuras, sus silencios y sus tiempos, con la pizza.</figcaption></figure><figure><img src="/certificacion/img/clase-lineas-y-espacios.webp" alt="Pizarrón con un pentagrama de líneas amarillas y un dibujo pequeño junto a cada nota para recordar su lugar" width="900" height="550" loading="lazy"><figcaption>Las líneas y los espacios, con un dibujo para cada nota.</figcaption></figure><figure><img src="/certificacion/img/clase-armonizacion-do.webp" alt="Pizarrón con los siete acordes de Do mayor apilados sobre cada nota de la escala y sus nombres: C, Dm, Em, F, G, Am, B disminuido y C" width="797" height="543" loading="lazy"><figcaption>Los acordes de Do mayor, uno sobre cada nota.</figcaption></figure></div>
+    <h3>Toda explicación termina en un juego</h3>
+    <p>Después de explicar, se juega con lo que se acaba de aprender. El juego comprueba que entendió, sin preguntar «¿entendiste?», y lo hace practicar sin que se sienta como práctica.</p>
+    <p><b>Un ejemplo, después de las líneas y los espacios:</b> «Ahora que ya sabes las líneas y los espacios, escoge tres stickers de animalitos. Yo pongo notas en el pentagrama y tú me dices su nombre, rápido. Si te demoras o te equivocas, muere un sticker y lo tachas». El alumno va a hacer todo lo posible por salvar a sus animalitos.</p>
+    <div class="fotos"><figure><img src="/certificacion/img/clase-juego-stickers.webp" alt="Pizarrón con un pentagrama lleno de notas de colores y, arriba, tres stickers de caritas: dos tachados y uno que se salvó" width="900" height="598" loading="lazy"><figcaption>El juego de los stickers: dos tachados y uno salvado.</figcaption></figure></div>
+    <p>Recordar algo a propósito lo fija mucho más que volver a escucharlo. Se llama el efecto de la evocación, y es uno de los hallazgos más sólidos de la psicología del aprendizaje. El juego convierte ese esfuerzo en algo que el alumno quiere hacer.</p>
+    <div class="clave">Cualquier explicación se puede convertir en un juego. Si una explicación tuya no se puede convertir en juego, revísala: casi siempre está mal planteada.</div>
+    <h3>El ritmo, lo que más les gusta</h3>
+    <ul>
+      <li><b>Ritmos para palmear.</b> Escribe en el pizarrón un ritmo con las figuras que ya conoce (ta, ti-ti, sh) y deja que lo palmee, o que lo toque en una sola nota de su instrumento. Según su nivel, cada ritmo es un poco más difícil que el anterior.</li>
+      <li><b>Dictado rítmico.</b> Tú palmeas o tocas un ritmo corto, y él lo escribe con figuras en su cuaderno. Después lo comparan en el pizarrón.</li>
+      <li><b>Siempre por turnos:</b> primero tú y después él, nunca a la vez. Es la regla del retraso de la lectura de herramientas.</li>
+    </ul>
+    <h3>Conocer a la persona, clase a clase</h3>
+    <p>Entre juego y juego hay espacio para conversar. Qué deporte practica, de qué le gusta hablar, cómo se llama su mascota, qué hizo el fin de semana. Esos minutos no le quitan tiempo a la música: son los que hacen que quiera volver.</p>
+    <p>Anótalo en su cuaderno y pregúntale en la clase siguiente: «¿Cómo está Félix, tu perro?», «¿Jugaste el campeonato del sábado?». Cuando el alumno descubre que te acuerdas de su vida, entiende sin que se lo digas que te importa él, y no solo la música.</p>
+    <h3>Tu voz y tu cara también enseñan</h3>
+    <p>Una voz neutra y plana apaga la clase, aunque todo lo que digas sea correcto. La voz del educador es cálida y llena de emoción: cambia de volumen, de velocidad y de tono, se sorprende, celebra y hace suspenso. Con los más pequeños, la clase tiene que parecer un cuento: imágenes, personajes y una voz que juega.</p>
+    <ul>
+      <li><b>Celebra cada logro</b> con una sonrisa, un aplauso y una felicitación concreta.</li>
+      <li><b>Sé un poco dramático.</b> «¡Uy, se nos muere el último sticker!», «¡Lo lograste a la primera!». Un educador expresivo hace que la clase sea emocionante.</li>
+      <li><b>Nunca la cara seria «para que sepa quién manda».</b> El alumno no aprende mejor con miedo: se aleja, y termina por irse.</li>
+      <li><b>Con los adultos también.</b> La dulzura y el carisma no son solo para niños. Un adulto que empieza siente vergüenza; necesita cercanía, confianza y una prueba de que sí puede («esto que te sale hoy no te salía la semana pasada»).</li>
+    </ul>
+    <p>Los estudios sobre el entusiasmo del maestro lo confirman: con un maestro entusiasta, los alumnos se interesan más por lo que aprenden y se esfuerzan más.</p>
     <h3>La primera clase con un alumno nuevo</h3>
     <p>La primera clase decide si habrá una segunda. Tu meta ese día es una sola: que toque algo y que se vaya con ganas de volver.</p>
     <ul>
-      <li><b>Conócelo antes de enseñarle:</b> qué música le gusta, qué canción sueña con tocar, por qué quiso empezar. Anótalo en su cuaderno: de ahí sale su primera canción.</li>
+      <li><b>Conócelo antes de enseñarle:</b> qué música le gusta, qué escucha en su casa, por qué quiso empezar. Anótalo en su cuaderno: con eso eliges las 2 o 3 canciones que le vas a ofrecer para que escoja una (lo ves en el nivel 4).</li>
       <li><b>Que toque hoy,</b> aunque sean tres notas. Nadie debería salir de su primera clase sin haber hecho música.</li>
       <li><b>Sin exámenes ni teoría larga.</b> Su nivel de teoría lo ubica la prueba de nivel de la app; cómo toca, lo vas a ver tocando.</li>
       <li><b>Con un niño, saluda también a quien lo acompaña.</b> Mamá o papá son tus aliados desde el primer día.</li>
       <li><b>Deja listo el encuadre:</b> que se vean sus manos y que el sonido llegue bien. Cómo se hace está en la lectura de herramientas de este nivel.</li>
-    </ul>
-    <h3>Cómo se ve en una clase</h3>
-    <ul>
-      <li><b>El saludo:</b> por su nombre, con una sonrisa, y una pregunta sobre su día. Así sabe que te importa él, no solo la música.</li>
-      <li><b>La voz y la cara:</b> alegres y en calma. Con los más pequeños, la clase tiene que parecer un cuento: imágenes, personajes, la voz que juega.</li>
-      <li><b>Nunca la cara seria «para que sepa quién manda»:</b> el alumno no aprende mejor con miedo. Se aleja, y termina por irse.</li>
-      <li><b>Con los adultos también:</b> la dulzura y el carisma no son solo para niños. Un adulto que empieza siente vergüenza; necesita cercanía, confianza y una prueba de que sí puede («esto que te sale hoy no te salía la semana pasada»).</li>
     </ul>
     <h3>Cuando algo sale mal</h3>
     <ul>
@@ -76,9 +152,12 @@ window.CERT_LECTURAS[1] = {
       <li><b>El saludo.</b> Empieza cada clase con el nombre del alumno, una sonrisa y una pregunta sobre su día.</li>
       <li><b>Empieza ganando.</b> Lo primero que toque en la clase, que sea algo que ya le sale.</li>
       <li><b>Una cosa que logró.</b> Cierra cada clase diciéndole una cosa concreta que hoy le salió.</li>
+      <li><b>Escuchar, tocar, escuchar.</b> En cada bloque con el instrumento, haz sonar el pedazo antes de que lo toque y otra vez después, para que lo compare.</li>
+      <li><b>Tu clase por bloques.</b> Antes de cada clase, escribe sus bloques con los minutos, y qué forma de practicar y qué juego vas a usar.</li>
+      <li><b>Lo que te contó.</b> Anota una cosa de su vida y pregúntasela en la clase siguiente.</li>
     </ul>
-    <p>Si todavía no tienes alumnos, hazlo con alguien de tu casa: enséñale cinco minutos de algo y sigue los cinco momentos.</p>
-    <p class="fuente">Davidson, Moore, Sloboda y Howe (1998), sobre los maestros de jóvenes instrumentistas. Rita Pierson, «Every kid needs a champion» (2013). Shinichi Suzuki, «Educados con amor». Centro para el Niño en Desarrollo de Harvard, «servir y devolver». La misión y la forma de la clase son del Club musical Sprinkloud.</p>` },
+    <p>Si todavía no tienes alumnos, hazlo con alguien de tu casa: arma una clase de 30 minutos por bloques, con un pizarrón y un juego.</p>
+    <p class="fuente">Davidson, Moore, Sloboda y Howe (1998), sobre los maestros de jóvenes instrumentistas. Rita Pierson, «Every kid needs a champion» (2013). Shinichi Suzuki, «Educados con amor». Centro para el Niño en Desarrollo de Harvard, «servir y devolver». Ericsson, Krampe y Tesch-Römer (1993), sobre la práctica deliberada. Wammes, Meade y Fernandes (2016), el efecto del dibujo. Roediger y Karpicke (2006), el efecto de la evocación. Keller, Hoy, Goetz y Frenzel (2016), sobre el entusiasmo del maestro. La misión, la clase por bloques y sus formas de practicar son del Club musical Sprinkloud; los pizarrones son de Keila.</p>` },
   herramientas: { titulo: 'Tu aula en línea, tu panel y MuseScore 4', minutos: 6, html: `
     <p>Todas las clases del club son en vivo, por videollamada de Google Meet. Tu aula es una pantalla, y tres cosas deciden si la clase funciona: que el instrumento se oiga, que las manos se vean y que los dos sepan de quién es el turno.</p>
     <h3>El sonido: apaga la cancelación de ruido</h3>

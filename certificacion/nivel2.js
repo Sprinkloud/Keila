@@ -32,7 +32,7 @@ window.CERT_LECTURAS[2] = {
     <p>Por eso los libros del club usan imágenes que se pueden imaginar: el gusanito sobre el alambre y el pajarito entre dos alambres, o la pizza entera que dura un pulso. Úsalas tal cual. Ya están pensadas para ir de lo que se ve a lo que se escribe.</p>
     <h3>Lecciones cortas: para cuando todavía quiere más</h3>
     <p>Charlotte Mason enseñaba con lecciones cortas y atención completa, y cortaba antes de que el niño se cansara. La atención es como un músculo pequeño: se forma con ratos cortos y bien hechos, no con ratos largos y a la fuerza.</p>
-    <p>Dentro de una clase, eso quiere decir cambiar de actividad cada pocos minutos: un rato de canción, un rato de lectura, un juego de ritmo, de vuelta a la canción. Y terminar cada cosa cuando todavía le está gustando. Un alumno que se va con ganas de más vuelve con ganas.</p>
+    <p>La clase ya está armada así: son los bloques del nivel 1. Lo nuevo es aplicarlo dentro de cada bloque. Si un ejercicio ya no rinde, se cambia de actividad y se vuelve a él más tarde. Y cada cosa se termina cuando todavía le está gustando: un alumno que se va con ganas de más vuelve con ganas.</p>
     <h3>No preguntes «¿entendiste?»</h3>
     <p>Casi todos responden que sí. Los niños, para agradarte; los adultos, por vergüenza.</p>
     <p>Barak Rosenshine juntó lo que hacen los maestros que mejor enseñan, y una de sus conclusiones es esta: no des por hecho que el silencio es comprensión. Haz una pregunta concreta, que se responda haciendo o diciendo algo.</p>
