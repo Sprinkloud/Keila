@@ -48,7 +48,7 @@ const H = new Function('document', 'Vex', codigo + '\nreturn { ejerciciosDe, GUI
 
 /* ---------- La teoría de los libros (comprobar_soluciones.js sin su recorrido de los libros) ---------- */
 const comp = fs.readFileSync(path.join(__dirname, '..', '..', 'Libro_Sprinkloud', 'herramientas', 'comprobar_soluciones.js'), 'utf8');
-const L = new Function('require', '__dirname', comp.slice(0, comp.indexOf('let errores = 0')) + '\nreturn { CHK, comprobar, nota, nombre, pc, arriba, escala, triada, tipoDe, gradoDe, intervalo, MAYOR, MENOR, ARMONICA, MODOS };')(require, __dirname);
+const L = new Function('require', '__dirname', comp.slice(0, comp.indexOf('let errores = 0')) + '\nreturn { CHK, comprobar, nota, nombre, pc, arriba, escala, triada, tipoDe, gradoDe, intervalo, MAYOR, MENOR, ARMONICA, MELODICA, MODOS };')(require, __dirname);
 const MODO_ID = { 'Jónico': 'jonico', 'Dórico': 'dorico', 'Frigio': 'frigio', 'Lidio': 'lidio', 'Mixolidio': 'mixolidio', 'Eólico': 'eolico', 'Locrio': 'locrio' };
 const notas = s => String(s).split(/\s*[-,·]\s*|\s+/).filter(Boolean);
 const SIL = { ta: 1, 'ti-ti': 2, sh: 0, 'ta-a': 1, 'ta-a-a': 1, 'ta-a-a-a': 1, 'ta-i ti': 2, 'ta-ka-di-mi': 4, 'ta di-mi': 3, 'ta-ka di': 3, 'ta di di': 3 };
@@ -60,7 +60,11 @@ const num = s => Number(String(s).replace(',', '.'));
 const VERIF = {
   'Escribe la nota de arriba': (t, [r]) => { const m = t.match(/^(\S+) \+ (.+)$/); return m[2] === 'octava' || INTERVALOS_LIBRO[m[2]] ? L.CHK.arriba(t, r) : L.intervalo(L.nota(m[1]), L.nota(r)).nombre === m[2]; },
   'Completa la escala menor armónica': (t, rs, item) => L.CHK.escalaArmonica(t.split(' ')[0], escalaDelItem(item, rs).join(', ')),
+  'Completa la escala menor melódica': (t, rs, item) => L.CHK.escalaMelodica(t.split(' ')[0], escalaDelItem(item, rs).join(', ')),
+  '¿Qué notas suben en la melódica?': (t, [a, b, c, d]) => { const n = L.nota(t.split(' ')[0]); const nat = L.escala(n, L.MENOR).map(L.nombre), mel = L.escala(n, L.MELODICA).map(L.nombre); return nat[5] === a && mel[5] === b && nat[6] === c && mel[6] === d; },
   'Escribe el modo': (t, rs, item) => L.comprobar('modo:' + MODO_ID[mayus(t.split(' ')[1])], 'desde ' + t.split(' ')[0], escalaDelItem(item, rs).join(', ')),
+  '¿Qué escala menor es?': (t, [r]) => { const ns = t.split(' · '); const n = L.nota(ns[0]); const tipos = { natural: L.MENOR, 'armónica': L.ARMONICA, 'melódica': L.MELODICA };
+    return L.escala(n, tipos[r]).map(L.nombre).slice(0, 7).join(' · ') === ns.slice(0, 7).join(' · ') || ('dice ' + r + ' y es otra: ' + t); },
   '¿Qué modo es?': (t, [r]) => t.includes('De ') ? true : L.CHK.queModo(t, r.toLowerCase()),
   'La relativa mayor': (t, [r]) => L.CHK.relativa(r, t.split(' ')[0] + ' menor'),
   'El acorde V en menor': (t, [ac, ...ns]) => L.CHK.vMenor('en ' + t.replace(/^V de (\S+) menor$/, '$1'), ac.split(' ')[0] + ': ' + ns.join('-')),

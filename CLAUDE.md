@@ -129,6 +129,7 @@ Pedido de la dueña (28 de octubre de 2026): que alguien que nunca afinó un vio
 - App de pantalla completa: el `body` mide 100dvh (flex en columna, sin scroll de página) y reparte el alto entre `.app` y el pie de página, que es una sola línea delgada con los íconos y el copyright. Solo el lienzo tiene scroll propio cuando hay muchos compases. Incluye banco de células (Rítmicas, Largas, Silencios), partitura en compases de 4/4, reproducción con metrónomo y cuenta previa, y dictado rítmico.
 - Estilo de la app con modo oscuro; cabecera con Volver, el título y la marca Sprinkloud.
 - Cada célula muestra su sílaba de la guía (`SILABAS`, botón «Sílabas» para ocultarlas). Mientras suena, el círculo marca el pulso y la línea de texto queda vacía.
+- **Lienzo vacío limpio** (1-dic-2026, la dueña: «cuando eso se queda vacío dice mil cosas ahí, no quiero nada, lo quiero limpio»). Sin células, `renderScore` no muestra nada. Se quitaron «Aquí se arma tu ritmo», la frase de ayuda, los botones de ejemplo (`EXAMPLES`, borrado) y la lista de ritmos latinos, con su CSS (`.empty`, `.examples`, `.latinos`, `.example`). Los ritmos latinos siguen en la lista «Ritmos latinos…» del banco de tarjetas y en `/practica/ritmo/latinos`. `copiar_motores.py` regeneró `App_Bosque/js/motores/ritmo.js`. Sin subir todavía.
 - **Consigna** (`.consigna`, 26-oct-2026), una franja ocre entre los controles y la partitura: «👏 Crea tu ritmo con las tarjetas, dale ▶ y palméalo a tiempo: una palmada en cada nota cuando se ilumina». La dueña la pidió porque los alumnos no entendían que tienen que palmear a tiempo. Es la única frase de ayuda fija de la app, y en modo Pizza se oculta.
 - Figuras en negro (`--figura`; en modo oscuro, blanco). El resaltado de lo que suena es suave: el compás toma un tinte ocre muy leve y la figura que suena cambia a ocre (sin brillo). Junto a un silencio se deja más aire (`need` 34) para que se lea cada medio pulso. Los compases no llevan el rótulo "Compás N": solo "faltan X" cuando están incompletos y su basurero. Las tarjetas de la paleta no tienen número ni flecha: al tocarlas se añade la célula y suena.
 - Pocas opciones: metrónomo siempre activo y cuenta de 4 tiempos en cada play, también en el dictado (sin botones); un solo círculo (`#pulso`) muestra un reloj en reposo, la cuenta previa 1-2-3-4 y después el pulso. Sin frases de ayuda ni "Pulsa reproducir…". Controles: tempo, Repetir y el botón "Pizza"; cada compás tiene su basurero (`removeBar`). Ya no hay botón para borrar todo. Sin Deshacer, Vaciar, Marcar tempo ni barra de estado: los avisos salen en la línea de arriba (`flash`). Retroceso quita la última célula.
@@ -136,6 +137,32 @@ Pedido de la dueña (28 de octubre de 2026): que alguien que nunca afinó un vio
 - **Modo pastel** (botón "Pizza"): la paleta muestra solo las células de un pulso (`esDeUnPulso`: 9 rítmicas y 3 de silencios) y oculta pestañas, ayuda y dictado. Al tocar una tarjeta, el lienzo muestra la pizza del club (`images/pizza.webp`, la misma de la app; `pastelHTML`) cortada en una parte por figura, proporcional a su duración, empezando a la izquierda y en el sentido del reloj (un cuarto = arriba a la izquierda); los silencios dejan el plato vacío con borde punteado. Con play, tras la cuenta de 4, la célula suena 4 veces (un compás) y se pinta en ocre la parte que suena y su figura. El botón "Pizza" es siempre celeste (`--celeste`; más oscuro cuando está activo) para que se note que es importante (`activate` con `data-sl`). En celulares el pastel y la figura van lado a lado.
 - Las figuras suenan con un tono tipo piano sintetizado (`pianoVoice`): Do5 en el pulso y Sol4 a contratiempo.
 - En celulares la paleta ocupa como máximo 38vh y la frase de ayuda se oculta, para que el lienzo sea lo más amplio posible.
+
+## Hojas: «Toca en el violín» y ritmo siempre (1-dic-2026)
+- **La dueña:** «ritmo, haz algo que constantemente tiene que estar practicando el alumno»; «deja cada lección con ejercicios coherentes donde el alumno interiorice lo que va aprendiendo».
+- **`T.enElViolin({ s })`:** va al final de **todas** las hojas de violín.
+  - Sale el nombre de una nota; el alumno la toca en el mástil (la imagen de la app, `mastilTocable`, recortada a la primera posición para que los círculos sean grandes) y escribe el dedo.
+  - Las notas salen de `NOTAS_VIOLIN`: `[cuerda, semitonos, dedo, nombre, desde qué lección]`. Es el mismo camino de «En el violín» de los libros:
+    - 1: las cuerdas al aire;
+    - 2 a 5: las cuerdas La, Re, Sol y Mi;
+    - 15, 16 y 19: los dedos altos;
+    - 22: el dedo 4;
+    - 31 y 33: los dedos bajos.
+  - Pesan más las nuevas de la lección.
+  - Si la nota está en dos lugares, vale cualquiera, y el dedo es el del lugar tocado.
+  - Al revisar, el mástil se marca verde o rojo, y debajo va dónde está la nota.
+- **Ritmo siempre:** desde la lección 2, si la hoja no trae «Escribe las sílabas», se agrega un repaso con las figuras que el alumno conoce hasta esa lección (`celdasHasta`). Vale para piano, violín y el bosque.
+- **Comprobado:**
+  - los 27 lugares de `NOTAS_VIOLIN` (nota y dedo) recalculados con teoría;
+  - `hojas_test.js`: 3600 hojas, 0 errores;
+  - `revisar_hojas.js` a 320 y 360 px, las 60 lecciones en piano y violín: 0 hallazgos;
+  - tocar y revisar probado en el navegador.
+- Se copió al bosque con `copiar_motores.py`. **Publicado el 1-dic-2026.**
+
+## Las tres escalas menores en la hoja de la lección 40 (1-dic-2026)
+- La lección 40 practica la natural, la armónica y la melódica: `MELODICA`; `T.escalaMayor({ melodica: true })`, que va «Subiendo»; `T.queSubeMelodica` (la 6 y la 7) y `T.queMenor` («¿Qué escala menor es?», con 6 combinaciones distintas de tónica y tipo).
+- El tema y la meta de la 40 cambiaron también en el `GUIA` de `hojas.html` y en `leccion.js`; `copiar_motores.py` los pasó al bosque.
+- `pruebas/hojas_test.js` comprueba los tres ejercicios nuevos con la teoría de los libros: 6000 hojas, 0 errores. **Publicado el 1-dic-2026.**
 
 ## Hojas de práctica (`practica/hojas.html`)
 

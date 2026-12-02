@@ -288,21 +288,7 @@ input[type=range]::-moz-range-thumb{
 .nt.golpe-bien,.nt.golpe-bien.on{color:#4F7A3A}
 .nt.golpe-mal,.nt.golpe-mal.on{color:#B5523F}
 
-.empty{
-  background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);
-  padding:26px 20px;text-align:center;
-}
-.empty p{margin:0 0 4px;font-size:15px}
-.empty small{color:var(--muted);font-size:13px}
-.examples{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
-.latinos{margin-top:22px}
-.latinos p{margin:0;font-family:Fraunces,Georgia,serif;font-size:17px;color:var(--ink)}
-.latinos .examples{margin-top:10px}
 select.tool{max-width:190px}
-.example{
-  border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;background:var(--paper);
-}
-.example:active{background:var(--line-soft)}
 
 /* ---------- Barra de estado ---------- */
 .status{
@@ -675,19 +661,6 @@ const COMPASES = {
   "2/4": {bar:2, pulso:1},
   "6/8": {bar:3, pulso:1.5}
 };
-
-const EXAMPLES = [
-  {compas:"4/4", name:"Marcha",          ids:["pan","luna","pan","pan","luna","luna","pan","pan"]},
-  {compas:"4/4", name:"Corcheas y semis",ids:["luna","choco","luna","pan","choco","luna","choco","pan"]},
-  {compas:"4/4", name:"Con silencios",   ids:["pan","s4","luna","pan","luna","s4","choco","pan"]},
-  {compas:"4/4", name:"Puntillos",       ids:["blan","luna","ques","pan","blan","blan","luna","pan"]},
-  {compas:"3/4", name:"Vals",            ids:["pan","pan","pan","bla2","pan","pan","luna","pan","bla3"]},
-  {compas:"3/4", name:"Con puntillo",    ids:["lee","y","pan","pan","luna","luna","bla3"]},
-  {compas:"2/4", name:"Marcha en dos",   ids:["pan","pan","luna","pan","luna","luna","bla2"]},
-  {compas:"2/4", name:"Polca",           ids:["luna","choco","pan","s4","luna","luna","bla2"]},
-  {compas:"6/8", name:"Barcarola",       ids:["negp6","negp6","tres8","negp6","neg8","neg8","blap6"]},
-  {compas:"6/8", name:"Tarantela",       ids:["tres8","tres8","neg8","tres8","tres8","neg8","negp6","s4p6"]}
-];
 
 /* Ritmos latinos populares (patrón básico de cada uno, dos o cuatro compases). Al elegir uno se cambia al compás que usa */
 const LATINOS = [
@@ -1282,34 +1255,9 @@ function renderScore(){
 
   if(state.pastel){ box.innerHTML = pastelHTML(byId(state.pastelCell)); return; }
 
-  if(!state.comp.length){
-    const d = document.createElement("div");
-    d.className = "empty";
-    d.innerHTML = '<p>Aquí se arma tu ritmo.</p>' +
-      '<small>Toca una célula del banco y se irá colocando en compases de ' + state.compas + '.</small>' +
-      '<div class="examples"></div>';
-    const ex = d.querySelector(".examples");
-    EXAMPLES.filter(p => p.compas === state.compas).forEach(p => {
-      const b = document.createElement("button");
-      b.className = "example"; b.textContent = p.name;
-      b.onclick = () => { pushHistory(); state.comp = p.ids.slice(); afterEdit("Ejemplo cargado: " + p.name); };
-      ex.appendChild(b);
-    });
-    const lat = document.createElement("div");
-    lat.className = "latinos";
-    lat.innerHTML = '<p>Ritmos latinos</p><div class="examples"></div>';
-    LATINOS.forEach((r, i) => {
-      const b = document.createElement("button");
-      b.className = "example"; b.textContent = r.name + " · " + r.compas;
-      b.title = r.pais;
-      b.onclick = () => cargarLatino(i);
-      lat.querySelector(".examples").appendChild(b);
-    });
-    d.appendChild(lat);
-    box.appendChild(d);
-    updateStatus();
-    return;
-  }
+  // Sin células, el lienzo queda limpio: ni frases ni ejemplos (la dueña, 1-dic-2026: «no quiero nada, lo quiero
+  // limpio»). Los ritmos latinos siguen en su lista del banco de tarjetas.
+  if(!state.comp.length){ updateStatus(); return; }
 
   // Repartir las células en compases del compás elegido
   const largo = cmp().bar;
