@@ -81,7 +81,7 @@ window.CERT_LECTURAS[3] = {
     </ol>
     <p>Si todavía no tienes alumnos, practícalo con alguien de tu casa: el cuerpo y la voz funcionan igual.</p>
     <p class="fuente">Shinichi Suzuki, «Educados con amor». Zoltán Kodály y las sílabas de ritmo. Émile Jaques-Dalcroze, la euritmia; Tetsuko Kuroyanagi, «Totto-chan», sobre la escuela Tomoe. Carl Orff. Edwin Gordon. Kathy Hirsh-Pasek y Roberta Golinkoff, sobre el juego guiado. El libro 3 de Sprinkloud, «Lectura y ritmo».</p>` },
-  herramientas: { titulo: 'La app de ritmo y MuseScore 4: cambiar de tonalidad', minutos: 5, html: `
+  herramientas: { titulo: 'La app de ritmo y la etapa 3', minutos: 3, html: `
     <h3>La app de ritmo</h3>
     <p>Está en el sitio del club, en Material, y es la herramienta para todo lo que acabas de leer: el alumno arma un ritmo, lo escucha, lo dice y lo toca. Sirve en la clase, compartiendo su pestaña con sonido (lo viste en el nivel 1), y en su casa.</p>
     <ul>
@@ -107,18 +107,14 @@ window.CERT_LECTURAS[3] = {
       <li>Cuando salga todo verde, que suba un poco el tempo o cambie una tarjeta.</li>
     </ol>
     <div class="clave">Lo rojo no es una mala nota: es el mapa de lo que toca practicar. Dilo así, con una sonrisa.</div>
-    <h3>MuseScore 4: cambiar de tonalidad</h3>
-    <p>A veces la canción que el alumno quiere está en una tonalidad difícil para su nivel: demasiadas alteraciones, o notas que todavía no conoce. No hace falta buscar otra partitura. Se transporta:</p>
+    <h3>La etapa 3: el ritmo en una sola nota</h3>
+    <p>En la etapa 3 de las partituras del club, la melodía va sin nombres y la mano izquierda toca una sola nota, con el ritmo del acompañamiento. Es la idea de esta lectura: primero el ritmo, con poco más.</p>
     <ol>
-      <li>Abre la partitura. Si no seleccionas nada, se transporta la partitura completa. También puedes seleccionarla toda con <kbd>Ctrl + A</kbd>.</li>
-      <li>Ve a <kbd>Herramientas → Transportar…</kbd> (<i>Tools → Transpose…</i>).</li>
-      <li>Elige <kbd>Transportar cromáticamente</kbd> (<i>Transpose Chromatically</i>) y, dentro, <kbd>A la tonalidad</kbd> (<i>To key</i>).</li>
-      <li>Elige la tonalidad nueva en la lista. Con <kbd>Más cercano</kbd> (<i>Closest</i>) el programa decide si sube o baja; con <kbd>Arriba</kbd> o <kbd>Abajo</kbd> (<i>Up</i>, <i>Down</i>) lo decides tú.</li>
-      <li>Deja marcada la casilla <kbd>Transportar armaduras</kbd> (<i>Transpose key signatures</i>), para que la armadura cambie también. Si la partitura tiene acordes escritos, deja marcada la casilla que transporta los símbolos de acordes.</li>
-      <li>Toca <kbd>Aceptar</kbd> (<i>OK</i>).</li>
+      <li>Escuchen el pedazo a tempo lento.</li>
+      <li>El alumno dice con sílabas el ritmo de la izquierda.</li>
+      <li>Toca la izquierda sola y después las dos manos.</li>
+      <li>Cuando sale parejo, sube un poco el tempo.</li>
     </ol>
-    <p>Después revisa dos cosas: que ninguna nota quede fuera de lo que el alumno puede tocar (en el violín, nada por debajo del sol grave) y que suene bien al reproducirla. Al final, exporta el PDF y el MP3 como en el nivel 1: <kbd>Archivo → Exportar</kbd>.</p>
-    <p class="fuente">Los nombres de los menús pueden cambiar un poco según la versión y el idioma de tu MuseScore; entre paréntesis van en inglés, como en el manual.</p>
     <h3>Tus dos entregas de este nivel</h3>
     <ol>
       <li>Una captura de tu pizarrón de Miro enseñando un ritmo a un niño de 5 años: pocas palabras, imágenes grandes y las sílabas.</li>

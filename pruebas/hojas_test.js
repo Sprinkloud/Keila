@@ -110,6 +110,33 @@ const VERIF = {
   '¿Cuántas corcheas faltan en 6/8?': (t, [r]) => 6 - t.replace('6/8: ', '').split(' + ').reduce((s, x) => s + 2 * FIG[x], 0) === num(r),
   '¿Llena un compás de 4/4?': (t, [p, sn]) => { const NOM = { negra: 'ta', '2 corcheas': 'ti-ti', 'silencio de negra': 'sh', blanca: 'ta-a', 'blanca con puntillo': 'ta-a-a', redonda: 'ta-a-a-a' };
     const cs = t.includes(',') || NOM[t] ? t.split(', ').map(x => NOM[x]) : t.match(/ta-i ti|ta-a-a-a|ta-a-a|ta-a|ti-ti|ta|sh/g); const s = cs.reduce((a, c) => a + PUL[c], 0); return s === num(p) && (s === 4 ? 'Sí' : 'No') === sn; },
+  /* 7-dic-2026 (revisión de los libros con las fuentes): los tres ejercicios nuevos de las lecciones 27, 41 y 45 */
+  '¿2ª o 3ª?': (t, [r]) => { const POS = ['línea 1', 'espacio 1', 'línea 2', 'espacio 2', 'línea 3', 'espacio 3', 'línea 4', 'espacio 4', 'línea 5'];
+    const [a, b] = t.toLowerCase().split(' → ').map(x => POS.indexOf(x)); return a >= 0 && b >= 0 && (Math.abs(b - a) + 1) + 'ª' === r; },
+  '¿En mayor o en menor?': (t, [r]) => { const ton = t.startsWith('Sin armadura') ? 'Do' : t.startsWith('Fa♯') ? 'Sol' : t.startsWith('Si♭') ? 'Fa' : null;
+    const fin = t.match(/termina en (\S+)/)[1], con = (t.match(/con (\S+)$/) || [])[1], may = L.escala(L.nota(ton), L.MAYOR).map(L.nombre), rel = may[5];
+    const esperado = fin === may[0] && !con ? 'Mayor' : fin === rel && con === L.escala(L.nota(rel), L.ARMONICA).map(L.nombre)[6] ? 'Menor' : '?'; return esperado === r || ('esperaba ' + esperado); },
+  '¿El pulso se parte en 2 o en 3?': (t, [r]) => { const [a, b] = t.split('/').map(Number); return ((b === 8 && a % 3 === 0) ? 'En 3' : 'En 2') === r; },
+  /* 8-dic-2026: los temas nuevos de los libros (tiempos fuertes, contratiempo, inversión, cadencias, sensible, tresillo y D.C./D.S.) */
+  '¿Tiempo fuerte o débil?': (t, [r]) => { const m = t.match(/^(\d)\/4 · pulso (\d)$/); const n = +m[1], p = +m[2]; return p <= n && (p === 1 ? 'Fuerte' : n === 4 && p === 3 ? 'Semifuerte' : 'Débil') === r; },
+  '¿Síncopa o contratiempo?': (t, [r], it) => { const D = { corchea: 1, negra: 2, 'negra con puntillo': 3, blanca: 4, 'silencio de corchea': 1 };
+    const fs = it.querySelector('div').getAttribute('aria-label').split(', '); let pos = 0, sinc = false, contra = false;
+    fs.forEach((f, k) => { const ini = pos; pos += D[f]; if (f.startsWith('silencio') || ini % 2 === 0) return; if (pos > ini + 1) sinc = true; else if (fs[k - 1] === 'silencio de corchea') contra = true; });
+    return pos === 4 && (sinc ? 'Síncopa' : contra ? 'Contratiempo' : 'Ninguno') === r; },
+  'Invierte el intervalo': (t, [r]) => { const m = t.match(/^(\S+)–(\S+) \((.+)\)$/); return L.intervalo(L.nota(m[1]), L.nota(m[2])).nombre === m[3] && L.CHK.invIntervalo(m[1] + '–' + m[2], m[2] + '–' + m[1] + ': ' + r); },
+  '¿Qué cadencia es?': (t, [r]) => { const m = t.match(/^En (\S+) mayor: (\S+) → (\S+)$/); return L.comprobar('cadencia:' + m[1], m[2] + ' → ' + m[3], r.toLowerCase()); },
+  '¿Cuál es la sensible?': (t, [r]) => L.CHK.sensible(t, r),
+  '¿Cuántos sonidos en cada pulso?': (t, [a, b], it) => { const S = { negra: 1, 'dos corcheas': 2, tresillo: 3, 'cuatro semicorcheas': 4 }; const x = it.querySelector('div').getAttribute('aria-label').split(', ');
+    return x.includes('tresillo') && S[x[0]] === num(a) && S[x[1]] === num(b); },
+  'Sigue los signos': (t, [r], it) => { const bs = it.querySelector('div').getAttribute('aria-label').split(' · ').map(b => ({ k: +b.match(/\d+/)[0], segno: /^signo/.test(b), coda: /^Coda/.test(b),
+      fine: /\(Fine\)/.test(b), alCoda: /\(al Coda\)/.test(b), dc: /\(D\.C\./.test(b), ds: /\(D\.S\./.test(b) }));
+    const orden = []; let i = 0, vuelta = false;
+    while (i >= 0 && i < bs.length && orden.length < 40) { const b = bs[i]; orden.push(b.k);
+      if (vuelta && b.fine) break;
+      if (vuelta && b.alCoda) { i = bs.findIndex(x => x.coda); continue; }
+      if (!vuelta && (b.dc || b.ds)) { vuelta = true; i = b.dc ? 0 : bs.findIndex(x => x.segno); continue; }
+      i++; }
+    return orden.join(',') === (String(r).match(/\d+/g) || []).join(',') || ('esperaba ' + orden.join(',')); },
   '¿Paso o salto?': (t, [r]) => { const [a, b] = t.split(' → ').map(L.nota); return (Math.abs(b.l - a.l) === 1 ? 'Paso' : 'Salto') === r; },
   'Escribe la forma con letras': (t, [r]) => { const fr = t.split(' · ').map(x => x.replace(/^Frase \d+: /, '')), vistas = []; return fr.map(f => { if (!vistas.includes(f)) vistas.push(f); return 'ABCD'[vistas.indexOf(f)]; }).join('') === r; },
   '¿Dónde está?': (t, [r]) => { const POS = ['línea 1', 'espacio 1', 'línea 2', 'espacio 2', 'línea 3', 'espacio 3', 'línea 4', 'espacio 4', 'línea 5']; let m;

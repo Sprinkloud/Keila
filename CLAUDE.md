@@ -11,6 +11,7 @@ Sitio web público del Club Musical Sprinkloud, publicado en https://sprinkloud.
 | `index.html` | **Portada: página de ventas** (2-nov-2026). Ver «Página de ventas» más abajo. |
 | `material.html`, `privacidad.html`, `terminos.html`, `trabaja.html`, `404.html`, `bienvenida.html` | Páginas con el estilo nuevo (mismo `sitio/estilo.css`, menú y pie). `404.html` la sirve Vercel sola en cualquier ruta que no existe. `bienvenida.html` («¡Bienvenido al Club musical Sprinkloud!») es para quien ya pagó en PayPhone: botón «Avisar que ya pagué» a WhatsApp con Anita y los 4 pasos que siguen; `noindex` y fuera del sitemap. |
 | (22-nov, certificación, publicada) | `certificacion.html` ya no trae lecturas adentro: las 7 están en `certificacion/nivel1.js`…`nivel7.js`. Tiene el programa (`PROGRAMA`, entre marcas `PROGRAMA:INICIO/FIN`; lo comprueba la prueba de Registro_Sprinkloud), que se abre la primera vez (`cert-programa-visto`), los criterios en cada entrega y el certificado con «lo que acredita». Si llega otro enlace (`m` distinto), borra lo guardado de la persona anterior. |
+| (8-dic, certificación sin MuseScore, sin subir) | Las partituras del club en musescore.com son públicas y las prepara el club por etapa: las lecturas de herramientas de los niveles 1 a 4, 6 y 7 ya no enseñan MuseScore ni piden PDF ni MP3 (nivel 1: «Las partituras del club, por etapas», la canción en clase y en casa, violín con su pista, «Canciones en espera»; nivel 2: «Las etapas son pasos pequeños», donde se define simplificar = bajar una etapa; nivel 3: la etapa 3; nivel 4: la etapa 4). Lo de MuseScore Studio quedó en `certificacion/anexo-musescore.js` (`window.CERT_ANEXO`), que `certificacion.html` abre en la vista «anexo» desde el inicio de cada nivel y desde las lecturas que lo nombran; no tiene prueba ni entregas ni «Ya la leí». `PROGRAMA` cambió en los niveles 1, 2, 3, 4 y 6. La regla del bosque en las lecturas 2 y 7: 2 prácticas con 70 %, pueden ser el mismo día. Detalle en `Registro_Sprinkloud/CLAUDE.md` («Canciones en espera y certificación sin MuseScore»). |
 | `certificacion.html` y `certificacion/nivelN.js` | **Certificación de maestros** (21-nov-2026, sin subir): la página donde cada maestro recorre 7 niveles (lee, da la prueba y manda sus entregas) y ve sus 3 certificados. Las lecturas de los niveles 2 a 7 están en `certificacion/nivel2.js` … `nivel7.js`. Se abre desde su panel con su clave (`/certificacion?m=…`); `noindex`, fuera del sitemap, sin píxel de Meta ni Anita. Lo técnico está en `Registro_Sprinkloud/CLAUDE.md` («Certificación de maestros»). Usa `sitio/img/osito-cargando.webp` (copia del bosque: la CSP no deja traer imágenes de GitHub Pages). |
 | `sitio/` | Lo del estilo nuevo: `estilo.css`, `app.js` (aparecer al entrar, la escena 3D del hero y **la burbuja de Anita, que se arma aquí para todas las páginas nuevas**), `img/` (capturas de la app, portadas, videos, foto de Keila, `compartir.jpg` 1200×630 para Open Graph) y `vendor/phosphor/`. Siempre con rutas absolutas (`/sitio/...`), para que sirvan en la 404 y en cualquier ruta. |
 | `practica/` | Herramientas interactivas, cada una en un solo HTML con su CSS y JS en línea: `practica/piano.html` (piano de 5 octavas y juego de notas en clave de Sol y Fa, con VexFlow 4.2.2), `practica/violin.html`, `practica/ritmo.html`, `practica/hojas.html`, `practica/oido.html` y `practica/partituras.html`. |
@@ -158,6 +159,59 @@ Pedido de la dueña (28 de octubre de 2026): que alguien que nunca afinó un vio
   - `revisar_hojas.js` a 320 y 360 px, las 60 lecciones en piano y violín: 0 hallazgos;
   - tocar y revisar probado en el navegador.
 - Se copió al bosque con `copiar_motores.py`. **Publicado el 1-dic-2026.**
+
+## Hojas y app al día con la revisión de los libros con las fuentes (7-dic-2026)
+- Viene de la revisión de los libros con los 4 libros de teoría que bajó la dueña (`Libro_Sprinkloud/revision-fuentes-2026-12-07.md`). La práctica pide lo mismo que el libro.
+- **`hojas.html` (`ejerciciosDe`):**
+  - **27:** «¿2ª o 3ª?», por su lugar en el pentagrama (`T.elegir`).
+  - **41:** «¿En mayor o en menor?»: con la armadura, la última nota y la 7 subida. El título no puede ser «¿Mayor o menor?», porque ya es el de los modos (lección 60) y la prueba los confundiría.
+  - **45:** «¿El pulso se parte en 2 o en 3?».
+  - **48:** el metrónomo solo con los tipos `min` y `rapido`, sin dividir (medio minuto, un segundo), como pide la regla del 10-nov.
+- **`pruebas/hojas_test.js`:** 3 verificadores nuevos que recalculan con teoría los ejercicios de arriba. Resultado: 4800 hojas, 0 errores. `revisar_hojas.js` a 320 y 360 px en 27, 41, 45 y 48: 0 hallazgos.
+- **`leccion.js`:**
+  - **`ESPECIAL[44]`:** «Improvisar con la pentatónica» abría el juego de leer una nota cualquiera. Ahora toca las pentatónicas de la lección, como la 43: en piano, Do mayor y La menor; en violín, La menor y Re mayor.
+  - **Metas:** la 19, la 44, la 52 y la 53 dicen ahora el «Lo logré» del libro.
+  - Probado en el navegador: piano y violín, a 360 y 1280 px, sin errores.
+- **Bosque:** se corrió `App_Bosque/herramientas/copiar_motores.py`; solo cambiaron `hoja.js` y `leccion.js`.
+- **Falta:** que la dueña lo revise y diga «upload».
+
+## Temas nuevos de los libros, apps de 47, 49 y 52 y el 🔊 de las melodías (8-dic-2026)
+- **La dueña aprobó** las propuestas de la revisión con las fuentes: los temas que faltaban, las prácticas que faltaban y el botón para escuchar. El detalle está en `Libro_Sprinkloud/revision-fuentes-2026-12-07.md`, sección 6.
+- **`hojas.html`, tipos nuevos** (en `T`, antes de la anacrusa):
+  - `sincopaContratiempo` («¿Síncopa o contratiempo?», reemplaza a `T.sincopa`, que se borró; la usaba solo la 18);
+  - `invertir` («Invierte el intervalo»);
+  - `cadencia({tonicas})` («¿Qué cadencia es?»);
+  - `sensible({tonicas})` («¿Cuál es la sensible?»);
+  - `tresillo` («¿Cuántos sonidos en cada pulso?»);
+  - `dacapo` («Sigue los signos»: el orden de los compases con D.C., D.S., Fine y Coda).
+  - Los dibujos llevan `aria-label` (lo leen los lectores de pantalla y lo usa la prueba). `tipoRitmo(p)` dice síncopa, contratiempo o ninguno, contando en corcheas.
+- **`ejerciciosDe`:**
+  - 12 suma «¿Tiempo fuerte o débil?» (`T.elegir`);
+  - 18 usa `T.sincopaContratiempo`;
+  - 29 suma `T.invertir`;
+  - 38 suma `T.cadencia` (Do, Sol, Fa y Re);
+  - 40 suma `T.sensible`;
+  - 45 suma `T.tresillo`;
+  - 49 suma `T.dacapo`.
+- **🔊 en «Lee la melodía»** (`tocarMelodia(barras, boton)`): botón redondo de 44 px junto al título, sin texto (`aria-label` «Escuchar», clase `no-print`). El `AudioContext` se crea con el toque (también `webkitAudioContext`), para que suene en el iPhone. Otro toque para y vuelve a empezar. La negra dura 0,6 s.
+- **Entrenador de oído (`oido.html`):** dos ejercicios nuevos, con su ruta:
+  - `dinamicas` (`/practica/oido/dinamicas`, lección 47): «p → f» o «f → p», crescendo o diminuendo, legato o staccato;
+  - `forma` (`/practica/oido/forma`, lección 49): AB, ABA o AAB.
+  - Cada paso de `tocar()` acepta ahora `[notas, duración, volumen, cuánto suena]`.
+- **Acordes (`acordes.html`):** el modo `componer` («Acompaña con I, IV y V»; `prepararLeccion('componer')`, lección 52).
+  - Muestra una melodía de 4 compases en Do mayor (blanca + dos negras y la redonda final en Do). La blanca está en un solo acorde: Mi → I; Fa o La → IV; Re o Si → V.
+  - Debajo de cada compás van los botones I, IV y V. «Revisar» se habilita con los 4 elegidos. La corrección es al final: verde o rojo, y desde la segunda revisión los rojos muestran su acorde y aparece la regla («Mi → I · Fa → IV…»).
+  - 🔊 toca la melodía con los acordes elegidos.
+  - En pantallas de menos de 460 px van 2 compases por renglón.
+- **`leccion.js`:**
+  - 52 → `prepararLeccion('componer')`, con sus pasos («Mira la blanca.», «Elige I, IV o V.», «Toca Revisar.»);
+  - **las 60 metas son el «Lo logré» del libro en infinitivo**;
+  - el `GUIA` de `hojas.html` tiene el mismo objetivo en tercera persona (47 cambiaron).
+- **Pruebas:**
+  - `hojas_test.js` tiene verificadores para los 7 títulos nuevos (el de «Sigue los signos» simula los saltos): 4800 hojas, 0 errores. `revisar_hojas.js` 12 a 50: 0 hallazgos.
+  - En el navegador, a 320, 390 y 1280 px (47, 49, 52 y el 🔊 de la hoja 13): sin errores y nada se sale de la pantalla. Se repite con `node pruebas/probar_practicas_nuevas.js`, que abre su propia ventana de Chrome y necesita `servidor-local.js` en 8010.
+- **Bosque:** `copiar_motores.py` corrido. En `App_Bosque`, `Sonido.tocar` acepta el volumen y el largo, y `css/app.css` le da estilo al 🔊 de la hoja.
+- **Falta:** que la dueña lo revise y diga «upload».
 
 ## Las tres escalas menores en la hoja de la lección 40 (1-dic-2026)
 - La lección 40 practica la natural, la armónica y la melódica: `MELODICA`; `T.escalaMayor({ melodica: true })`, que va «Subiendo»; `T.queSubeMelodica` (la 6 y la 7) y `T.queMenor` («¿Qué escala menor es?», con 6 combinaciones distintas de tónica y tipo).
@@ -743,3 +797,6 @@ Los 7 libros se rehicieron como teoría autodidacta (`Libro_Sprinkloud/rehacer-p
 - El nombre de la fila va arriba de las casillas y la letra se achica con la pantalla: con 7 casillas cabe en 320 px.
 - Probado a 390 y 320 px, con sostenidos (etapa 4, lección 5) y bemoles (lección 6), bien y mal: sin errores ni texto cortado.
 - **El bosque tiene su propia versión** de este ejercicio (`App_Bosque/js/actividades.js`): se cambió igual el mismo día.
+
+## La hoja y las preguntas sueltas del bosque (8-dic-2026)
+- En `practica/hojas.html`, el ejercicio «Toca donde va la nota» (`dibujar`) suma a su campo `limpiar()` (borra lo tocado) y `mostrar()` (dibuja en verde, a la izquierda, dónde iba la nota). En el sitio no cambia nada; lo usa el bosque, que ahora muestra la hoja como preguntas sueltas (ver `App_Bosque/CLAUDE.md`). Las líneas adicionales salen de `lineasPara(k, grupo, color)`.

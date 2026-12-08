@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Acordes e inversiones | Sprinkloud</title>
-  <meta name="description" content="Practica gratis las inversiones de acordes: reconoce el estado fundamental, la primera y la segunda inversión, el nombre del acorde y cómo se escribe con barra (Do/Mi).">
+  <meta name="description" content="Practica gratis los acordes: estado fundamental, primera y segunda inversión, acordes con barra (Do/Mi) y acompañar una melodía con I, IV y V.">
   <link rel="canonical" href="https://sprinkloud.vercel.app/practica/acordes">
   <link rel="icon" href="/images/favicon.png" type="image/png">
   <meta property="og:type" content="website">
@@ -18,6 +18,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,wght@9..144,100,500..700&family=Caveat:wght@600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/practica/juegos.css">
+  <style>
+    /* 8-dic-2026: «Acompaña con I, IV y V» (lección 52): la melodía de 4 compases y, debajo de cada compás, sus tres acordes.
+       Las columnas siguen el ancho de los compases del dibujo (190, 135, 135 y 135 de 610). */
+    .pentagrama.ancho { max-width: 640px; }
+    .respuestas.componer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; justify-items: center; max-width: 640px; }
+    .compases-elegir { width: 100%; display: grid; grid-template-columns: 190fr 135fr 135fr 135fr; gap: 6px; padding: 0 calc(8px + 1.5%) 0 calc(8px + .8%); }
+    .compas-elegir { display: grid; gap: 6px; align-content: start; justify-items: stretch; padding: 6px; border-radius: 14px; border: 2px solid transparent; }
+    .compas-elegir:first-child { padding-left: calc(6px + 35%); }   /* debajo de las notas, no de la clave */
+    .compas-elegir.bien { border-color: var(--pine); background: var(--bien-fondo); }
+    .compas-elegir.mal { border-color: var(--danger); background: var(--mal-fondo); }
+    .grado { min-height: 44px; min-width: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--papel); color: var(--papel-tinta); font-weight: 800; font-size: 17px; cursor: pointer; touch-action: manipulation; }
+    .grado[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .compas-elegir .era { font-family: "Caveat", cursive; font-size: 22px; color: var(--mal-tinta); line-height: 1; }
+    .revisar[disabled] { opacity: .45; cursor: default; }
+    /* celular: 2 compases por renglón (175 y 145 de 330); los botones siguen de 44 px, uno debajo de otro */
+    .compases-elegir.angosto { grid-template-columns: 175fr 145fr; padding: 0 calc(8px + 1.5%); gap: 10px 8px; }
+    .compases-elegir.angosto .compas-elegir { padding: 5px; }
+    .compases-elegir.angosto .compas-elegir:first-child { padding-left: 5px; }
+    @media (prefers-reduced-motion: no-preference) { .grado, .compas-elegir { transition: background-color .15s ease, border-color .15s ease; } }
+  </style>
   <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js" integrity="sha384-NOpv0+9OuhqtqeXLSoULPF4d3UCwlWkmcHkJklpAosC7LpqYvhFCFqqu9QElzbjS" crossorigin="anonymous"></script>
   <script src="/practica/leccion.js"></script>
 </head>
@@ -112,7 +132,113 @@ function dibujar(claves) {
    la triada de cada grado, en estado fundamental, con su tipo. Va aparte de ACORDES porque el bosque copia esos datos. */
 const GRADOS = ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°'], TIPO_GRADO = ['', 'm', 'm', '', '', 'm', '°'];
 const nombreGrado = g => NOTAS_ES[g] + TIPO_GRADO[g];
-const MODOS = { inversion: '¿Qué inversión?', nombre: '¿Qué acorde es?', barra: 'Con barra', grados: 'Los 7 acordes de Do' };
+const MODOS = { inversion: '¿Qué inversión?', nombre: '¿Qué acorde es?', barra: 'Con barra', grados: 'Los 7 acordes de Do', componer: 'Acompaña con I, IV y V' };
+
+/* ---------- Acompaña con I, IV y V (lección 52, «Proyecto: mi primera composición»; 8-dic-2026, la dueña: «añade las
+   prácticas que nos faltan»; antes la lección abría el juego de leer una nota) ----------
+   Una melodía de 4 compases en Do mayor (4/4). En cada compás manda la blanca del pulso 1 (las negras solo pasan) y el
+   último es la nota casa, Do. El alumno elige I, IV o V para cada compás y revisa al final: verde o rojo, cambia lo rojo
+   y revisa otra vez; desde la segunda revisión, cada compás rojo muestra su acorde. 🔊 toca la melodía con SUS acordes. */
+const GRADOS_COMP = ['I', 'IV', 'V'], ACORDE_GRADO = { I: [0, 2, 4], IV: [3, 5, 7], V: [4, 6, 8] };
+const LARGAS = { I: [2], IV: [3, 5], V: [1, 6, 8] };   // escalones desde Do4 (0) que están SOLO en ese acorde (Do y Sol están en dos)
+const enEscala = d => ({ l: ((d % 7) + 7) % 7, o: 4 + Math.floor(d / 7) });
+const claveEsc = d => { const e = enEscala(d); return LETRAS[e.l] + '/' + e.o; };
+const midiEsc = d => { const e = enEscala(d); return 12 * (e.o + 1) + [0, 2, 4, 5, 7, 9, 11][e.l]; };
+const nomEsc = d => NOTAS_ES[enEscala(d).l];
+let comp = null;
+function nuevaComposicion() {
+  let plan; do { plan = [azar(GRADOS_COMP), azar(GRADOS_COMP), azar(['IV', 'V'])]; } while (new Set(plan).size < 2);
+  plan.push('I');
+  const largas = plan.slice(0, 3).map(g => azar(LARGAS[g]));
+  largas.push(largas[2] >= 4 ? 7 : 0);   // el Do más cercano
+  const compases = largas.slice(0, 3).map((d, i) => {
+    const sig = largas[i + 1], s = Math.sign(sig - d) || azar([-1, 1]);
+    let p1 = d + s; if (p1 < 0 || p1 > 9) p1 = d - s;
+    let p2 = p1 + (Math.sign(sig - p1) || s); if (p2 < 0 || p2 > 9) p2 = p1 - (Math.sign(sig - p1) || s);
+    return [d, p1, p2];
+  });
+  compases.push([largas[3]]);
+  comp = { plan, compases, elegidos: [null, null, null, null], revisiones: 0 };
+}
+/* En pantallas angostas (celular) van 2 compases por renglón: los 4 en una fila salían diminutos. Los botones siguen la
+   misma grilla (2 columnas: compases 1 y 2 arriba, 3 y 4 abajo). */
+let angosto = false;
+function dibujarMelodia() {
+  const cont = $('#pentagrama'); cont.innerHTML = ''; cont.classList.add('ancho');
+  angosto = cont.clientWidth < 460;
+  const fila = document.querySelector('.compases-elegir'); if (fila) fila.classList.toggle('angosto', angosto);
+  const W = angosto ? 330 : 610, H = angosto ? 230 : 125;
+  const VF = Vex.Flow, r = new VF.Renderer(cont, VF.Renderer.Backends.SVG);
+  r.resize(W, H);
+  const c = r.getContext(); c.setFillStyle('#3A3128'); c.setStrokeStyle('#3A3128');
+  comp.compases.forEach((cs, i) => {
+    // [x, y, ancho] de cada compás
+    const [x, y, w] = angosto ? [i % 2 ? 180 : 5, i < 2 ? 5 : 110, i % 2 ? 145 : 175] : [i ? 195 + (i - 1) * 135 : 5, 5, i ? 135 : 190];
+    const st = new VF.Stave(x, y, w);
+    if (i === 0 || (angosto && i === 2)) st.addClef('treble');
+    if (i === 0) st.addTimeSignature('4/4');
+    if (i === 3) st.setEndBarType(VF.Barline.type.END);
+    st.setContext(c).draw();
+    const notas = cs.map((d, k) => new VF.StaveNote({ keys: [claveEsc(d)], duration: cs.length === 1 ? 'w' : k ? 'q' : 'h', auto_stem: true }));
+    VF.Formatter.FormatAndDraw(c, st, notas);
+  });
+  cont.setAttribute('role', 'img');
+  cont.setAttribute('aria-label', 'Melodía en 4/4: ' + comp.compases.map((cs, i) => 'compás ' + (i + 1) + ', ' + cs.map((d, k) => nomEsc(d) + (cs.length === 1 ? ' redonda' : k ? ' negra' : ' blanca')).join(', ')).join('; '));
+  const svg = cont.querySelector('svg'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.removeAttribute('width'); svg.removeAttribute('height'); svg.style.width = '100%'; svg.style.height = 'auto';
+}
+/* al girar el celular o cambiar el ancho de la ventana: rearmar el dibujo solo si cambia de una fila a dos */
+window.addEventListener('resize', () => { if (modo === 'componer' && comp && ($('#pentagrama').clientWidth < 460) !== angosto) dibujarMelodia(); });
+function sonarComposicion() {
+  audio(); const t0 = ctx.currentTime + .08, negra = .5;
+  comp.compases.forEach((cs, i) => {
+    const t = t0 + i * 4 * negra, g = comp.elegidos[i];
+    if (g) ACORDE_GRADO[g].forEach(d => piano(t, midiEsc(d) - 12, 4 * negra - .05, .11));
+    cs.forEach((d, k) => piano(t + (k ? (k + 1) * negra : 0), midiEsc(d), cs.length === 1 ? 4 * negra : k ? negra : 2 * negra, .26));
+  });
+}
+function pintarComposicion() {
+  const r = $('#respuestas'); r.replaceChildren(); r.classList.add('componer');
+  const fila = document.createElement('div'); fila.className = 'compases-elegir' + (angosto ? ' angosto' : '');
+  const revisar = document.createElement('button');
+  revisar.type = 'button'; revisar.className = 'btn principal revisar'; revisar.textContent = 'Revisar';
+  const listo = () => { revisar.disabled = comp.elegidos.some(x => !x); };
+  comp.plan.forEach((correcta, i) => {
+    const col = document.createElement('div'); col.className = 'compas-elegir'; col.setAttribute('role', 'group'); col.setAttribute('aria-label', 'Compás ' + (i + 1));
+    GRADOS_COMP.forEach(g => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'grado'; b.textContent = g; b.dataset.g = g; b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => {
+        comp.elegidos[i] = g; col.classList.remove('bien', 'mal');
+        const pista = col.querySelector('.era'); if (pista) pista.remove();
+        col.querySelectorAll('.grado').forEach(x => x.setAttribute('aria-pressed', x === b));
+        listo();
+      });
+      col.append(b);
+    });
+    fila.append(col);
+  });
+  revisar.addEventListener('click', () => revisarComposicion(fila));
+  r.append(fila, revisar); listo();
+}
+function revisarComposicion(fila) {
+  comp.revisiones++;
+  const cols = [...fila.children];
+  let bien = 0;
+  comp.plan.forEach((correcta, i) => {
+    const ok = comp.elegidos[i] === correcta, col = cols[i];
+    if (ok) bien++;
+    col.classList.toggle('bien', ok); col.classList.toggle('mal', !ok);
+    const pista = col.querySelector('.era'); if (pista) pista.remove();
+    if (!ok && comp.revisiones >= 2) { const e = document.createElement('span'); e.className = 'era'; e.textContent = correcta; col.append(e); }
+  });
+  if (comp.revisiones === 1) {
+    intentos += 4; aciertos += bien; racha = bien === 4 ? racha + 1 : 0;
+    $('#aciertos').textContent = aciertos; $('#intentos').textContent = intentos; $('#racha').textContent = racha;
+  }
+  bien === 4 ? sonidoBien() : sonidoMal();
+  veredicto(bien === 4 ? '¡Sí! Termina en casa.' : bien + ' de 4', bien === 4);
+  $('#regla').textContent = bien === 4 || comp.revisiones >= 2 ? comp.compases.map((cs, i) => nomEsc(cs[0]) + ' → ' + comp.plan[i]).join(' · ') : '';
+}
 let modo = 'inversion', visibles = Object.keys(MODOS), actual = null, esperando = false;
 let aciertos = 0, intentos = 0, racha = 0;
 function marcar(ok) {
@@ -140,6 +266,13 @@ function botones(ops, correcta, regla) {
   });
 }
 function nueva() {
+  const r = $('#respuestas'); r.classList.remove('componer'); $('#pentagrama').classList.remove('ancho');
+  if (modo === 'componer') {
+    nuevaComposicion(); dibujarMelodia(); veredicto(''); $('#regla').textContent = '';
+    $('#pregunta').textContent = '¿I, IV o V en cada compás?';
+    pintarComposicion();
+    return;
+  }
   if (modo === 'grados') {
     // una triada de la escala de Do, saltando una nota (do-mi-sol, re-fa-la…): ¿cómo se llama?
     let g; do { g = Math.floor(Math.random() * 7); } while (actual && actual.g === g);
@@ -182,11 +315,12 @@ function pintarModos() {
 /* lo usa leccion.js: 'grados' (Armonizar la escala mayor) deja solo los 7 acordes de Do; 'inversiones', los tres de inversiones */
 function prepararLeccion(cual) {
   if (cual === 'grados') { visibles = ['grados']; modo = 'grados'; }
+  else if (cual === 'componer') { visibles = ['componer']; modo = 'componer'; }   // 8-dic-2026: lección 52
   else { visibles = ['inversion', 'nombre', 'barra']; modo = 'inversion'; }
   pintarModos(); nueva();
 }
 $('#siguiente').addEventListener('click', nueva);
-$('#escuchar').addEventListener('click', () => actual && sonarAcorde(actual.claves));
+$('#escuchar').addEventListener('click', () => modo === 'componer' ? comp && sonarComposicion() : actual && sonarAcorde(actual.claves));
 const pedido = new URLSearchParams(location.search).get('modo');
 if (pedido && MODOS[pedido]) modo = pedido;
 pintarModos(); nueva();

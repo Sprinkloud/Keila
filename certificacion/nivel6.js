@@ -1,5 +1,5 @@
-/* Certificación de maestros · lecturas del NIVEL 6 (21-nov-2026): «Enseñar a un adulto que empieza» y «La biblioteca de
-   partituras, las hojas de práctica y el entrenador de oído». No son secretas: van en el sitio para que abran al instante.
+/* Certificación de maestros · lecturas del NIVEL 6 (21-nov-2026): «Enseñar a un adulto que empieza» y «Partituras con
+   acordes, las hojas de práctica y el entrenador de oído» (título cambiado el 8-dic-2026, para no confundirla con las partituras del club). No son secretas: van en el sitio para que abran al instante.
    Las preguntas que salen de estas lecturas están en Registro_Sprinkloud/maestros/CertBanco6.js: si cambia un párrafo,
    hay que revisar que sus preguntas sigan saliendo de aquí. Sin citas bíblicas (regla de la dueña). */
 window.CERT_LECTURAS = window.CERT_LECTURAS || {};
@@ -36,7 +36,7 @@ window.CERT_LECTURAS[6] = {
 
     <h3>La canción que él eligió</h3>
     <p>Un adulto casi siempre viene por una canción. La que le recuerda a su papá, la de su boda, la que siempre quiso tocar. Esa canción es tu mejor aliada.</p>
-    <p>Búscala con la cuenta de MuseScore del club; si no está, súbele a MuseScore un PDF o una imagen que encuentres en internet para que la convierta. Si la partitura está sobre su nivel, no le dices «más adelante» ni se la das tal cual: <b>la adaptas</b> y empiezan por una parte corta. Tocar algo de su canción desde las primeras clases es lo que lo hace practicar.</p>
+    <p>Búscala en las partituras del club; si no está, anótala en Canciones en espera. Si su etapa le queda grande, no le dices «más adelante» ni le das la original: <b>le bajas una etapa</b> y empiezan por una parte corta. Tocar algo de su canción desde las primeras clases es lo que lo hace practicar.</p>
 
     <h3>Dulzura sin infantilizar</h3>
     <p>La dulzura y el carisma no son solo para los niños. Con un adulto también hay que generar cercanía y confianza: saludarlo por su nombre, sonreír, preguntarle por su día, celebrar con él.</p>
@@ -64,7 +64,7 @@ window.CERT_LECTURAS[6] = {
       <li><b>Sí:</b> «Vas bien: esto no te salía la semana pasada». <b>No:</b> «A tu edad es normal que cueste más».</li>
       <li><b>Sí:</b> mostrarle para qué sirve en su canción. <b>No:</b> «Confía, más adelante lo vas a entender».</li>
       <li><b>Sí:</b> diez minutos al día con una meta pequeña. <b>No:</b> la misma tarea larga que no pudo cumplir.</li>
-      <li><b>Sí:</b> su canción, adaptada. <b>No:</b> «Eso cuando termines el libro».</li>
+      <li><b>Sí:</b> su canción, en su etapa. <b>No:</b> «Eso cuando termines el libro».</li>
       <li><b>Sí:</b> tratarlo como a un igual que está aprendiendo. <b>No:</b> diminutivos y premios de niño.</li>
       <li><b>Sí:</b> «Me equivoqué, es Fa sostenido». <b>No:</b> corregirlo en silencio, como si él hubiera leído mal.</li>
       <li><b>Sí:</b> recibirlo con alegría aunque no practicó. <b>No:</b> recordarle que sin práctica las clases no rinden.</li>
@@ -78,7 +78,7 @@ window.CERT_LECTURAS[6] = {
     </ol>
     <p class="fuente">Malcolm Knowles, los supuestos de la andragogía (cómo aprenden los adultos). Carl Rogers, sobre la escucha y la aceptación. Lo demás es la forma de enseñar del Club musical Sprinkloud.</p>` },
 
-  herramientas: { titulo: 'La biblioteca de partituras, las hojas de práctica y el entrenador de oído', minutos: 5, html: `
+  herramientas: { titulo: 'Partituras con acordes, las hojas de práctica y el entrenador de oído', minutos: 5, html: `
     <p>Estas tres herramientas están en el sitio del club, en Material gratis. Las vas a usar con todos tus alumnos, y con los adultos son especialmente útiles: les dejan tocar una canción desde el primer día y practicar teoría en ratos cortos.</p>
 
     <h3>La biblioteca de «Partituras con acordes»</h3>
@@ -94,7 +94,7 @@ window.CERT_LECTURAS[6] = {
     <p>La biblioteca tiene canciones tradicionales y clásicas: infantiles, villancicos, y piezas famosas como Para Elisa o Greensleeves. Están en Do mayor, Sol mayor, La menor y Do menor.</p>
     <p>No hay canciones de moda, de películas ni de artistas actuales. La app es abierta, y publicar ahí una melodía con derechos de autor expone al club a reclamos. Por eso solo van obras de <b>dominio público</b>.</p>
     <p>Cada canción dice que es un <b>cover</b> y de quién es el original, por ejemplo «Cover · original de Ludwig van Beethoven». Así se le da crédito al autor.</p>
-    <p>Si tu alumno quiere una canción con derechos, no va en la biblioteca: la adaptas tú en MuseScore 4, como aprendiste en los niveles anteriores.</p>
+    <p>Si tu alumno quiere una canción con derechos, no va en esta app: está en las partituras del club (nivel 1), o la anotas en Canciones en espera.</p>
 
     <h3>Abrir y mandar una canción</h3>
     <ol>

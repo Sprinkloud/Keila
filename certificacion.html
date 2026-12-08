@@ -211,22 +211,22 @@ window.CERT_LECTURAS = window.CERT_LECTURAS || {};
 const PROGRAMA = [
   { nombre: 'Conectar', libro: 'Pulso', horas: 2.5,
     logro: 'Aprendes a recibir a un alumno y a dar una clase por videollamada en la que toca y sale contento.',
-    puedes: ['Dar una primera clase en la que el alumno toca desde el primer día.', 'Armar una clase de 30 o 60 minutos por bloques: el instrumento con pausas, el pizarrón, un juego y el ritmo.','Preparar tu aula en línea: el sonido, la cámara y la regla del retraso.', 'Poner el nombre de las notas en una partitura con MuseScore 4 y sacarla en PDF.', 'Explicar un tema del libro en un pizarrón de Miro, como para un niño.'] },
+    puedes: ['Dar una primera clase en la que el alumno toca desde el primer día.', 'Armar una clase de 30 o 60 minutos por bloques: el instrumento con pausas, el pizarrón, un juego y el ritmo.','Preparar tu aula en línea: el sonido, la cámara y la regla del retraso.', 'Usar en clase las partituras del club: elegir la etapa, compartirla con sonido y bajar el tempo.', 'Explicar un tema del libro en un pizarrón de Miro, como para un niño.'] },
   { nombre: 'Pasos pequeños', libro: 'Primeras lecturas', horas: 2.5,
-    logro: 'Aprendes a enseñar cualquier tema en pasos pequeños y a simplificar una canción.',
-    puedes: ['Enseñar algo nuevo en tres momentos: lo muestras, lo hacen juntos y lo hace solo.', 'Comprobar que entendió sin preguntarle «¿entendiste?».', 'Simplificar una canción en MuseScore 4 y entregarla en PDF y MP3.', 'Usar en la clase el piano o el violín virtual, y el bosque.'] },
+    logro: 'Aprendes a enseñar cualquier tema en pasos pequeños y a llevar una canción de una etapa a la siguiente.',
+    puedes: ['Enseñar algo nuevo en tres momentos: lo muestras, lo hacen juntos y lo hace solo.', 'Comprobar que entendió sin preguntarle «¿entendiste?».', 'Elegir la etapa de una canción y subirla un escalón a la vez.', 'Usar en la clase el piano o el violín virtual, y el bosque.'] },
   { nombre: 'La música por el cuerpo', libro: 'Lectura y ritmo', horas: 2,
     logro: 'Aprendes a enseñar el pulso y el ritmo con el cuerpo, la voz y una sola nota del instrumento.',
-    puedes: ['Enseñar un ritmo con el cuerpo, con las sílabas del club y con una sola nota.', 'Guiar por videollamada: uno marca y el otro lo sigue.', 'Ayudar a un alumno que pierde el pulso y se frustra.', 'Usar la app de ritmo en la clase y cambiar de tonalidad en MuseScore 4.'] },
+    puedes: ['Enseñar un ritmo con el cuerpo, con las sílabas del club y con una sola nota.', 'Guiar por videollamada: uno marca y el otro lo sigue.', 'Ayudar a un alumno que pierde el pulso y se frustra.', 'Usar la app de ritmo en la clase y la etapa 3 de las partituras del club.'] },
   { nombre: 'Motivar', libro: 'Intervalos, escalas y acordes', horas: 2.5,
-    logro: 'Aprendes a cuidar las ganas del alumno y a adaptarle la canción que él eligió.',
-    puedes: ['Cuidar las tres cosas que sostienen las ganas: elegir, sentirse capaz y sentirse acompañado.', 'Dejar una tarea que sí se hace: una sola meta pequeña.', 'Adaptar la canción que eligió el alumno y escribirle los acordes en MuseScore 4.', 'Usar las apps de partituras con acordes, de acordes e inversiones y de armaduras.'] },
+    logro: 'Aprendes a cuidar las ganas del alumno y a ofrecerle canciones a su nivel para que elija.',
+    puedes: ['Cuidar las tres cosas que sostienen las ganas: elegir, sentirse capaz y sentirse acompañado.', 'Dejar una tarea que sí se hace: una sola meta pequeña.', 'Ofrecerle 2 o 3 canciones del club en su etapa y usar la etapa 4, con acordes.', 'Usar las apps de partituras con acordes, de acordes e inversiones y de armaduras.'] },
   { nombre: 'Corregir sin apagar', libro: 'Tonalidad', horas: 2,
     logro: 'Aprendes a corregir sin apagar al alumno y a resolver un problema antes de la clase siguiente.',
     puedes: ['Corregir lo que hizo, nunca lo que es: en privado y sin comparar.', 'Resolver un malentendido el mismo día, antes de la clase siguiente.', 'Leer en tu panel cómo va cada alumno y saber qué hacer en cada caso.', 'Usar el círculo de quintas y el entrenador de oído.'] },
   { nombre: 'Enseñar a adultos', libro: 'Músico completo', horas: 2,
     logro: 'Aprendes a acompañar a un adulto que empieza de cero.',
-    puedes: ['Planear las primeras clases de un adulto, con la canción que él quiere tocar.', 'Hacerle ver cada avance, con dulzura y sin tratarlo como a un niño.', 'Responder cuando dice «soy muy torpe, mejor lo dejo».', 'Elegirle material: la biblioteca de partituras y las hojas de práctica.'] },
+    puedes: ['Planear las primeras clases de un adulto, con la canción que él quiere tocar.', 'Hacerle ver cada avance, con dulzura y sin tratarlo como a un niño.', 'Responder cuando dice «soy muy torpe, mejor lo dejo».', 'Elegirle material: las partituras con acordes y las hojas de práctica.'] },
   { nombre: 'Enseñar a enseñar', libro: 'Los modos griegos', horas: 2,
     logro: 'Aprendes a guiar a la familia, a cuidar al alumno que está por irse y a elegir la herramienta justa.',
     puedes: ['Guiar a la familia para la práctica en casa: un hábito a la vez.', 'Ver las señales de un alumno que está por irse y armarle un plan de un mes.', 'Elegir, entre todas las herramientas del club, la que necesita cada alumno.', 'Decir con tus palabras cuál es tu forma de enseñar.'] }
@@ -329,7 +329,7 @@ function inicio() {
       ${paso(4, 'entregas', 'Tus entregas', ent.map(e => e.nombre).join(' · ') || 'Tus trabajos de este nivel', pasEnt)}
     </ul>
     ${certs ? `<h2 class="subtitulo">Tus certificados</h2><ul class="certs">${certs}</ul>` : ''}
-    <p><button class="enlace" data-ir="programa">Cómo funciona la certificación</button></p></div>`;
+    <p><button class="enlace" data-ir="programa">Cómo funciona la certificación</button>${window.CERT_ANEXO ? ` · <button class="enlace" data-ir="anexo">Anexo opcional: MuseScore Studio</button>` : ''}</p></div>`;
 }
 
 function programa() {
@@ -348,9 +348,9 @@ function programa() {
       <ol>
         <li><b>Lees «Ser educador».</b> Cómo se enseña, con casos de clase.</li>
         <li><b>Lees el libro del nivel.</b> La teoría que vas a enseñar, con las mismas palabras que lee tu alumno.</li>
-        <li><b>Lees «Tus herramientas».</b> Las apps del club, tu panel, Miro y MuseScore 4.</li>
+        <li><b>Lees «Tus herramientas».</b> Las apps del club, tu panel, Miro y las partituras del club.</li>
         <li><b>Das la prueba.</b> Son 20 preguntas y se aprueba con ${estado ? estado.aprobarCon : 85}.</li>
-        <li><b>Mandas tus entregas.</b> Son trabajos de verdad: una partitura, un pizarrón, un caso resuelto. Cada una dice con qué se aprueba, y Keila las revisa una por una.</li>
+        <li><b>Mandas tus entregas.</b> Son trabajos de verdad: un plan de clase, un pizarrón, un caso resuelto. Cada una dice con qué se aprueba, y Keila las revisa una por una.</li>
       </ol>
       <h3>Los 7 niveles</h3>
       ${PROGRAMA.map((x, i) => `<section class="prog-nivel"><h4>Nivel ${i + 1} · ${esc(x.nombre)}</h4>
@@ -376,7 +376,17 @@ function lectura(id) {
   if (!l) { setTimeout(() => { if (vista.v === id) pintar(); }, 400); return `<div class="vista">${volver}${cargando('Abriendo la lectura…')}</div>`; }
   return `<div class="vista">${volver}
     <article class="hoja lectura"><h2>${esc(l.titulo)}</h2><p class="minutos">Nivel ${n} · lectura de ${l.minutos} minutos</p>${l.html}
+    ${id === 'herramientas' && window.CERT_ANEXO && /anexo/i.test(l.html) ? `<p><button class="enlace" data-ir="anexo">Abrir el anexo: MuseScore Studio (opcional)</button></p>` : ''}
     <div class="fila"><button class="btn" data-leida="${id}">${leidas[n + '-' + id] ? 'Listo' : 'Ya la leí'}</button></div></article></div>`;
+}
+
+/* El anexo opcional de MuseScore Studio (8-dic-2026): no es un paso del nivel, no tiene prueba ni entregas y no se marca como leído. */
+function anexo() {
+  const a = window.CERT_ANEXO;
+  if (!a) { setTimeout(() => { if (vista.v === 'anexo') pintar(); }, 400); return `<div class="vista">${volver}${cargando('Abriendo el anexo…')}</div>`; }
+  return `<div class="vista">${volver}
+    <article class="hoja lectura"><h2>${esc(a.titulo)}</h2><p class="minutos">Opcional · lectura de ${a.minutos} minutos</p>${a.html}
+    <div class="fila"><button class="btn" data-ir="inicio">Volver a mi nivel</button></div></article></div>`;
 }
 
 function verLibro() {
@@ -470,7 +480,7 @@ function pintar() {
   if (!nivelVisto) nivelVisto = nivelActual();
   const v = vista.v;
   app.innerHTML = v === 'educador' || v === 'herramientas' ? lectura(v) : v === 'libro' ? verLibro() : v === 'prueba' ? prueba() : v === 'resultado' ? resultado()
-    : v === 'entregas' ? entregas() : v === 'certificado' ? certificado() : v === 'programa' ? programa() : inicio();
+    : v === 'entregas' ? entregas() : v === 'certificado' ? certificado() : v === 'programa' ? programa() : v === 'anexo' ? anexo() : inicio();
   const hoja = $('#hoja-libro'), libro = libros[nivelVisto];
   if (hoja && libro) {
     hoja.querySelectorAll('[data-img]').forEach(im => { const d = libro.imgs[im.dataset.img]; if (d) im.src = 'data:image/webp;base64,' + d.replace(/-/g, '+').replace(/_/g, '/'); });
@@ -563,5 +573,6 @@ document.addEventListener('DOMContentLoaded', () => { if (clave && vista.v === '
 <script defer src="/certificacion/nivel5.js"></script>
 <script defer src="/certificacion/nivel6.js"></script>
 <script defer src="/certificacion/nivel7.js"></script>
+<script defer src="/certificacion/anexo-musescore.js"></script>
 </body>
 </html>

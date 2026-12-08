@@ -43,7 +43,7 @@ window.CERT_LECTURAS[1] = {
     <p>Muchas veces el alumno toca y toca, tan concentrado en las teclas o en los dedos que ya no oye lo que suena. Repite sin saber si se parece a la canción, no nota sus errores y se frustra: siente que trabaja mucho y no avanza.</p>
     <p>Por eso, con el instrumento, el alumno practica un pedazo y se hace una pausa para escuchar cómo tiene que sonar ese pedazo. Puede sonar desde cualquiera de estas fuentes:</p>
     <ul>
-      <li>el MP3 de su partitura, o la partitura sonando en MuseScore;</li>
+      <li>su canción sonando en las partituras del club;</li>
       <li>tú, tocando ese pedazo;</li>
       <li>la grabación original, en YouTube o donde esté.</li>
     </ul>
@@ -146,7 +146,7 @@ window.CERT_LECTURAS[1] = {
     <div class="clave">1. No esperes dos o tres clases. Un problema, un malentendido o una dificultad se resuelve antes de la clase siguiente, para llegar con todo resuelto y con ánimo nuevo.</div>
     <p>Eso vale para lo que pasa con el alumno y también con su familia: un malentendido por un horario se aclara hoy, con amabilidad.</p>
     <div class="clave">2. Si no avanza con una canción aunque lo intentaste de varias maneras, casi siempre la partitura está sobre su nivel o la canción no significa nada para él.</div>
-    <p>Hay que empujar al alumno a ser constante y a terminar lo que empezó. Pero después de intentarlo todo, no arriesgamos perderlo por insistir: se simplifica la partitura o se cambia la canción. Y si pide una canción de moda que está sobre su nivel, se la adaptas.</p>
+    <p>Hay que empujar al alumno a ser constante y a terminar lo que empezó. Pero después de intentarlo todo, no arriesgamos perderlo por insistir: se le da la misma canción en una etapa más baja o se cambia la canción. Y si pide una canción de moda, búscala en las partituras del club, en la etapa que le toca.</p>
     <h3>Tu práctica de esta semana</h3>
     <ul>
       <li><b>El saludo.</b> Empieza cada clase con el nombre del alumno, una sonrisa y una pregunta sobre su día.</li>
@@ -158,7 +158,7 @@ window.CERT_LECTURAS[1] = {
     </ul>
     <p>Si todavía no tienes alumnos, hazlo con alguien de tu casa: arma una clase de 30 minutos por bloques, con un pizarrón y un juego.</p>
     <p class="fuente">Davidson, Moore, Sloboda y Howe (1998), sobre los maestros de jóvenes instrumentistas. Rita Pierson, «Every kid needs a champion» (2013). Shinichi Suzuki, «Educados con amor». Centro para el Niño en Desarrollo de Harvard, «servir y devolver». Ericsson, Krampe y Tesch-Römer (1993), sobre la práctica deliberada. Wammes, Meade y Fernandes (2016), el efecto del dibujo. Roediger y Karpicke (2006), el efecto de la evocación. Keller, Hoy, Goetz y Frenzel (2016), sobre el entusiasmo del maestro. La misión, la clase por bloques y sus formas de practicar son del Club musical Sprinkloud; los pizarrones son de Keila.</p>` },
-  herramientas: { titulo: 'Tu aula en línea, tu panel y MuseScore 4', minutos: 6, html: `
+  herramientas: { titulo: 'Tu aula en línea, tu panel y las partituras del club', minutos: 7, html: `
     <p>Todas las clases del club son en vivo, por videollamada de Google Meet. Tu aula es una pantalla, y tres cosas deciden si la clase funciona: que el instrumento se oiga, que las manos se vean y que los dos sepan de quién es el turno.</p>
     <h3>El sonido: apaga la cancelación de ruido</h3>
     <p>Meet está hecho para la voz. Su <b>cancelación de ruido</b> borra los sonidos que no son voz, y el propio Google lo avisa: si necesitas que se oiga música, hay que apagarla. Con ella prendida, el piano y el violín se cortan o suenan como bajo el agua.</p>
@@ -185,13 +185,13 @@ window.CERT_LECTURAS[1] = {
     <ol>
       <li><b>Por turnos:</b> tú tocas y él repite, como un eco. Es la base de casi todo.</li>
       <li><b>Él te sigue:</b> tú tocas o cantas con el pulso firme y él toca contigo desde su casa. Él te oye a tiempo; tú lo vas a oír atrasado. No te guíes por lo que oyes, y para saber cómo le sale, pídele después que lo toque solo.</li>
-      <li><b>Con el MP3 en su casa:</b> él pone en su dispositivo el MP3 que le preparaste y toca encima. Tú miras y escuchas. Por eso cada canción se entrega con su MP3.</li>
+      <li><b>Con la canción en su casa:</b> él abre su canción del club y toca encima. Tú miras y escuchas.</li>
     </ol>
     <div class="clave">Cuando en estas lecturas veas «háganlo juntos», en línea quiere decir una de estas tres formas.</div>
     <h3>Mostrar tu pantalla, con sonido</h3>
     <p>Para usar una app del club o poner un audio en la clase:</p>
     <ol>
-      <li>Abre la app (o el MP3) en una pestaña de Chrome.</li>
+      <li>Abre la app o la canción del club en una pestaña de Chrome.</li>
       <li>En Meet, toca <kbd>Presentar ahora</kbd> y elige <kbd>Una pestaña</kbd>.</li>
       <li>Revisa que esté prendido <kbd>Compartir también el audio de la pestaña</kbd> y toca <kbd>Compartir</kbd>.</li>
     </ol>
@@ -209,29 +209,37 @@ window.CERT_LECTURAS[1] = {
       <li><b>El cuaderno</b> de cada alumno guarda la canción en la que trabaja, lo que trabaja en el instrumento y tus notas con fecha.</li>
       <li><b>Libros de la guía:</b> ahí lees la lección antes de la clase, para preparar el tema.</li>
     </ul>
-    <h3>De dónde salen las partituras</h3>
-    <p>Sprinkloud te da acceso a su cuenta <b>PRO de MuseScore</b>. El club te pasa el usuario y la contraseña en privado: no los compartas con nadie, ni con tus alumnos.</p>
+    <h3>Las partituras del club, por etapas</h3>
+    <p>No tienes que escribir ni editar partituras: el club te las da listas. Están en la cuenta del club en <b>musescore.com</b>, son públicas y van en carpetas por instrumento y etapa, por ejemplo «Piano · Etapa 2 · Lectura». El club te pasa el enlace. No hace falta usuario ni contraseña.</p>
+    <p>Cada canción está en varias versiones, una por etapa:</p>
+    <ul>
+      <li><b>Etapa 2:</b> la melodía, con el nombre de cada nota arriba.</li>
+      <li><b>Etapa 3:</b> sin nombres; la mano izquierda toca una sola nota.</li>
+      <li><b>Etapa 4:</b> la izquierda toca los acordes.</li>
+      <li><b>Etapa 5:</b> la derecha también lleva acordes.</li>
+    </ul>
+    <p>Elige la etapa por lo que tu alumno ya sabe, no por su edad. Si todavía no lee el pentagrama, usa la etapa 2.</p>
+    <h3>La canción en la clase y en su casa</h3>
     <ol>
-      <li><b>Busca la canción en musescore.com</b> y descarga la partitura en formato de MuseScore. Así la abres en el editor y la puedes cambiar.</li>
-      <li><b>Si no está:</b> busca en internet un PDF o una imagen de la partitura y súbela a MuseScore, que la convierte en una partitura que se puede editar.</li>
-      <li><b>Revísala nota por nota</b> contra el original: la conversión a veces se equivoca en una nota, una figura o una alteración.</li>
-      <li><b>Adáptala a su nivel</b> en el editor y saca su PDF y su MP3.</li>
+      <li>Abre la canción en una pestaña de Chrome.</li>
+      <li>Compártela con el sonido de la pestaña, como viste arriba.</li>
+      <li>Para que suene más lento, baja el tempo en el menú de los tres puntos.</li>
+      <li>Para repetir un pedazo, toca su primer compás y dale play desde ahí.</li>
     </ol>
-    <p>Si una canción es muy difícil de encontrar, no te quedes días buscándola: ofrécele al alumno otras opciones que le puedan gustar (lo ves en el nivel 4).</p>
-    <h3>MuseScore 4: la partitura a su nivel</h3>
-    <p>Muchas partituras no están al nivel del alumno. En el editor puedes ponerle el nombre a las notas, cambiar la tonalidad, y quitar o poner notas. Después sacas dos archivos: el <b>PDF</b>, para que la imprima, y el <b>MP3</b>, para que escuche cómo tiene que sonar.</p>
-    <p>En el libro 1 el alumno todavía no aprendió a leer partitura. Por eso su partitura lleva el nombre de cada nota dentro de la nota:</p>
-    <ol>
-      <li>Haz clic derecho en un lugar vacío del pentagrama.</li>
-      <li>Elige <kbd>Propiedades de pentagrama/parte</kbd> (<i>Staff/Part properties</i>).</li>
-      <li>Toca <kbd>Propiedades avanzadas de estilo</kbd> (<i>Advanced style properties</i>).</li>
-      <li>En <kbd>Esquema de cabezas de nota</kbd> (<i>Notehead scheme</i>) elige <kbd>Solfeo de do fijo</kbd> (<i>Solfège Fixed Do</i>): escribe do, re, mi… dentro de cada nota.</li>
-    </ol>
-    <p>Para sacar el PDF y el MP3: <kbd>Archivo → Exportar</kbd>, y eliges el formato.</p>
-    <p class="fuente">Los pasos salen del manual oficial de MuseScore, que está en inglés. Los nombres de los menús en español pueden cambiar un poco según tu versión.</p>
+    <p>Haz sonar cada pedazo antes de que lo toque y otra vez después, para que compare. Al terminar la clase, mándale el enlace de su canción: en su casa la abre, la escucha las veces que quiera y toca encima.</p>
+    <h3>Con violín: el violín y su pista</h3>
+    <p>Las canciones de violín tienen dos instrumentos: el violín, con la melodía, y un piano que lo acompaña. Se usan dos etapas:</p>
+    <ul>
+      <li><b>«Violín · Etapa 2 · Lectura»:</b> con el nombre de cada nota, en las cuerdas Re y La.</li>
+      <li><b>«Violín · Etapa 4 · Acordes»:</b> sin nombres, para leer, con el piano que acompaña.</li>
+    </ul>
+    <p>Primero escuchan los dos instrumentos juntos. Después, en el mezclador del reproductor, apaga el violín: queda sonando el piano, y tu alumno toca la melodía con esa pista.</p>
+    <h3>Si la canción no está</h3>
+    <p>Anótala en tu panel, en <b>Canciones en espera</b>: la canción, el artista, el instrumento y la etapa del alumno. Mientras tanto, dale otra canción de su etapa. Cada lunes el club revisa la lista y prepara las canciones.</p>
+    <p>Editar partituras en MuseScore Studio no es parte del trabajo. Si te interesa, está en el anexo opcional, debajo de esta lectura.</p>
     <h3>Tus dos entregas de este nivel</h3>
     <ol>
-      <li>Una canción en MuseScore 4 con el nombre de las notas, exportada en PDF.</li>
+      <li>Tu primer bloque con una canción del club: qué etapa usas, qué pedazo toca, a qué tempo y cuándo lo escucha.</li>
       <li>Una captura de tu pizarrón de Miro explicando un tema del libro 1, como para un niño.</li>
     </ol>` }
 };

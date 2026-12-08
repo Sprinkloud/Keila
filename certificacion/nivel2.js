@@ -73,8 +73,8 @@ window.CERT_LECTURAS[2] = {
     </ol>
     <p>Si todavía no tienes alumnos, hazlo con alguien de tu casa: enséñale algo corto con los tres momentos.</p>
     <p class="fuente">María Montessori (mostrar despacio; de lo concreto a lo abstracto). Lev Vygotsky (la zona de desarrollo próximo). Wood, Bruner y Ross, 1976 (el andamiaje). Charlotte Mason, «Home Education» (lecciones cortas). Shinichi Suzuki, «Educados con amor», y Toru Kumon (pasos pequeños hasta dominar). Barak Rosenshine, «Principios de instrucción», 2012.</p>` },
-  herramientas: { titulo: 'La app de tu instrumento, el bosque y MuseScore 4', minutos: 5, html: `
-    <p>En este nivel conoces por dentro lo que usa tu alumno para practicar, y aprendes a simplificar una partitura.</p>
+  herramientas: { titulo: 'La app de tu instrumento, el bosque y las etapas de las partituras', minutos: 4, html: `
+    <p>En este nivel conoces por dentro lo que usa tu alumno para practicar, y aprendes a llevar una canción de una etapa a la siguiente.</p>
     <h3>El piano virtual y el violín virtual</h3>
     <p>Están en el sitio del club, en Material gratis. Si eres maestro de piano, tienes que manejar el piano virtual; si eres de violín, el violín virtual. Los dos funcionan igual:</p>
     <ul>
@@ -91,41 +91,23 @@ window.CERT_LECTURAS[2] = {
     <ul>
       <li><b>Qué hace cada día:</b> la práctica de hoy, que son 3 o 4 actividades cortas de su lección. Cada actividad empieza con un ejemplo, y los ejercicios cambian cada día.</li>
       <li><b>Qué lo anima:</b> la fogata, que es su racha de días; los malvaviscos, que son sus monedas; y su casita y su álbum, que decora con lo que compra.</li>
-      <li><b>Cómo avanza:</b> pasa a la lección siguiente cuando termina la práctica con 70 % o más en 2 días distintos.</li>
+      <li><b>Cómo avanza:</b> pasa a la lección siguiente cuando termina 2 prácticas con 70 % o más. Pueden ser el mismo día.</li>
       <li><b>Los libros:</b> en la biblioteca del bosque lee los libros de las etapas a las que ya llegó.</li>
     </ul>
     <p>Por ahora el bosque usa el libro de piano para todos los alumnos, también los de violín.</p>
     <p><b>Qué ves tú en tu panel:</b> su racha y cómo va en la app. «No ha entrado», «Sin practicar» (más de 7 días), «Practica poco» (hace 3 a 7 días), «Empezó a practicar», «Practica y avanza» o «Practica, pero no avanza». Ese último es una señal para ti: está entrando, pero el paso le queda grande.</p>
-    <h3>MuseScore 4: quitar y poner notas</h3>
-    <p>Simplificar una partitura es aplicar los pasos pequeños al papel: dejas solo lo que tu alumno puede tocar hoy.</p>
-    <p><b>Para quitar notas:</b></p>
-    <ol>
-      <li>Haz clic en la nota que sobra.</li>
-      <li>Aprieta <kbd>Supr</kbd> (<i>Del</i>). La nota se borra y en su lugar queda un silencio.</li>
-      <li>Para quitar un pedazo entero, haz clic en su primera nota y después <kbd>Mayús</kbd> + clic en la última: queda seleccionado todo el tramo. Con <kbd>Supr</kbd>, todo ese tramo se vuelve silencio.</li>
-      <li>Si quieres que esos compases desaparezcan de la partitura, usa <kbd>Herramientas → Eliminar el rango seleccionado</kbd> (<i>Tools → Remove selected range</i>), o <kbd>Ctrl</kbd> + <kbd>Supr</kbd>.</li>
-    </ol>
-    <p><b>Para poner notas:</b></p>
-    <ol>
-      <li>Haz clic donde quieres escribir y aprieta la tecla <kbd>N</kbd>, o toca el lápiz de la barra de arriba. Entraste al modo de introducción de notas (<i>note input</i>).</li>
-      <li>Elige la duración con un número: <kbd>4</kbd> es corchea, <kbd>5</kbd> es negra y <kbd>6</kbd> es blanca. Los números más chicos son figuras más cortas y los más grandes, más largas.</li>
-      <li>Escribe la nota con su letra: <kbd>C</kbd> es do, <kbd>D</kbd> re, <kbd>E</kbd> mi, <kbd>F</kbd> fa, <kbd>G</kbd> sol, <kbd>A</kbd> la y <kbd>B</kbd> si.</li>
-      <li>Para un silencio, aprieta <kbd>0</kbd> después de elegir la duración.</li>
-      <li>Para salir del modo, aprieta <kbd>N</kbd> otra vez o <kbd>Esc</kbd>.</li>
-    </ol>
-    <p><b>Para sacar los archivos:</b> <kbd>Archivo → Exportar</kbd> (<i>File → Export</i>) y eliges el formato: PDF para que el alumno imprima, y MP3 para que escuche cómo tiene que sonar.</p>
-    <p class="fuente">Los pasos salen del manual oficial de MuseScore Studio 4, que está en inglés. Los nombres de los menús en español pueden cambiar un poco según tu versión.</p>
-    <h3>Qué quitar primero</h3>
+    <h3>Las etapas son pasos pequeños</h3>
+    <p>Las partituras del club (las viste en el nivel 1) son los pasos pequeños aplicados a una canción: la misma canción, en varias etapas.</p>
+    <div class="clave">En el club, simplificar una partitura quiere decir bajar una etapa: la misma canción, un escalón más abajo. Cuando estas lecturas dicen «simplificar», es eso.</div>
     <ul>
-      <li>Las notas de adorno y las más rápidas.</li>
-      <li>Las notas de más en la mano izquierda: deja una sola nota por compás.</li>
-      <li>Los saltos grandes: acércalos.</li>
-      <li>Y recuerda lo del nivel 1: si todavía no lee, ponle el nombre dentro de cada nota.</li>
+      <li><b>Se sube</b> cuando el alumno toca su versión tranquilo y sin parar, a tempo lento.</li>
+      <li><b>Un escalón a la vez:</b> de la etapa 2 a la 3, nunca de la 2 a la 4.</li>
+      <li><b>Dentro de una etapa,</b> se avanza un pedazo por semana.</li>
+      <li><b>Si una etapa le queda grande,</b> se baja una. Es la misma canción, así que no pierde lo que ya sabe.</li>
     </ul>
     <h3>Tus entregas de este nivel</h3>
     <ol>
-      <li>Una canción simplificada para el nivel del libro 2 (si ya tienes alumnos, para uno tuyo), en PDF.</li>
-      <li>El MP3 de esa misma canción.</li>
+      <li>Una canción del club, etapa por etapa: en qué etapa empieza un alumno del libro 2, qué pedazo trabaja cada semana y cuándo sube.</li>
       <li>Un caso escrito: un alumno no entiende la lectura de notas. Cuenta qué pasos pequeños le pones para la próxima clase.</li>
     </ol>` }
 };
