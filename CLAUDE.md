@@ -139,7 +139,7 @@ Pedido de la dueña (28 de octubre de 2026): que alguien que nunca afinó un vio
 - Las figuras suenan con un tono tipo piano sintetizado (`pianoVoice`): Do5 en el pulso y Sol4 a contratiempo.
 - En celulares la paleta ocupa como máximo 38vh y la frase de ayuda se oculta, para que el lienzo sea lo más amplio posible.
 
-## Lección 53: el jónico desde cualquier nota (15-dic-2026, sin subir)
+## Lección 53: el jónico desde cualquier nota (15-dic-2026, publicado en f24fd32)
 - **Pedido de la dueña:** la hoja de la etapa 7, lección 1 preguntaba por los 7 modos y el libro enseña solo el jónico. Ahora la práctica pide el jónico desde distintas notas (ver `Libro_Sprinkloud/CLAUDE.md`).
 - **`practica/hojas.html`:** `T.escalaMayor` y `T.errorEscala` aceptan `jonico: true` (título «Completa el modo jónico», ítems «<X> jónico»). La semana 53 lleva el jónico desde Sol, Do, La, Fa, Si♭ y Mi♭ (3 para completar y 2 para «Encuentra la nota mal») y «¿Tono o semitono?». Fila 53 de la copia de la guía (`/*GUIA*/`): el objetivo nuevo.
 - **`practica/modos.html`:** en la sección de datos, `JONICO_RAICES`, `jonicoDesde(raiz)` (notas escritas con su alteración) y `jonicoFalta(azar)` (la nota que falta, opciones ♭ / natural / ♯ y la regla). El ejercicio nuevo es «Completa el jónico» (`falta`). En la lección 53 (`prepararLeccion`) se ven solo `falta` y, en piano, «Toca el modo» y «Formar en el piano»; «Toca el modo» usa como notas de partida [Do, Re, Fa, Sol, La] cuando solo se conoce el jónico.
