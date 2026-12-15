@@ -78,7 +78,7 @@ Las rutas son cortas, en minúsculas, sin acentos, sin espacios y sin `.html` (`
 - `modosJuego`: Líneas, Espacios, Líneas adicionales (Sol3 a Do4 y La5 a Re6) y Todas, siempre en clave de Sol. El acierto vale en cualquier lugar del violín donde suene esa nota.
 - El pentagrama se dibuja en 320 × 155 para que entren Sol3 y Re6 con sus líneas adicionales. La nota va centrada en el pentagrama, como en la app (`dibujarCentrada`: se dibuja en su propio grupo y se mueve al centro, entre la clave y el final).
 - En celulares y pantallas paradas `.fila-superior` es `display: contents` y todo queda en una columna, con el violín en su caja (sin cambios).
-- **Laptop y computadora (15-dic-2026, sin subir).** La dueña: «el mástil se ve muy pequeño… pon los botones fuera del mástil y quita la caja para que nada lo achique». Aplica con `(min-width: 900px) and (orientation: landscape)`, en `LAPTOP` del JS y en el CSS.
+- **Laptop y computadora (15-dic-2026, publicado).** La dueña: «el mástil se ve muy pequeño… pon los botones fuera del mástil y quita la caja para que nada lo achique». Aplica con `(min-width: 900px) and (orientation: landscape)`, en `LAPTOP` del JS y en el CSS.
   - **Sin caja:** `.interactor-container` y `.fila-superior` son `display: contents`, y `.principal` es una cuadrícula.
   - **Arriba:** el título sube a la fila de «Volver». La primera fila lleva el pentagrama, el panel del juego y «Escala de Do mayor / Todas las notas» (en columna). La leyenda no se muestra.
   - **El violín** ocupa todo el ancho (`grid-column: 1 / -1`) y el alto que queda: `.principal` mide `100dvh − --cabeza − --pie`, que mide `medirLaptop()`.
@@ -149,7 +149,7 @@ Pedido de la dueña (28 de octubre de 2026): que alguien que nunca afinó un vio
 - Las figuras suenan con un tono tipo piano sintetizado (`pianoVoice`): Do5 en el pulso y Sol4 a contratiempo.
 - En celulares la paleta ocupa como máximo 38vh y la frase de ayuda se oculta, para que el lienzo sea lo más amplio posible.
 
-## Libro 5 sin desfase (15-dic-2026, sin subir)
+## Libro 5 sin desfase (15-dic-2026, publicado)
 La dueña revisó el libro 5 («no puedo estar encontrando los mismos errores a cada rato»): cada lección practica lo que su libro enseña, con sus palabras, y nada que no se haya enseñado. Se compararon la hoja, la app del botón, el bosque y el objetivo de la guía de las lecciones 38 a 46.
 - **Hojas (`practica/hojas.html`, `ejerciciosDe`):**
   - 39: progresiones a acordes solo en Do y Sol mayor (el «Lo logré»; antes también Re y Fa); los grados, en Do, Sol y Fa.
@@ -167,7 +167,7 @@ La dueña revisó el libro 5 («no puedo estar encontrando los mismos errores a 
 - **Pruebas:** `pruebas/hojas_test.js` recalcula los 7 tipos nuevos con las cuentas del libro (`progMenor`, `seis`, `iiVI` de `comprobar_soluciones.js`, intervalo y escalas): 4800 hojas, 0 errores; `revisar_hojas.js`: 0 hallazgos. En el navegador a 390 px: hojas 40, 41, 42 (piano) y 43 (violín), oído en la 38 (300 preguntas sin vi ni V7) y el modo ii – V – I (una ronda bien y una mal), sin desbordes ni errores.
   - Los 3 tipos de «lo que faltaba» tienen verificador en `hojas_test.js` con las comprobaciones del libro (`puntoComa`, `notas:<tónica>` y `vecinas`, nuevas en `Libro_Sprinkloud/herramientas/comprobar_soluciones.js`, que ahora también revisan esos 3 ejercicios del libro): 4800 hojas, 0 errores (23 680 respuestas recalculadas). `revisar_hojas.js 320,390 38-43`: 0 hallazgos. En el bosque (preguntas sueltas, 320 y 390 px) los 3 salen con opciones válidas y sin errores.
 
-## Portadas de los libros con márgenes (15-dic-2026, sin subir)
+## Portadas de los libros con márgenes (15-dic-2026, publicado)
 - `sitio/img/libro1.webp` … `libro7.webp` se rehicieron desde las portadas nuevas de piano (`Libro_Sprinkloud/salida/piano/portada-libroN.jpg`, 520 × 832): el subtítulo «Libro N · …» iba de lado a lado y en los libros 4 y 5 tocaba los bordes; ahora respeta los márgenes y en 4 y 5 va en dos líneas. Mismo tamaño y nombre, así que `index.html` no cambia.
 - `node herramientas/comprobar_portadas.js` (en `Libro_Sprinkloud`) avisa si una de estas copias queda vieja, y con `ACTUALIZAR_SITIO=1` la rehace.
 
@@ -842,7 +842,7 @@ Los 7 libros se rehicieron como teoría autodidacta (`Libro_Sprinkloud/rehacer-p
 ## La hoja y las preguntas sueltas del bosque (8-dic-2026)
 - En `practica/hojas.html`, el ejercicio «Toca donde va la nota» (`dibujar`) suma a su campo `limpiar()` (borra lo tocado) y `mostrar()` (dibuja en verde, a la izquierda, dónde iba la nota). En el sitio no cambia nada; lo usa el bosque, que ahora muestra la hoja como preguntas sueltas (ver `App_Bosque/CLAUDE.md`). Las líneas adicionales salen de `lineasPara(k, grupo, color)`.
 
-## Lo nuevo apaga lo anterior (15-dic-2026, sin subir)
+## Lo nuevo apaga lo anterior (15-dic-2026, publicado)
 La dueña: al volver a dar play o al empezar otra cosa, lo anterior seguía sonando y se mezclaba. Regla: lo que empieza apaga lo que sonaba o estaba programado, con un fundido de 40 ms (sin clic). Los efectos cortos (bien, mal, estrella, tambor) siguen yendo directo a los parlantes y no se cortan. Un acorde suena junto.
 - **`practica/sonido-comun.js` (nuevo, `window.SprinkloudSonido`):** lo cargan oído, acordes, modos, piano, violín, ritmo, partituras y afinador.
   - `salida(ctx)`: el bus donde va lo que se puede apagar.
