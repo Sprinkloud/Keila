@@ -77,7 +77,17 @@ Las rutas son cortas, en minúsculas, sin acentos, sin espacios y sin `.html` (`
 - Marcas: por defecto solo van en color las notas de la escala de Do mayor (Do4 a Do5) en primera posición (`escalaDo`). "Todas las notas" colorea las naturales de la cuerda al aire al 3.er dedo (semitonos 0 a 5). Las demás van en crema pálido con su nombre. La nota tocada crece (1.3) con el color de su cuerda y un aro oscuro.
 - `modosJuego`: Líneas, Espacios, Líneas adicionales (Sol3 a Do4 y La5 a Re6) y Todas, siempre en clave de Sol. El acierto vale en cualquier lugar del violín donde suene esa nota.
 - El pentagrama se dibuja en 320 × 155 para que entren Sol3 y Re6 con sus líneas adicionales. La nota va centrada en el pentagrama, como en la app (`dibujarCentrada`: se dibuja en su propio grupo y se mueve al centro, entre la clave y el final).
-- En computadora (900 px o más), `.fila-superior` pone el pentagrama a la izquierda y el panel del juego a la derecha; debajo va el violín, con un ancho según el alto de la pantalla (`100dvh - 520px`) para que todo entre sin scroll (probado en 1280×800). En celulares `.fila-superior` es `display: contents` y todo queda en una columna.
+- En celulares y pantallas paradas `.fila-superior` es `display: contents` y todo queda en una columna, con el violín en su caja (sin cambios).
+- **Laptop y computadora (15-dic-2026, sin subir).** La dueña: «el mástil se ve muy pequeño… pon los botones fuera del mástil y quita la caja para que nada lo achique». Aplica con `(min-width: 900px) and (orientation: landscape)`, en `LAPTOP` del JS y en el CSS.
+  - **Sin caja:** `.interactor-container` y `.fila-superior` son `display: contents`, y `.principal` es una cuadrícula.
+  - **Arriba:** el título sube a la fila de «Volver». La primera fila lleva el pentagrama, el panel del juego y «Escala de Do mayor / Todas las notas» (en columna). La leyenda no se muestra.
+  - **El violín** ocupa todo el ancho (`grid-column: 1 / -1`) y el alto que queda: `.principal` mide `100dvh − --cabeza − --pie`, que mide `medirLaptop()`.
+    - El SVG se recorta arriba y abajo hasta donde llegan las notas, con lugar para la nota tocada (`viewBox` en `dibujarViolin`), y escala con unidades de contenedor (`min(100cqw, 100cqh × --proporcion)`).
+    - La camarita queda sobre el pie, sin tapar notas.
+  - **Laptops angostas** (≤ 1180 px) y bajitas (≤ 700 px de alto): pentagrama y botones más compactos.
+  - **Tamaño del violín, antes → ahora:** 1920×1080: 860 → 1888 px de ancho; 1366×768: 1236 px; 1280×720: 1101 px; 1024×600: 838 px (antes, unos 155).
+  - **Imagen nítida:** `images/violin-mastil-h.webp` pasó de 776×400 a 2328×1200 (204 KB). Se agrandó ×4 con Real-ESRGAN (`realesrgan-x4plus`, ncnn-vulkan, BSD-3, en la GPU) y se bajó a ×3. Tiene la misma proporción, así que las notas siguen en su lugar; también la usa `hojas.html`.
+  - **Prueba:** `node pruebas/violin_laptop.js [carpeta-capturas]` (con el servidor local). Revisa 9 tamaños, la app normal y en modo lección: que el violín se vea, sin scroll horizontal, sin pisar la fila de arriba, que la camarita o «¿Qué hago?» no lo tapen y que tocar una nota la active. Resultado: 18/18. `sonidos_test.js`: 19/19.
 
 ## Afinador de violín (`practica/afinador.html`, ruta `/practica/afinador`)
 
@@ -138,6 +148,28 @@ Pedido de la dueña (28 de octubre de 2026): que alguien que nunca afinó un vio
 - **Modo pastel** (botón "Pizza"): la paleta muestra solo las células de un pulso (`esDeUnPulso`: 9 rítmicas y 3 de silencios) y oculta pestañas, ayuda y dictado. Al tocar una tarjeta, el lienzo muestra la pizza del club (`images/pizza.webp`, la misma de la app; `pastelHTML`) cortada en una parte por figura, proporcional a su duración, empezando a la izquierda y en el sentido del reloj (un cuarto = arriba a la izquierda); los silencios dejan el plato vacío con borde punteado. Con play, tras la cuenta de 4, la célula suena 4 veces (un compás) y se pinta en ocre la parte que suena y su figura. El botón "Pizza" es siempre celeste (`--celeste`; más oscuro cuando está activo) para que se note que es importante (`activate` con `data-sl`). En celulares el pastel y la figura van lado a lado.
 - Las figuras suenan con un tono tipo piano sintetizado (`pianoVoice`): Do5 en el pulso y Sol4 a contratiempo.
 - En celulares la paleta ocupa como máximo 38vh y la frase de ayuda se oculta, para que el lienzo sea lo más amplio posible.
+
+## Libro 5 sin desfase (15-dic-2026, sin subir)
+La dueña revisó el libro 5 («no puedo estar encontrando los mismos errores a cada rato»): cada lección practica lo que su libro enseña, con sus palabras, y nada que no se haya enseñado. Se compararon la hoja, la app del botón, el bosque y el objetivo de la guía de las lecciones 38 a 46.
+- **Hojas (`practica/hojas.html`, `ejerciciosDe`):**
+  - 39: progresiones a acordes solo en Do y Sol mayor (el «Lo logré»; antes también Re y Fa); los grados, en Do, Sol y Fa.
+  - 40: + «¿Qué nota sube en la armónica?» (estaba en la 41).
+  - 41: sin «Completa la escala menor armónica» ni «¿Qué nota sube…?» (son de la 40). Tipos nuevos `progresionMenor` («Escribe i – iv – V – i», en Mi, Re o La menor) y `segundaAumentada` («De la 6 a la 7 de la armónica»: las dos notas, 3 st y «2ª aumentada»). «¿En mayor o en menor?» pasó a «¿Mayor o menor? Di la tonalidad» (la respuesta es la tonalidad, como el libro).
+  - 42: tipos nuevos `seisAcordes` (I, IV, V; vi, ii, iii, en el orden del libro), `iiVI` y `cambiaVecina` («De Do mayor a Sol mayor: Fa pasa a Fa♯»; hasta 3 alteraciones).
+  - 43: + «¿Qué notas de la escala se quitan?» (la 4 y la 7; la 2 y la 6).
+  - La 41 del `GUIA` de la hoja y de `leccion.js`: «Progresiones menores», con la meta nueva del libro.
+  - **Lo que faltaba (la dueña: «agrega lo que falta»):** los 3 ejercicios del libro sin uno igual en la hoja, con las respuestas calculadas:
+    - 38: `T.puntoComa` («¿Punto final o coma?»): «En Re mayor: La → Re» → Punto final; «Semicadencia» → Coma. Termina en el I = punto final, en el V = coma (V → I, I → V o IV → V en Do, Sol, Fa y Re; sin la plagal, que el libro llama «final suave»);
+    - 39: `T.notasAcorde` («Las notas de cada acorde»), el primer ejercicio: «vi en Do mayor» → La · Do · Mi (I, IV, V y vi en Do y Sol mayor);
+    - 42: `T.vecinas` («Las vecinas»): «☐ ← Sol → ☐» → Do (un bemol más, a la izquierda, como en el círculo del libro) y Re (un sostenido más). Tonalidades de hasta 3 alteraciones.
+- **Entrenador de oído (`oido.html`):** «¿Tensión o reposo?» (`reposo.crear(o)`) usa solo los acordes aprendidos: en la 38, I, IV y V; el vi desde la 39 y el V7 desde la 51 (antes la 38 ya tocaba vi y V7). La lección sale de `?semana=` o `?etapa=&leccion=` (`SEMANA`, la misma cuenta de `leccion.js`) y viaja en `crear({ semana, … })`; sin lección suena todo, como antes.
+- **Círculo (`circulo.html`):** modo nuevo «ii – V – I»: se tocan los tres en orden y se corrige al final (verde la progresión, rojo lo que no es, el orden en el veredicto y la regla).
+- **Pruebas:** `pruebas/hojas_test.js` recalcula los 7 tipos nuevos con las cuentas del libro (`progMenor`, `seis`, `iiVI` de `comprobar_soluciones.js`, intervalo y escalas): 4800 hojas, 0 errores; `revisar_hojas.js`: 0 hallazgos. En el navegador a 390 px: hojas 40, 41, 42 (piano) y 43 (violín), oído en la 38 (300 preguntas sin vi ni V7) y el modo ii – V – I (una ronda bien y una mal), sin desbordes ni errores.
+  - Los 3 tipos de «lo que faltaba» tienen verificador en `hojas_test.js` con las comprobaciones del libro (`puntoComa`, `notas:<tónica>` y `vecinas`, nuevas en `Libro_Sprinkloud/herramientas/comprobar_soluciones.js`, que ahora también revisan esos 3 ejercicios del libro): 4800 hojas, 0 errores (23 680 respuestas recalculadas). `revisar_hojas.js 320,390 38-43`: 0 hallazgos. En el bosque (preguntas sueltas, 320 y 390 px) los 3 salen con opciones válidas y sin errores.
+
+## Portadas de los libros con márgenes (15-dic-2026, sin subir)
+- `sitio/img/libro1.webp` … `libro7.webp` se rehicieron desde las portadas nuevas de piano (`Libro_Sprinkloud/salida/piano/portada-libroN.jpg`, 520 × 832): el subtítulo «Libro N · …» iba de lado a lado y en los libros 4 y 5 tocaba los bordes; ahora respeta los márgenes y en 4 y 5 va en dos líneas. Mismo tamaño y nombre, así que `index.html` no cambia.
+- `node herramientas/comprobar_portadas.js` (en `Libro_Sprinkloud`) avisa si una de estas copias queda vieja, y con `ACTUALIZAR_SITIO=1` la rehace.
 
 ## Lección 53: el jónico desde cualquier nota (15-dic-2026, publicado en f24fd32)
 - **Pedido de la dueña:** la hoja de la etapa 7, lección 1 preguntaba por los 7 modos y el libro enseña solo el jónico. Ahora la práctica pide el jónico desde distintas notas (ver `Libro_Sprinkloud/CLAUDE.md`).
@@ -809,3 +841,19 @@ Los 7 libros se rehicieron como teoría autodidacta (`Libro_Sprinkloud/rehacer-p
 
 ## La hoja y las preguntas sueltas del bosque (8-dic-2026)
 - En `practica/hojas.html`, el ejercicio «Toca donde va la nota» (`dibujar`) suma a su campo `limpiar()` (borra lo tocado) y `mostrar()` (dibuja en verde, a la izquierda, dónde iba la nota). En el sitio no cambia nada; lo usa el bosque, que ahora muestra la hoja como preguntas sueltas (ver `App_Bosque/CLAUDE.md`). Las líneas adicionales salen de `lineasPara(k, grupo, color)`.
+
+## Lo nuevo apaga lo anterior (15-dic-2026, sin subir)
+La dueña: al volver a dar play o al empezar otra cosa, lo anterior seguía sonando y se mezclaba. Regla: lo que empieza apaga lo que sonaba o estaba programado, con un fundido de 40 ms (sin clic). Los efectos cortos (bien, mal, estrella, tambor) siguen yendo directo a los parlantes y no se cortan. Un acorde suena junto.
+- **`practica/sonido-comun.js` (nuevo, `window.SprinkloudSonido`):** lo cargan oído, acordes, modos, piano, violín, ritmo, partituras y afinador.
+  - `salida(ctx)`: el bus donde va lo que se puede apagar.
+  - `callarTodo()`: funde y desconecta el bus, cancela los `luego`, la voz (`speechSynthesis`) y los `<audio>`/`<video>`, y llama lo registrado con `alCallar(fn)`.
+  - `luego(ms, fn)`: un `setTimeout` que `callarTodo` cancela.
+  - `nota(ctx, t, linea)`: una línea de una nota a la vez (lo que llega a menos de 50 ms es un acorde).
+  - `tecla(ctx)`: para pianos y violines virtuales: una tecla nueva apaga la anterior, salvo si se tocan juntas.
+- **Por app:** oído, acordes y modos callan todo al escuchar y al pasar a la siguiente (antes se encimaban); piano y violín cortan la nota anterior (sonaban 1,2–1,5 s encima); en el piano, el juego de intervalos va en una línea; ritmo calla al tocar una tarjeta con el ▶ sonando, al volver a dar ▶, en el dictado y al cerrarlo; partituras: ■ Parar funde en vez de cortar de golpe; afinador: escuchar dos veces no duplica.
+- **`practica/lectura.js`:** los 12 clics de la cuenta ya programados seguían sonando después de ■ Parar, Otra lectura o Cerrar. Ahora van por un nodo propio que `parar()` funde. Al empezar calla lo del sitio y lo del bosque (`window.Sonido`).
+- **`hojas.html`** (hecho después, cuando terminó la revisión del libro 5): carga `sonido-comun.js`; el 🔊 de «Lee la melodía» (`tocarMelodia`) calla lo que sonaba con `callarTodo()` (fundido, sin clic) y sus notas van por `salidaHoja(ac)` (la salida común), así lo que empiece después la apaga. Sin `SprinkloudSonido` (la prueba sin navegador, el bosque) sigue como antes. El parche del bosque en `copiar_motores.py` busca estas líneas nuevas.
+- **Pruebas:**
+  - `pruebas/contar_sonidos.js`: instrumento que se inyecta antes de cargar la página. Cuenta las fuentes de audio (osciladores y buffers) que todavía tienen camino hasta los parlantes (`window.__sonido`: `marca`, `viejos`, `nuevos`, `sonando`, `pendientes`, `creadasDesde`). `AudioBufferSourceNode` tiene su propio `start`, por eso se envuelve cada prototipo.
+  - `node pruebas/sonidos_test.js` (con `servidor-local.js` en 8010; `SITIO=<url>` para otra dirección): 19 casos con clics reales y sin errores de consola (el 19 es el 🔊 de la hoja de la lección 13). Local: 19/19. El sitio publicado: falla en 16.
+  - `hojas_test.js` 4800 hojas, 0 errores; `revisar_hojas.js` 0 hallazgos.

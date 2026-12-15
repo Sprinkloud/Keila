@@ -405,12 +405,58 @@
     @media (hover: hover) { .pie-enlaces a:hover { color: var(--pine); } }
     .pie-copy { margin: 0; font-size: .8rem; }
 
+    /* Laptop y computadora (pantalla acostada), 15-dic-2026. La dueña: «el mástil se ve muy pequeño… pon los botones
+       fuera del mástil y quita la caja para que nada lo achique».
+       - Sin caja: .interactor-container y .fila-superior pasan a ser «contents».
+       - El título sube a la fila de «Volver».
+       - Pentagrama, juego y «Escala de Do / Todas las notas» van en una fila arriba.
+       - El mástil, recortado a donde están las notas (dibujarViolin, --proporcion), llena todo el ancho y el alto que
+         queda entre esa fila y el pie (--cabeza y --pie los mide medirLaptop()).
+       En celulares y pantallas paradas no cambia nada. */
+    @media (min-width: 900px) and (orientation: landscape) {
+      .barra-superior { max-width: none; }
+      .cabecera { margin: -44px auto 6px; }
+      .principal {
+        display: grid;
+        grid-template-columns: 1fr minmax(250px, 340px) minmax(0, 720px) auto 1fr;
+        grid-template-rows: auto minmax(220px, 1fr);
+        column-gap: 14px;
+        row-gap: 10px;
+        height: calc(100dvh - var(--cabeza, 70px) - var(--pie, 80px));
+        min-height: 420px;
+        margin-bottom: 0;
+      }
+      .fila-superior, .interactor-container { display: contents; }
+      .fila-superior .contenedor-pentagrama-bloque { grid-column: 2; grid-row: 1; }
+      .fila-superior .panel-juego { grid-column: 3; grid-row: 1; }
+      .ver-notas { grid-column: 4; grid-row: 1; flex-direction: column; flex-wrap: nowrap; justify-content: center; margin: 0; }
+      .interfaz-violin { grid-column: 1 / -1; grid-row: 2; align-self: stretch; min-height: 0; container-type: size; display: grid; place-items: center; }
+      .interfaz-violin .lv { max-width: none; width: min(100cqw, 100cqh * var(--proporcion, 2.9)); height: auto; }
+      .leyenda { display: none; }
+      #footer { margin-top: 0; }
+    }
+    /* laptops angostas: pentagrama y botones más compactos, para que la fila de arriba no crezca a 4 renglones */
+    @media (min-width: 900px) and (max-width: 1180px) and (orientation: landscape) {
+      .principal { grid-template-columns: 1fr minmax(200px, 250px) minmax(0, 720px) auto 1fr; column-gap: 10px; }
+      #pentagrama { max-width: 240px; }
+      .btn-juego { padding: 8px 18px; }
+      .fila-superior .panel-juego { column-gap: 10px; padding: 10px 12px; }
+      .btn-modo { padding: 6px 11px; }
+    }
+    /* laptops bajitas: el pentagrama cede un poco de alto para el violín */
+    @media (min-width: 900px) and (orientation: landscape) and (max-height: 700px) {
+      .fila-superior .contenedor-pentagrama-bloque { padding: 4px; }
+      #pentagrama { max-width: 260px; }
+      .fila-superior .panel-juego { padding: 8px 12px; row-gap: 6px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; }
     }
   </style>
   <script src="/practica/leccion.js"></script>
   <script src="/practica/escalas.js"></script>
+  <script src="/practica/sonido-comun.js"></script>
 </head>
 <body>
 
@@ -638,6 +684,8 @@
     const c = obtenerContextoAudio(); if (c.state === 'suspended') c.resume();
   }, { capture: true, passive: true }));
 
+  /* 15-dic-2026 (la dueña: lo anterior seguía sonando y se mezclaba): cada nota apaga la anterior con un fundido corto
+     (como un arco que cambia de nota). Ver sonido-comun.js */
   function emitirSonido(frecuencia) {
     const ctx = obtenerContextoAudio();
     if (ctx.state === 'suspended') {
@@ -655,7 +703,7 @@
     gainNode.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.2);
 
     osc.connect(gainNode);
-    gainNode.connect(ctx.destination);
+    gainNode.connect(SprinkloudSonido.tecla(ctx));
 
     osc.start();
     osc.stop(ctx.currentTime + 1.2);
@@ -985,9 +1033,30 @@
       return `<g class="lv-n${p.n.tipo === 'alterada' ? ' alterada' : ''}" data-i="${i}" data-cuerda="${p.id}" data-pos="${p.id}-${p.k}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" role="button" aria-label="${nom} en la cuerda ${nombresCuerda[p.id]}"><g class="lv-in"><circle r="${p.r.toFixed(1)}"/><text y="${(p.r * .3).toFixed(1)}" text-anchor="middle" style="font-size:${(p.r * (nom.length > 3 ? .62 : .8)).toFixed(1)}px">${nom}</text></g></g>`; }).join('');
     const caja = document.getElementById('violin');
     caja.dataset.h = String(h);
-    caja.innerHTML = `<svg class="lv" viewBox="0 0 ${W} ${H}" role="group" aria-label="Violín: toca una nota"><image href="/images/violin-mastil${h ? '-h' : ''}.webp" width="${W}" height="${H}"/>${cintas}${notas}</svg>`;
+    // en laptop el dibujo se recorta arriba y abajo hasta donde llegan las notas (con lugar para la nota tocada,
+    // que crece 1,3): el papel de alrededor del mástil ya no ocupa pantalla
+    let vb = `0 0 ${W} ${H}`;
+    if (h && LAPTOP.matches) {
+      const arriba = Math.max(0, Math.min(...posiciones.map(p => xy(p)[1] - 1.45 * p.r)));
+      const abajo = Math.min(H, Math.max(...posiciones.map(p => xy(p)[1] + 1.45 * p.r)));
+      vb = `0 ${arriba.toFixed(1)} ${W} ${(abajo - arriba).toFixed(1)}`;
+      caja.style.setProperty('--proporcion', (W / (abajo - arriba)).toFixed(3));
+    }
+    caja.innerHTML = `<svg class="lv" viewBox="${vb}" role="group" aria-label="Violín: toca una nota"><image href="/images/violin-mastil${h ? '-h' : ''}.webp" width="${W}" height="${H}"/>${cintas}${notas}</svg>`;
     marcarNotas(verNotas);
   }
+  // laptop: el violín llena el alto que queda entre la cabecera y el pie
+  const LAPTOP = matchMedia('(min-width: 900px) and (orientation: landscape)');
+  function medirLaptop() {
+    const raiz = document.documentElement.style, pie = document.getElementById('footer');
+    if (!pie) return;
+    raiz.setProperty('--cabeza', Math.ceil(document.querySelector('.principal').getBoundingClientRect().top + scrollY) + 'px');
+    raiz.setProperty('--pie', Math.ceil(pie.getBoundingClientRect().height) + 'px');
+  }
+  LAPTOP.addEventListener('change', () => { dibujarViolin(); medirLaptop(); });
+  addEventListener('resize', medirLaptop);
+  addEventListener('load', medirLaptop);
+  if (document.fonts) document.fonts.ready.then(medirLaptop);
   // se toca la nota más cercana al dedo (no hace falta caer exacto en el círculo)
   document.getElementById('violin').addEventListener('pointerdown', e => {
     const svg = e.target.closest('.lv'); if (!svg) return;

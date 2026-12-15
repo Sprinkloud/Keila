@@ -40,6 +40,7 @@
   </style>
   <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js" integrity="sha384-NOpv0+9OuhqtqeXLSoULPF4d3UCwlWkmcHkJklpAosC7LpqYvhFCFqqu9QElzbjS" crossorigin="anonymous"></script>
   <script src="/practica/leccion.js"></script>
+  <script src="/practica/sonido-comun.js"></script>
 </head>
 <body>
   <div class="barra">
@@ -96,14 +97,15 @@ const mezclar = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0
 let ctx = null;
 function audio() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); return ctx; }
 const MIDI = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
-function piano(t, midi, dur, gain) {
+function piano(t, midi, dur, gain, destino) {
   const out = ctx.createGain(), hz = 440 * Math.pow(2, (midi - 69) / 12);
   out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(gain, t + .006); out.gain.setTargetAtTime(0.0001, t + dur, .2);
   [[1, 1], [2, .4], [3, .15]].forEach(([h, a]) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = hz * h; g.gain.value = a; o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + .6); });
-  out.connect(ctx.destination);
+  out.connect(destino || SprinkloudSonido.salida(ctx));
 }
+/* 15-dic-2026: lo nuevo apaga lo anterior (sonido-comun.js). El acorde se toca de abajo hacia arriba y suena junto. */
 function sonarAcorde(claves) {
-  audio(); const t = ctx.currentTime + .05;
+  audio(); SprinkloudSonido.callarTodo(); const t = ctx.currentTime + .05;
   claves.forEach((k, i) => { const [l, o] = k.split('/'); piano(t + i * .12, 12 * (Number(o) + 1) + MIDI[l], 1.4, .22); });
 }
 function tono(f, t, dur, gain, tipo) {
@@ -189,11 +191,12 @@ function dibujarMelodia() {
 /* al girar el celular o cambiar el ancho de la ventana: rearmar el dibujo solo si cambia de una fila a dos */
 window.addEventListener('resize', () => { if (modo === 'componer' && comp && ($('#pentagrama').clientWidth < 460) !== angosto) dibujarMelodia(); });
 function sonarComposicion() {
-  audio(); const t0 = ctx.currentTime + .08, negra = .5;
+  audio(); SprinkloudSonido.callarTodo(); const t0 = ctx.currentTime + .08, negra = .5;
   comp.compases.forEach((cs, i) => {
     const t = t0 + i * 4 * negra, g = comp.elegidos[i];
-    if (g) ACORDE_GRADO[g].forEach(d => piano(t, midiEsc(d) - 12, 4 * negra - .05, .11));
-    cs.forEach((d, k) => piano(t + (k ? (k + 1) * negra : 0), midiEsc(d), cs.length === 1 ? 4 * negra : k ? negra : 2 * negra, .26));
+    /* cada nota de la melodía (y cada acorde) se apaga cuando empieza la siguiente */
+    if (g) ACORDE_GRADO[g].forEach(d => piano(t, midiEsc(d) - 12, 4 * negra - .05, .11, SprinkloudSonido.nota(ctx, t, 'acordes')));
+    cs.forEach((d, k) => { const tm = t + (k ? (k + 1) * negra : 0); piano(tm, midiEsc(d), cs.length === 1 ? 4 * negra : k ? negra : 2 * negra, .26, SprinkloudSonido.nota(ctx, tm, 'melodia')); });
   });
 }
 function pintarComposicion() {
@@ -266,6 +269,7 @@ function botones(ops, correcta, regla) {
   });
 }
 function nueva() {
+  SprinkloudSonido.callarTodo();   // la pregunta anterior deja de sonar
   const r = $('#respuestas'); r.classList.remove('componer'); $('#pentagrama').classList.remove('ancho');
   if (modo === 'componer') {
     nuevaComposicion(); dibujarMelodia(); veredicto(''); $('#regla').textContent = '';

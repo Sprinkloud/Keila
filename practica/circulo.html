@@ -130,7 +130,7 @@ function ocultar(g, k) { g.classList.add('oculto'); g.setAttribute('aria-label',
 function mostrarNombre(g) { g.classList.remove('oculto'); g.setAttribute('aria-label', g.dataset.nombre); }
 
 /* ---------- Ejercicios ---------- */
-const MODOS = { donde: '¿Dónde va?', vecinas: 'Vecinas (IV y V)', relativa: 'Relativa menor', acordes: 'Los 6 acordes' };
+const MODOS = { donde: '¿Dónde va?', vecinas: 'Vecinas (IV y V)', relativa: 'Relativa menor', acordes: 'Los 6 acordes', iiVI: 'ii – V – I' };
 let modo = 'donde', visibles = Object.keys(MODOS), esperando = false;
 let aciertos = 0, intentos = 0, racha = 0;
 function marcar(ok) {
@@ -173,6 +173,26 @@ function nueva() {
       g.classList.add(ok ? 'bien' : 'mal'); if (!ok) sitios.menor[i].classList.add('bien');
       marcar(ok); veredicto(ok ? '¡Sí!' : 'Era ' + C_MENORES[i], ok);
       $('#regla').textContent = 'Misma armadura, justo adentro: ' + C_MAYORES[i] + ' → ' + C_MENORES[i];
+    };
+  } else if (modo === 'iiVI') {
+    /* 15-dic-2026 (libro 5 sin desfase): la progresión que gira por el círculo hacia la tónica. Se tocan los tres en orden y
+       se corrige al final (regla de las secuencias): el ii es la relativa menor del IV, el V la vecina de la derecha, el I la casa */
+    sitios.mayor[i].classList.add('marcado');
+    $('#pregunta').textContent = 'Toca ii – V – I de ' + C_MAYORES[i] + ' mayor, en orden';
+    const orden = [['menor', vecina(i, -1)], ['mayor', vecina(i, 1)], ['mayor', i]], tocados = [];
+    const nombreDe = ([tipo, k]) => tipo === 'mayor' ? C_MAYORES[k] : C_MENORES[k];
+    alTocar = (tipo, k, g) => {
+      if (!esperando || tocados.some(([t2, k2]) => t2 === tipo && k2 === k)) return;
+      tocados.push([tipo, k]); g.classList.add('marcado'); toque();
+      $('#regla').textContent = 'Tu orden: ' + tocados.map(nombreDe).join(' → ');
+      if (tocados.length < 3) return;
+      esperando = false; limpiar();
+      const ok = tocados.every(([t2, k2], j) => t2 === orden[j][0] && k2 === orden[j][1]);
+      /* en rojo lo que no es de la progresión; los tres de la progresión quedan en verde (el orden lo dicen el veredicto y la regla) */
+      tocados.forEach(([t2, k2]) => { if (!orden.some(([t3, k3]) => t3 === t2 && k3 === k2)) sitios[t2][k2].classList.add('mal'); });
+      orden.forEach(([t2, k2]) => sitios[t2][k2].classList.add('bien'));
+      marcar(ok); veredicto(ok ? '¡Sí!' : 'Era ' + orden.map(nombreDe).join(' → '), ok);
+      $('#regla').textContent = 'Tu orden: ' + tocados.map(nombreDe).join(' → ') + ' · ii ' + nombreDe(orden[0]) + ' (relativa del IV) → V ' + nombreDe(orden[1]) + ' → I ' + nombreDe(orden[2]);
     };
   } else {
     sitios.mayor[i].classList.add('marcado');

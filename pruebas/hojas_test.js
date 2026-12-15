@@ -113,9 +113,32 @@ const VERIF = {
   /* 7-dic-2026 (revisión de los libros con las fuentes): los tres ejercicios nuevos de las lecciones 27, 41 y 45 */
   '¿2ª o 3ª?': (t, [r]) => { const POS = ['línea 1', 'espacio 1', 'línea 2', 'espacio 2', 'línea 3', 'espacio 3', 'línea 4', 'espacio 4', 'línea 5'];
     const [a, b] = t.toLowerCase().split(' → ').map(x => POS.indexOf(x)); return a >= 0 && b >= 0 && (Math.abs(b - a) + 1) + 'ª' === r; },
-  '¿En mayor o en menor?': (t, [r]) => { const ton = t.startsWith('Sin armadura') ? 'Do' : t.startsWith('Fa♯') ? 'Sol' : t.startsWith('Si♭') ? 'Fa' : null;
+  /* 15-dic-2026 (libro 5 sin desfase): además de mayor o menor, la tonalidad, como pide el libro */
+  '¿Mayor o menor? Di la tonalidad': (t, [r]) => { const ton = t.startsWith('Sin armadura') ? 'Do' : t.startsWith('Fa♯') ? 'Sol' : t.startsWith('Si♭') ? 'Fa' : null;
     const fin = t.match(/termina en (\S+)/)[1], con = (t.match(/con (\S+)$/) || [])[1], may = L.escala(L.nota(ton), L.MAYOR).map(L.nombre), rel = may[5];
-    const esperado = fin === may[0] && !con ? 'Mayor' : fin === rel && con === L.escala(L.nota(rel), L.ARMONICA).map(L.nombre)[6] ? 'Menor' : '?'; return esperado === r || ('esperaba ' + esperado); },
+    const esperado = fin === may[0] && !con ? may[0] + ' mayor' : fin === rel && con === L.escala(L.nota(rel), L.ARMONICA).map(L.nombre)[6] ? rel + ' menor' : '?'; return esperado === r || ('esperaba ' + esperado); },
+  /* 15-dic-2026 (libro 5 sin desfase): los tipos nuevos de las lecciones 41, 42 y 43, con las mismas cuentas del libro */
+  'Escribe i – iv – V – i': (t, rs) => L.comprobar('progMenor', t, rs.join(' – ')),
+  'De la 6 a la 7 de la armónica': (t, [a, b, st, iv]) => { const e = L.escala(L.nota(t.split(' ')[0]), L.ARMONICA), x = L.intervalo(e[5], e[6]);
+    return L.nombre(e[5]) === a && L.nombre(e[6]) === b && x.st === num(st) && x.nombre === iv || ('esperaba ' + L.nombre(e[5]) + ' → ' + L.nombre(e[6]) + ', ' + x.st + ', ' + x.nombre); },
+  'Los 6 acordes de la tonalidad': (t, rs) => L.comprobar('seis', t.split(' ')[0], rs.slice(0, 3).join(', ') + '; ' + rs.slice(3).join(', ')),
+  'Escribe ii – V – I': (t, rs) => L.comprobar('iiVI', t, rs.join(' – ')),
+  '¿Qué nota cambia al pasar a la vecina?': (t, [a, b]) => { const m = t.match(/^De (\S+) mayor a (\S+) mayor$/), ea = L.escala(L.nota(m[1]), L.MAYOR).map(L.nombre), eb = L.escala(L.nota(m[2]), L.MAYOR).map(L.nombre);
+    const cambia = ea.filter(n => !eb.includes(n)), nueva = eb.filter(n => !ea.includes(n)), vecinas = [4, 3].some(k => L.nombre(L.escala(L.nota(m[1]), L.MAYOR)[k]) === m[2]);
+    return vecinas && cambia.length === 1 && nueva.length === 1 && cambia[0] === a && nueva[0] === b || ('esperaba ' + cambia + ' pasa a ' + nueva); },
+  /* 15-dic-2026 («agrega lo que falta»): los tres ejercicios del libro 5 que la hoja no tenía, con las comprobaciones del libro
+     (puntoComa, notas:<tónica> y vecinas de comprobar_soluciones.js) */
+  '¿Punto final o coma?': (t, [r]) => { if (!t.startsWith('En ')) return L.CHK.puntoComa(t.toLowerCase(), r.toLowerCase()) || ('dice ' + r);
+    const m = t.match(/^En (\S+) mayor: (\S+) → (\S+)$/), tipo = ['auténtica', 'semicadencia'].find(x => L.comprobar('cadencia:' + m[1], m[2] + ' → ' + m[3], x));
+    return !tipo ? 'no es auténtica ni semicadencia' : L.CHK.puntoComa(tipo === 'auténtica' ? 'cadencia auténtica' : 'semicadencia', r.toLowerCase()) || ('es ' + tipo + ' y dice ' + r); },
+  'Las notas de cada acorde': (t, rs) => { const m = t.match(/^(\S+) en (\S+) mayor$/), k = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'].indexOf(m[1].toUpperCase());
+    const menor = L.gradoDe(L.nota(m[2]), k).endsWith('m');
+    return (m[1] === (menor ? m[1].toLowerCase() : m[1].toUpperCase())) && L.comprobar('notas:' + m[2], m[1], rs.join('-')) || ('esperaba otras notas o el romano en ' + (menor ? 'minúscula' : 'mayúscula')); },
+  'Las vecinas': (t, [a, b]) => { const m = t.match(/^← (\S+) →$/); return L.CHK.vecinas(m[1], a + ' y ' + b) || ('dice ' + a + ' y ' + b); },
+  '¿Qué notas de la escala se quitan?': (t, [r]) => { const quita = t === 'Pentatónica mayor' ? [3, 6] : [1, 5];
+    const e = L.escala(L.nota('Do'), t === 'Pentatónica mayor' ? L.MAYOR : L.MENOR).filter((_, k) => !quita.includes(k)).map(L.nombre);
+    const sinSemitono = e.every((n, k) => k === 0 || (L.pc(L.nota(n)) - L.pc(L.nota(e[k - 1])) + 12) % 12 >= 2);
+    return sinSemitono && r === 'La ' + (quita[0] + 1) + ' y la ' + (quita[1] + 1); },
   '¿El pulso se parte en 2 o en 3?': (t, [r]) => { const [a, b] = t.split('/').map(Number); return ((b === 8 && a % 3 === 0) ? 'En 3' : 'En 2') === r; },
   /* 8-dic-2026: los temas nuevos de los libros (tiempos fuertes, contratiempo, inversión, cadencias, sensible, tresillo y D.C./D.S.) */
   '¿Tiempo fuerte o débil?': (t, [r]) => { const m = t.match(/^(\d)\/4 · pulso (\d)$/); const n = +m[1], p = +m[2]; return p <= n && (p === 1 ? 'Fuerte' : n === 4 && p === 3 ? 'Semifuerte' : 'Débil') === r; },

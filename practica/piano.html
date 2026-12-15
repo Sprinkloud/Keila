@@ -480,6 +480,7 @@
   </style>
   <script src="/practica/leccion.js"></script>
   <script src="/practica/escalas.js"></script>
+  <script src="/practica/sonido-comun.js"></script>
 </head>
 <body>
 
@@ -777,7 +778,10 @@
     const c = obtenerContextoAudio(); if (c.state === 'suspended') c.resume();
   }, { capture: true, passive: true }));
 
-  function emitirSonidoPiano(frecuencia) {
+  /* 15-dic-2026 (la dueña: lo anterior seguía sonando y se mezclaba): cada tecla apaga la nota anterior con un fundido corto;
+     las teclas de un acorde (las que suenan casi a la vez) siguen juntas. Ver sonido-comun.js. destino: el nodo de una
+     secuencia (las dos notas del intervalo) */
+  function emitirSonidoPiano(frecuencia, destino) {
     const ctx = obtenerContextoAudio();
     if (ctx.state === 'suspended') {
       ctx.resume();
@@ -794,7 +798,7 @@
     gainNode.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.5);
 
     osc.connect(gainNode);
-    gainNode.connect(ctx.destination);
+    gainNode.connect(destino || SprinkloudSonido.tecla(ctx));
 
     osc.start();
     osc.stop(ctx.currentTime + 1.5);
@@ -1099,8 +1103,10 @@
     if (st === intervalo.st) {
       esperandoSiguiente = true;
       const gano = registrarResultado(true);
-      emitirSonidoPiano(notasPiano[intervalo.desde].freq);
-      setTimeout(() => emitirSonidoPiano(notasPiano[index].freq), 380);
+      const S = SprinkloudSonido, ctx = obtenerContextoAudio();
+      S.callarTodo();   // las dos notas del intervalo: la segunda apaga a la primera
+      emitirSonidoPiano(notasPiano[intervalo.desde].freq, S.nota(ctx, ctx.currentTime, 'intervalo'));
+      S.luego(380, () => emitirSonidoPiano(notasPiano[index].freq, S.nota(ctx, ctx.currentTime, 'intervalo')));
       mostrarCuenta(index);
       renderizarDoblePentagrama([notasPiano[intervalo.desde], notasPiano[index]]);
       fb.textContent = (gano ? (estrellasGanadas === 5 ? '¡Cinco estrellas! ' : '¡Ganaste una estrella! ') : '¡Correcto! ') + nombreIntervalo(st).charAt(0).toUpperCase() + nombreIntervalo(st).slice(1) + ': ' + cuentaDe(st) + '.';

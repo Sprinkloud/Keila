@@ -298,6 +298,7 @@
 
 <footer id="footer"><p class="pie-copy">&copy; 2026 Sprinkloud · Club musical</p></footer>
 
+<script src="/practica/sonido-comun.js"></script>
 <script type="module">
   /* pitchy (MIT) para detectar la nota; se carga aparte y el afinador lo usa en cuanto está */
   import { PitchDetector } from '/practica/vendor/pitchy.js';
@@ -413,7 +414,8 @@
     const o = ctx.createOscillator(), filtro = ctx.createBiquadFilter(), g = ctx.createGain(), t = ctx.currentTime;
     o.type = 'sawtooth'; o.frequency.value = f; filtro.type = 'lowpass'; filtro.frequency.value = 2200;
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.18, t + .05); g.gain.setValueAtTime(.18, t + 1.4); g.gain.linearRampToValueAtTime(0, t + 2);
-    o.connect(filtro).connect(g).connect(ctx.destination); o.start(t); o.stop(t + 2.05);
+    /* 15-dic-2026: la nota de referencia anterior se apaga cuando suena otra (sonido-comun.js) */
+    o.connect(filtro).connect(g).connect(SprinkloudSonido.tecla(ctx)); o.start(t); o.stop(t + 2.05);
   }
   function campanita() {
     const t = ctx.currentTime;

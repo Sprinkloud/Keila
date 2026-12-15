@@ -22,6 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,wght@9..144,100,500..700&family=Caveat:wght@600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js" integrity="sha384-NOpv0+9OuhqtqeXLSoULPF4d3UCwlWkmcHkJklpAosC7LpqYvhFCFqqu9QElzbjS" crossorigin="anonymous"></script>
+  <script src="/practica/sonido-comun.js"></script>
   <style>
     /* Mismo sistema visual que las otras herramientas (App_Sprinkloud/DESIGN.md). La partitura va siempre sobre papel claro. */
     :root {
@@ -433,7 +434,8 @@ function tocar() {
   if (audio.state === 'suspended') audio.resume();
   const negra = 60 / Number($('#tempo').value);
   let t = audio.currentTime + 0.1;
-  const salida = audio.createGain(); salida.gain.value = 0.5; salida.connect(audio.destination);
+  SprinkloudSonido.callarTodo();
+  const salida = audio.createGain(); salida.gain.value = 0.5; salida.connect(SprinkloudSonido.salida(audio));
   const voz = (midi, ini, dur, vol, tipo) => {
     const o = audio.createOscillator(), g = audio.createGain();
     o.type = tipo; o.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
@@ -457,8 +459,10 @@ function tocar() {
   sonando.push(setTimeout(parar, fin + 100));
   $('#escuchar').textContent = '■ Parar';
 }
+/* 15-dic-2026: se apaga con un fundido corto (antes x.stop() cortaba en seco y hacía clic); ver sonido-comun.js */
 function parar() {
-  sonando.forEach(x => { if (typeof x === 'number') clearTimeout(x); else try { x.stop(); } catch (e) {} });
+  if (sonando.length) SprinkloudSonido.callarTodo();
+  sonando.forEach(x => { if (typeof x === 'number') clearTimeout(x); else try { x.stop(audio.currentTime + 0.06); } catch (e) {} });
   sonando = [];
   document.querySelectorAll('.n.sonando').forEach(e => e.classList.remove('sonando'));
   $('#escuchar').textContent = '▶ Escuchar';

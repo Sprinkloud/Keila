@@ -476,6 +476,7 @@ body.sin-silabas .sil{display:none}
 }
 </style>
   <script src="/practica/leccion.js"></script>
+  <script src="/practica/sonido-comun.js"></script>
 </head>
 <body>
 
@@ -941,14 +942,16 @@ function clickVoice(dest, t, strong){
   tone(dest, t, strong ? 1560 : 1040, .03, strong ? .3 : .18, "square");
 }
 
-/* Escucha suelta de una célula, sin tocar la reproducción */
+/* Escucha suelta de una célula. 15-dic-2026 (la dueña: lo anterior seguía sonando y se mezclaba): lo nuevo apaga lo
+   anterior, también el ritmo que estaba sonando y el dictado (ver sonido-comun.js) */
 function previewCell(cell){
   audio();
-  const t0 = ctx.currentTime + .05, beat = negraSeg();
+  if(play.on) stopPlay(); else SprinkloudSonido.callarTodo();
+  const t0 = ctx.currentTime + .05, beat = negraSeg(), sal = SprinkloudSonido.salida(ctx);
   let t = 0;
   cell.notes.forEach(n => {
     const d = noteDur(n);
-    if(!n.rest) noteVoice(ctx.destination, t0 + t*beat, enPulso(t), d, beat);
+    if(!n.rest) noteVoice(sal, t0 + t*beat, enPulso(t), d, beat);
     t += d;
   });
 }
@@ -988,7 +991,7 @@ function schedulePass(at){
 function startPlay(skipCount){
   if(!state.pastel && !state.comp.length){ flash("Añade al menos una célula para escuchar", true); return; }
   audio();
-  stopPlay(true);
+  stopPlay(true);   // también calla lo que sonaba (una tarjeta, el dictado)
 
   const beat = segNegra(), bar = compasActual(), pulso = pulsoActual();
   play.ev = buildEvents();
@@ -997,7 +1000,7 @@ function startPlay(skipCount){
 
   session = ctx.createGain();
   session.gain.value = 1;
-  session.connect(ctx.destination);
+  session.connect(SprinkloudSonido.salida(ctx));
 
   const t0 = ctx.currentTime + .12, cuenta = pulsosCuenta();
   if(!skipCount){                                   // cuenta previa en cada play
@@ -1100,6 +1103,7 @@ function golpeRitmo(){
 }
 
 function stopPlay(quiet){
+  SprinkloudSonido.callarTodo();
   document.body.classList.remove('sonando');
   if(play.on && golpes.total) marcarFallos();   // al terminar, las notas sin golpe quedan en rojo (sin mensaje: solo verde y rojo)
   play.on = false;
@@ -1377,7 +1381,7 @@ function fillWithRests(){
 const quiz = {target:null, opts:[], hits:0, tries:0, done:false};
 
 function openQuiz(){ $("#quiz").classList.add("open"); nextQuiz(); }
-function closeQuiz(){ $("#quiz").classList.remove("open"); }
+function closeQuiz(){ $("#quiz").classList.remove("open"); SprinkloudSonido.callarTodo(); }
 
 function nextQuiz(){
   const pool = visibles().filter(c => c.notes.some(n => !n.rest));
@@ -1402,23 +1406,25 @@ function nextQuiz(){
     box.appendChild(b);
   });
   updateQuizScore();
-  setTimeout(hearQuiz, 350);
+  if(play.on) stopPlay(); else SprinkloudSonido.callarTodo();
+  SprinkloudSonido.luego(350, hearQuiz);
 }
 
 function hearQuiz(){
   audio();
-  const beat = negraSeg(), pulso = cmp().pulso, t0 = ctx.currentTime + .12;
+  if(play.on) stopPlay(); else SprinkloudSonido.callarTodo();   // escuchar otra vez no suma dos dictados
+  const beat = negraSeg(), pulso = cmp().pulso, t0 = ctx.currentTime + .12, sal = SprinkloudSonido.salida(ctx);
   const largo = Math.max(1, Math.ceil(rd(cellDur(quiz.target)/pulso, 3)));   // en pulsos
 
   // Cuatro pulsos de preparación y el pulso sigue marcándose bajo la célula:
   // sin esa referencia no hay forma de contar si duró 2, 3 o 4 tiempos.
   for(let b = 0; b <= 4 + largo; b++)
-    clickVoice(ctx.destination, t0 + b*pulso*beat, b === 0 || b === 4);
+    clickVoice(sal, t0 + b*pulso*beat, b === 0 || b === 4);
 
   let t = 4*pulso;
   quiz.target.notes.forEach(n => {
     const d = noteDur(n);
-    if(!n.rest) noteVoice(ctx.destination, t0 + t*beat, enPulso(t), d, beat);
+    if(!n.rest) noteVoice(sal, t0 + t*beat, enPulso(t), d, beat);
     t += d;
   });
 }
