@@ -76,7 +76,7 @@ const VERIF = {
   'Sube un tono o un semitono': (t, [r]) => { const m = t.match(/^(\S+) \+ un (tono|semitono)$/); return (L.pc(L.nota(r.split(' ')[0])) - L.pc(L.nota(m[1])) + 12) % 12 === (m[2] === 'tono' ? 2 : 1); },
   '¿Qué grado es?': (t, [r]) => { const m = t.match(/^(\S+) en (\S+) mayor$/); return L.gradoDe(L.nota(m[2]), ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'].indexOf(r)) === m[1]; },
   '¿Qué nota cambias?': (t, [a, b]) => { const m = t.match(/^Para que (\S+) (mayor|menor) sea \S+ (mayor|menor)$/); return L.triada(L.nota(m[1]), m[2]).map(L.nombre)[1] === a && L.triada(L.nota(m[1]), m[3]).map(L.nombre)[1] === b; },
-  'Encuentra la nota mal': (t, [mal, bien]) => { const m = t.match(/^(\S+) mayor: (.*)$/), e = L.escala(L.nota(m[1]), L.MAYOR).map(L.nombre), x = notas(m[2]);
+  'Encuentra la nota mal': (t, [mal, bien]) => { const m = t.match(/^(\S+) (?:mayor|jónico): (.*)$/), e = L.escala(L.nota(m[1]), L.MAYOR).map(L.nombre), x = notas(m[2]);
     const k = x.findIndex((n, j) => n !== e[j]); return x.filter((n, j) => n !== e[j]).length === 1 && x[k] === mal && e[k] === bien; },
   '¿Reposo o tensión?': (t, [r]) => { const m = t.match(/^En (\S+) mayor, la frase termina en (\S+)$/); return (L.gradoDe(L.nota(m[1]), 0) === m[2] ? 'Reposo' : L.gradoDe(L.nota(m[1]), 4) === m[2] ? 'Tensión' : '?') === r; },
   'Pasa a acordes': (t, rs) => { const m = t.match(/^(.*) en (\S+) mayor$/); const R = ['I', 'ii', 'iii', 'IV', 'V', 'vi', 'vii°'];

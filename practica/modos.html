@@ -84,6 +84,22 @@ function escalaBlanca(m) {
   return { claves, nombres };
 }
 const ORDINAL = ['1ª', '2ª', '3ª', '4ª', '5ª', '6ª', '7ª'];
+/* 15-dic-2026 (la dueña: la lección 1 es el jónico desde distintas notas, para interiorizarlo): el jónico desde una nota
+   (raíz en semitonos desde Do: 7 = Sol, 10 = Si♭) con sus nombres bien escritos, y la pregunta «¿qué nota falta?»:
+   las opciones son la misma letra con ♭, natural y ♯. Lo usan la app (lección 53) y el bosque. */
+const JONICO_RAICES = [7, 2, 9, 5, 10, 3];   // Sol, Re, La, Fa, Si♭, Mi♭: hasta 3 alteraciones
+function jonicoDesde(raiz) {
+  const letra = [0, 0, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6][raiz % 12], nat = [0, 2, 4, 5, 7, 9, 11], mayor = [0, 2, 4, 5, 7, 9, 11, 12];
+  return mayor.map((d, k) => {
+    const l = (letra + k) % 7, real = raiz + d, oct = 4 + Math.round((real - nat[l]) / 12), alt = real - (nat[l] + 12 * (oct - 4));
+    return { nombre: BLANCAS_ES[l] + { '-1': '♭', 0: '', 1: '♯' }[alt], letra: BLANCAS_ES[l], clave: BLANCAS_VF[l] + { '-1': 'b', 0: '', 1: '#' }[alt] + '/' + oct, alt };
+  });
+}
+function jonicoFalta(azar) {
+  const raiz = JONICO_RAICES[Math.floor(azar() * JONICO_RAICES.length)], notas = jonicoDesde(raiz), k = 1 + Math.floor(azar() * 6), l = notas[k].letra;
+  return { raiz, notas, k, correcta: notas[k].nombre, ops: [l + '♭', l, l + '♯'],
+    linea: notas.map((n, j) => j === k ? '?' : n.nombre).join(' · '), regla: 'T-T-S-T-T-T-S: ' + notas.map(n => n.nombre).join(' · ') };
+}
 /* ---------- fin de los datos ---------- */
 const ES_NOTA = { c: 'Do', d: 'Re', e: 'Mi', f: 'Fa', g: 'Sol', a: 'La', b: 'Si' }, ES_ALT = { '#': '♯', b: '♭', '##': ' doble sostenido', bb: ' doble bemol', '': '' };
 const decirClave = k => { const m = k.match(/^([a-g])(##|bb|#|b)?\//); return ES_NOTA[m[1]] + ES_ALT[m[2] || '']; };
@@ -201,7 +217,7 @@ function explorar() {
   };
 }
 function tocarModo() {
-  const m = elegirModoG(conocidos()), raiz = azar([0, 2, 4, 5, 7, 9, 11]), notas = modoDesde(m, raiz);
+  const m = elegirModoG(conocidos()), raiz = azar(aprendidos === 1 ? [0, 2, 5, 7, 9] : [0, 2, 4, 5, 7, 9, 11]), notas = modoDesde(m, raiz);   // lección 1: el jónico desde Do, Re, Fa, Sol o La
   limpiarTeclado(); dibujar(null); $('#respuestas').replaceChildren();
   $('#pregunta').textContent = 'Toca ' + notas[0].nombre + ' ' + m.n.toLowerCase() + ', nota por nota, subiendo';
   actual = () => sonarModo(m, 60 + raiz);
@@ -226,8 +242,8 @@ function tocarModo() {
 }
 
 /* ---------- Ejercicios ---------- */
-const EJERCICIOS = { ver: '¿Qué modo es?', caracteristica: 'Nota característica', oido: 'De oído', explorar: 'Formar en el piano', tocar: 'Toca el modo' };
-let modo = 'ver', visibles = Object.keys(EJERCICIOS), aprendidos = MODOS_G.length, actual = null, esperando = false;
+const EJERCICIOS = { falta: 'Completa el jónico', ver: '¿Qué modo es?', caracteristica: 'Nota característica', oido: 'De oído', explorar: 'Formar en el piano', tocar: 'Toca el modo' };
+let modo = 'ver', visibles = Object.keys(EJERCICIOS).filter(k => k !== 'falta'), aprendidos = MODOS_G.length, actual = null, esperando = false;
 let aciertos = 0, intentos = 0, racha = 0;
 const conocidos = () => MODOS_G.slice(0, aprendidos);
 /* en una lección, el modo nuevo sale la mitad de las veces (7-nov-2026): antes podía no salir nunca */
@@ -264,7 +280,13 @@ function nueva() {
   $('#teclado-modos').hidden = !conPiano; $('#elegir-modo').hidden = modo !== 'explorar'; alTecla = null;
   if (modo === 'explorar') return explorar();
   if (modo === 'tocar') return tocarModo();
-  if (modo === 'ver') {
+  if (modo === 'falta') {
+    const f = jonicoFalta(Math.random), m = MODOS_G[0];
+    actual = () => sonarModo(m, 60 + f.raiz);
+    $('#pregunta').textContent = f.notas[0].nombre + ' jónico: ' + f.linea + '. ¿Qué nota falta?';
+    dibujar(null);
+    botones(f.ops, f.correcta, f.regla, () => dibujarModo(f.notas.map(n => ({ nombre: n.nombre, clave: n.clave, vf: { '-1': 'b', 0: '', 1: '#' }[n.alt] }))));
+  } else if (modo === 'ver') {
     // nombrar un modo por su tecla blanca: sirve desde la primera lección (son los 7 nombres)
     const m = azar(MODOS_G), e = escalaBlanca(m);
     actual = () => sonarModo(m, MIDI_BLANCA[m.blanca]);
@@ -304,8 +326,9 @@ function pintarModos() {
 function prepararLeccion(n, ejercicio, instrumento) {
   aprendidos = Math.max(1, Math.min(MODOS_G.length, n));
   enLeccion = true;
-  visibles = aprendidos === 1 ? ['ver'] : aprendidos === 2 ? ['ver', 'oido'] : ['ver', 'caracteristica', 'oido'];
-  if (instrumento !== 'violin') visibles = visibles.concat(['explorar', 'tocar']);
+  /* lección 1 (15-dic-2026): solo el jónico, desde distintas notas; «¿Qué modo es?» con los 7 sale desde la lección 2 */
+  visibles = aprendidos === 1 ? ['falta'] : aprendidos === 2 ? ['ver', 'oido'] : ['ver', 'caracteristica', 'oido'];
+  if (instrumento !== 'violin') visibles = visibles.concat(aprendidos === 1 ? ['tocar', 'explorar'] : ['explorar', 'tocar']);
   modo = ejercicio && visibles.includes(ejercicio) ? ejercicio : visibles[0];
   pintarModos(); nueva();
 }

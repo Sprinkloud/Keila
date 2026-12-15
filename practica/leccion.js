@@ -95,7 +95,7 @@
     ['Lectura a primera vista y anacrusa', 'Antes de leer una partitura nueva, encontrar su armadura, su compás, sus notas y si tiene anacrusa.'],
     ['Acorde de séptima de dominante', 'Construir el V7 de una tonalidad y decir adónde resuelve.'],
     ['Proyecto: mi primera composición', 'Elegir I, IV o V para acompañar cada compás y revisar que la melodía termine en casa.'],   // 7-dic-2026: el «Lo logré» del libro
-    ['¿Qué es un modo?', 'Explicar qué es un modo y nombrar los 7 modos con su nota casa.'],   // 7-dic-2026: «nota casa», como el libro (en violín no hay teclas)
+    ['¿Qué es un modo?', 'Explicar qué es un modo y escribir el modo jónico desde cualquier nota.'],   // 15-dic-2026: la lección 1 es el jónico desde distintas notas
     ['El modo eólico: la menor natural', 'Escribir el modo eólico y explicar en qué se diferencia del jónico.'],
     ['El modo mixolidio', 'Escribir el modo mixolidio y decir su nota característica.'],
     ['El modo dórico', 'Escribir el modo dórico y decir su nota característica.'],
@@ -168,7 +168,7 @@
     }
   };
   /* modos: el ejercicio que pide el libro en cada lección (etapa 7) */
-  var MODOS_LECCION = { 53: 'ver', 54: 'oido', 55: 'caracteristica', 56: 'oido', 57: 'oido', 58: 'caracteristica', 59: 'oido', 60: 'oido' };
+  var MODOS_LECCION = { 53: 'falta', 54: 'oido', 55: 'caracteristica', 56: 'oido', 57: 'oido', 58: 'caracteristica', 59: 'oido', 60: 'oido' };
 
   /* ---------- Ritmo: compás, tarjetas permitidas y un ritmo de ejemplo ---------- */
   var R = {
@@ -228,6 +228,7 @@
     if (app === 'acordes') return ['<b>Escucha</b> el acorde.', 'Elige su <b>nombre</b>.', 'Cambia de ejercicio.'];
     if (app === 'modos') {
       var ej = MODOS_LECCION[semana];
+      if (ej === 'falta') return ['Mira el <b>jónico</b>.', '¿Qué <b>nota falta</b>?', 'Toca tu <b>respuesta</b>.'];
       return [ej === 'ver' ? 'Mira la <b>escala</b>.' : ej === 'caracteristica' ? 'Mira el <b>modo</b>.' : 'Toca <b>🔊 Escuchar</b>.', ej === 'caracteristica' ? 'Elige su <b>nota característica</b>.' : '¿<b>Qué modo</b> es?', 'Toca tu <b>respuesta</b>.'];
     }
     if (app === 'oido') return ['Toca el <b>botón grande</b>.', 'Elige tu <b>respuesta</b>.', 'Acierta 10.'];
