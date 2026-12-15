@@ -146,6 +146,7 @@ Pedido de la dueña (28 de octubre de 2026): que alguien que nunca afinó un vio
 - **`practica/leccion.js`:** meta de la 53, `MODOS_LECCION[53] = 'falta'` y sus pasos («Mira el jónico», «¿Qué nota falta?», «Toca tu respuesta»).
 - **`pruebas/hojas_test.js`:** «Encuentra la nota mal» acepta «X jónico:».
 - **Comprobado:** `hojas_test.js` (4800 hojas, 0 errores), `revisar_hojas.js` (0 hallazgos) y en vivo la hoja y la app (piano y violín, 390 px, sin errores de consola). Se copió al bosque con `copiar_motores.py`.
+- **Lecciones 54 a 59, el mismo día (sin subir):** como la lección 53 ya no muestra los 7 modos, «¿Qué modo es?» pregunta y ofrece solo los modos aprendidos (`T.queModo` en la hoja, `ver` en `modos.html`). «La nota característica» sale en la hoja desde la lección 55, y la pista de «De oído» la nombra desde ahí (el libro enseña el término en el mixolidio). En una lección, «Toca el modo» parte de Do, Re, Sol o La, como los ejercicios del libro.
 
 ## Hojas: «Toca en el violín» y ritmo siempre (1-dic-2026)
 - **La dueña:** «ritmo, haz algo que constantemente tiene que estar practicando el alumno»; «deja cada lección con ejercicios coherentes donde el alumno interiorice lo que va aprendiendo».

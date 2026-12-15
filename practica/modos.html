@@ -217,7 +217,9 @@ function explorar() {
   };
 }
 function tocarModo() {
-  const m = elegirModoG(conocidos()), raiz = azar(aprendidos === 1 ? [0, 2, 5, 7, 9] : [0, 2, 4, 5, 7, 9, 11]), notas = modoDesde(m, raiz);   // lección 1: el jónico desde Do, Re, Fa, Sol o La
+  /* lección 1: el jónico desde Do, Re, Fa, Sol o La. 15-dic-2026: en las demás lecciones, desde Do, Re, Sol o La, como los
+     ejercicios del libro (antes desde cualquier tecla blanca: Si mixolidio pedía 5 sostenidos) */
+  const m = elegirModoG(conocidos()), raiz = azar(aprendidos === 1 ? [0, 2, 5, 7, 9] : enLeccion ? [0, 2, 7, 9] : [0, 2, 4, 5, 7, 9, 11]), notas = modoDesde(m, raiz);
   limpiarTeclado(); dibujar(null); $('#respuestas').replaceChildren();
   $('#pregunta').textContent = 'Toca ' + notas[0].nombre + ' ' + m.n.toLowerCase() + ', nota por nota, subiendo';
   actual = () => sonarModo(m, 60 + raiz);
@@ -287,12 +289,13 @@ function nueva() {
     dibujar(null);
     botones(f.ops, f.correcta, f.regla, () => dibujarModo(f.notas.map(n => ({ nombre: n.nombre, clave: n.clave, vf: { '-1': 'b', 0: '', 1: '#' }[n.alt] }))));
   } else if (modo === 'ver') {
-    // nombrar un modo por su tecla blanca: sirve desde la primera lección (son los 7 nombres)
-    const m = azar(MODOS_G), e = escalaBlanca(m);
+    /* nombrar un modo por su tecla blanca. 15-dic-2026: solo los modos ya aprendidos, en la pregunta y en las opciones
+       (antes los 7, porque la lección 1 mostraba los 7 nombres; desde el 15-dic la lección 1 es solo el jónico) */
+    const m = elegirModoG(conocidos()), e = escalaBlanca(m);
     actual = () => sonarModo(m, MIDI_BLANCA[m.blanca]);
     $('#pregunta').textContent = 'Empieza en ' + e.nombres[0] + ', con las teclas blancas: ¿qué modo es?';
     dibujar(e.claves); actual();
-    botones(MODOS_G.map(x => x.n), m.n, BLANCAS_ES[m.blanca] + ' → ' + m.n.toLowerCase() + ': ' + m.que);
+    botones(conocidos().map(x => x.n), m.n, BLANCAS_ES[m.blanca] + ' → ' + m.n.toLowerCase() + ': ' + m.que);
   } else if (modo === 'caracteristica') {
     const m = elegirModoG(conocidos().filter(x => x.car !== null)) || MODOS_G[1], e = escalaBlanca(m);
     actual = () => sonarModo(m, MIDI_BLANCA[m.blanca]);
@@ -308,7 +311,8 @@ function nueva() {
     $('#pregunta').textContent = 'Escucha: ¿qué modo es? (todos empiezan en Do)';
     dibujar(null); actual();
     const ops = conocidos().map(x => x.n);
-    botones(ops, m.n, 'Primero: ¿mayor o menor? Después, su nota característica. ' + m.n + ': ' + m.que + '.');
+    /* 15-dic-2026: la nota característica se nombra desde la lección 3, donde el libro la enseña */
+    botones(ops, m.n, (aprendidos > 2 ? 'Primero: ¿mayor o menor? Después, su nota característica. ' : '¿Mayor o menor? ') + m.n + ': ' + m.que + '.');
   }
 }
 function pintarModos() {
