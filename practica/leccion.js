@@ -34,12 +34,21 @@
   var etapa = 0, leccion = semana;
   while (etapa < ETAPAS.length && leccion > ETAPAS[etapa]) leccion -= ETAPAS[etapa++];
   var NIVEL = 'Etapa ' + (etapa + 1) + ' · Lección ' + leccion;
+  /* 16-dic-2026: el libro de violín tiene lecciones propias, así que su lección 3 es la 2 de la guía común. Sus enlaces
+     traen &vn=<número en el libro de violín> y la tarjeta dice ese número (el del libro que tiene el alumno). */
+  if (Number(q.get('vn')) > 0) NIVEL = 'Etapa ' + (etapa + 1) + ' · Lección ' + Number(q.get('vn'));
   /* 16-dic-2026: lecciones que existen solo en el libro de violín (Libro_Sprinkloud/contenido/violin-lecciones.js).
      El libro las abre con ?vl=E-L (etapa y número de lección en el libro de violín). La dueña: «abrí la lección y no
      tiene ninguna lección, solo aparece la app de violín». */
   var PROPIAS_VIOLIN = {
+    /* 16-dic-2026, la dueña: en la lección 1 (el pulso) el botón del violín abre el violín virtual, no la app de ritmo,
+       para trabajar el nombre de las cuerdas (su «En el violín»): sale el nombre y toca su cuerda al aire */
+    '1-1': { tema: 'El pulso · Las 4 cuerdas', meta: 'Decir el nombre de cada cuerda del violín: Sol, Re, La y Mi.',
+             especial: { tipo: 'cuerdas' } },
     '1-2': { tema: 'La escala de Do en tu violín', meta: 'Decir en qué cuerda y con qué dedo va cada nota de la escala de Do.',
              especial: { tipo: 'dedos' } }   // 16-dic-2026, la dueña: el alumno no conoce el pentagrama: sale el nombre y toca su círculo (con el número de dedo)
+    /* (16-dic-2026: la lección «Sol-mi» salió del libro de violín; su modo '1-6' se quitó. El juego `dedos` sigue aceptando
+       `pide: [...]` para pedir solo algunos círculos.) */
   };
   var propia = app === 'violin' && PROPIAS_VIOLIN[q.get('vl')];
   if (propia) { semana = 0; NIVEL = 'Etapa ' + q.get('vl').replace('-', ' · Lección '); }
@@ -214,6 +223,7 @@
   var CAMARA = 'Al final, <b>📷</b> y envíala.';
   function pasos() {
     var instrumento = app === 'violin' ? 'en el violín' : 'en el teclado';
+    if (especial && especial.tipo === 'cuerdas') return ['Toca <b>Empezar</b>.', 'Toca la <b>cuerda</b> que sale.', 'Junta <b>5 estrellas</b>.'];
     if (especial && especial.tipo === 'dedos') return ['Toca <b>Empezar</b>.', 'Toca el <b>círculo</b> de la nota.', 'Junta <b>5 estrellas</b>.'];
     if (especial && especial.tipo === 'escala') return ['Toca <b>Empezar</b>.', 'Toca la escala, <b>subiendo</b>.', 'Junta <b>5 estrellas</b>.'];
     if (especial && especial.tipo === 'lineaEspacio') return ['Toca <b>Empezar</b>.', '¿<b>Línea</b> o <b>espacio</b>?', 'Junta <b>5 estrellas</b>.'];
