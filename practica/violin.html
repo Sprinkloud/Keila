@@ -317,6 +317,16 @@
     .lv-n.tocada circle { fill: #F1E0BC; fill-opacity: 1; stroke: #8F6A2A; stroke-opacity: 1; stroke-width: 1.6; }
     .lv-n.tocada text, .lv-n.bien-escala text { fill: #3A3128; opacity: 1; }
     .lv-n.bien-escala circle { fill: #E1E6CF; fill-opacity: 1; stroke: #48592F; stroke-opacity: 1; stroke-width: 2; }
+    /* 16-dic-2026, lección «La escala de Do en tu violín» (tipo 'dedos'): el alumno todavía no lee el pentagrama. Solo las 8
+       notas de la escala de Do, sin nombre y con el número de dedo adentro; arriba, el nombre que hay que encontrar. */
+    .lv.dedos .lv-n circle { fill-opacity: .94; stroke-opacity: .6; stroke-width: .7; }
+    .lv.dedos .lv-n text { opacity: .9; }
+    .lv-n .t-nombre { display: none; }
+    .lv-n.revela .t-nombre { display: inline; }
+    .lv-n.revela .t-dedo { display: none; }
+    .nombre-nota { font-family: var(--f-display); font-weight: 600; font-size: clamp(2.6rem, 7vw, 3.8rem); line-height: 1.1;
+      color: #48592F; text-align: center; padding: 40px 12px 14px; min-height: 1.1em; }   /* arriba, lugar para las estrellas */
+    .nombre-nota small { display: block; font-family: inherit; font-size: .42em; font-weight: 500; color: #6D6152; }
     .respuestas-juego { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     .respuestas-juego button { min-height: 48px; min-width: 120px; padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-weight: 800; font-size: 1rem; cursor: pointer; }
     .respuestas-juego button.bien { border-color: var(--pine); background: var(--accent-soft); color: var(--pine); }
@@ -431,7 +441,9 @@
       .fila-superior .panel-juego { grid-column: 3; grid-row: 1; }
       .ver-notas { grid-column: 4; grid-row: 1; flex-direction: column; flex-wrap: nowrap; justify-content: center; margin: 0; }
       .interfaz-violin { grid-column: 1 / -1; grid-row: 2; align-self: stretch; min-height: 0; container-type: size; display: grid; place-items: center; }
-      .interfaz-violin .lv { max-width: none; width: min(100cqw, 100cqh * var(--proporcion, 2.9)); height: auto; }
+      /* 16-dic-2026, la dueña: «una cosa es que sea grande y otra que tenga un tamaño exagerado… los botones y las letras
+         quedaron totalmente desproporcionados». Tope de 860 px de ancho (círculos de unos 49 px) y aire alrededor del recorte. */
+      .interfaz-violin .lv { max-width: none; width: min(100cqw, 100cqh * var(--proporcion, 2.9), 860px); height: auto; }
       .leyenda { display: none; }
       #footer { margin-top: 0; }
     }
@@ -684,29 +696,84 @@
     const c = obtenerContextoAudio(); if (c.state === 'suspended') c.resume();
   }, { capture: true, passive: true }));
 
-  /* 15-dic-2026 (la dueña: lo anterior seguía sonando y se mezclaba): cada nota apaga la anterior con un fundido corto
+  /* 16-dic-2026 (la dueña: «el violín suena como piano»): suena un violín de verdad. Son grabaciones de un violín solo
+     (VSCO 2, CC0; ver sonidos/violin/LEEME.md), una cada 2 a 4 semitonos; las notas de en medio salen de la más cercana
+     cambiando la velocidad. Se bajan al abrir la página (11 × 22 KB) y se decodifican con el primer toque. Mientras no
+     estén, suena un arco sintetizado (nunca el tono de piano de antes).
+     15-dic-2026 (la dueña: lo anterior seguía sonando y se mezclaba): cada nota apaga la anterior con un fundido corto
      (como un arco que cambia de nota). Ver sonido-comun.js */
+  const MUESTRAS_VIOLIN = { G3: 55, C4: 60, E4: 64, G4: 67, A4: 69, C5: 72, E5: 76, G5: 79, A5: 81, C6: 84, E6: 88 };
+  const DURA_NOTA = 1.8;
+  const crudoViolin = {}, bufViolin = {};
+  Object.keys(MUESTRAS_VIOLIN).forEach(n => {
+    crudoViolin[n] = fetch('/practica/sonidos/violin/violin-' + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
+  });
+  function decodificarViolin(ctx) {
+    Object.keys(MUESTRAS_VIOLIN).forEach(n => {
+      if (bufViolin[n] !== undefined) return;
+      bufViolin[n] = null;
+      crudoViolin[n].then(ab => {
+        if (!ab) return;
+        const listo = b => {
+          // el MP3 trae unos milisegundos de silencio al principio: se salta, para que la nota salga al instante
+          const d = b.getChannelData(0); let i = 0; while (i < d.length && Math.abs(d[i]) < 0.01) i++;
+          bufViolin[n] = { b, desde: Math.max(0, i - 32) / b.sampleRate };
+        };
+        const p = ctx.decodeAudioData(ab, listo, () => {});
+        if (p && p.catch) p.catch(() => {});
+      });
+    });
+  }
+  ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => decodificarViolin(obtenerContextoAudio()),
+    { capture: true, passive: true, once: true }));
+
   function emitirSonido(frecuencia) {
     const ctx = obtenerContextoAudio();
-    if (ctx.state === 'suspended') {
-      ctx.resume();
+    if (ctx.state === 'suspended') ctx.resume();
+    decodificarViolin(ctx);
+    const t = ctx.currentTime, salida = SprinkloudSonido.tecla(ctx);
+    const midi = 69 + 12 * Math.log2(frecuencia / 440);
+    let cerca = null, dist = 99;
+    Object.keys(MUESTRAS_VIOLIN).forEach(n => {
+      const d = Math.abs(midi - MUESTRAS_VIOLIN[n]);
+      if (bufViolin[n] && d < dist) { dist = d; cerca = n; }
+    });
+    const g = ctx.createGain();
+    g.connect(salida);
+    if (cerca && dist <= 4) {
+      const m = bufViolin[cerca], src = ctx.createBufferSource();
+      src.buffer = m.b;
+      src.playbackRate.value = Math.pow(2, (midi - MUESTRAS_VIOLIN[cerca]) / 12);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.9, t + 0.008);
+      g.gain.setValueAtTime(0.9, t + DURA_NOTA - 0.5);
+      g.gain.exponentialRampToValueAtTime(0.001, t + DURA_NOTA);
+      src.connect(g);
+      src.start(t, m.desde);
+      src.stop(t + DURA_NOTA);
+      return;
     }
-
-    const osc = ctx.createOscillator();
-    const gainNode = ctx.createGain();
-
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(frecuencia, ctx.currentTime);
-
-    gainNode.gain.setValueAtTime(0.0001, ctx.currentTime);
-    gainNode.gain.exponentialRampToValueAtTime(0.4, ctx.currentTime + 0.02);
-    gainNode.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.2);
-
-    osc.connect(gainNode);
-    gainNode.connect(SprinkloudSonido.tecla(ctx));
-
-    osc.start();
-    osc.stop(ctx.currentTime + 1.2);
+    // Respaldo: arco sintetizado (dos sierras apenas desafinadas, filtro y vibrato que entra tarde), sostenido como un arco
+    const filtro = ctx.createBiquadFilter();
+    filtro.type = 'lowpass'; filtro.frequency.value = Math.min(5000, frecuencia * 6); filtro.Q.value = 0.7;
+    const vib = ctx.createOscillator(), vibG = ctx.createGain();
+    vib.frequency.value = 5.5;
+    vibG.gain.setValueAtTime(0, t);
+    vibG.gain.linearRampToValueAtTime(frecuencia * 0.006, t + 0.35);
+    vib.connect(vibG);
+    [-4, 4].forEach(cents => {
+      const o = ctx.createOscillator();
+      o.type = 'sawtooth'; o.frequency.value = frecuencia; o.detune.value = cents;
+      vibG.connect(o.frequency);
+      o.connect(filtro); o.start(t); o.stop(t + DURA_NOTA);
+    });
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.16, t + 0.03);
+    g.gain.linearRampToValueAtTime(0.12, t + 0.25);
+    g.gain.setValueAtTime(0.12, t + DURA_NOTA - 0.5);
+    g.gain.exponentialRampToValueAtTime(0.001, t + DURA_NOTA);
+    filtro.connect(g);
+    vib.start(t); vib.stop(t + DURA_NOTA);
   }
 
   function emitirSonidoError() {
@@ -831,6 +898,7 @@
       feedbackEl.textContent = "Modo libre: Toca cualquier nota";
       feedbackEl.style.color = "var(--texto-debil)";
       renderizarPentagrama('b/4', 'n');
+      const nn = document.getElementById('nombre-nota'); if (nn) nn.textContent = '';
     }
   }
 
@@ -901,12 +969,46 @@
     document.querySelector('.btn-lectura').style.display = 'none';
     /* sin las marcas de la escala de Do: sus colores de cuerda se confundían con el verde y el rojo de la corrección */
     if (cfg.tipo !== 'lineaEspacio') { const v = document.querySelector('.ver-notas'); if (v) v.style.display = 'none'; marcarNotas('ninguna'); }
+    if (cfg.tipo === 'dedos') {
+      document.getElementById('pentagrama').hidden = true;
+      const ley = document.querySelector('.leyenda'); if (ley) ley.style.display = 'none';   // «Notas marcadas / Otras notas» no aplica
+      const caja = document.createElement('div'); caja.id = 'nombre-nota'; caja.className = 'nombre-nota'; caja.setAttribute('aria-live', 'polite');
+      document.querySelector('.contenedor-pentagrama-bloque').append(caja);
+      dibujarViolin();
+    }
+  }
+  /* tipo 'dedos': las 8 notas de la escala de Do en primera posición, cuerda-semitono → dedo y nombre (el del libro) */
+  const DEDOS_DO = { 'sol-5': [3, 'Do', 'grave'], 're-0': [0, 'Re'], 're-2': [1, 'Mi'], 're-3': [2, 'Fa'], 're-5': [3, 'Sol'],
+                     'la-0': [0, 'La'], 'la-2': [1, 'Si'], 'la-3': [2, 'Do', 'agudo'] };
+  const esDedos = () => juegoLeccion && juegoLeccion.tipo === 'dedos';
+  function nuevoDedo() {
+    esperandoSiguiente = false; limpiarSecuencia();
+    const lugares = Object.keys(DEDOS_DO);
+    let pos;
+    do { pos = lugares[Math.floor(Math.random() * lugares.length)]; } while (secuencia && secuencia.pos === pos);
+    const [, nombre, cual] = DEDOS_DO[pos];
+    secuencia = { pos };
+    document.getElementById('nombre-nota').innerHTML = nombre + (cual ? '<small>' + cual + '</small>' : '');
+    avisar('Toca ' + nombre + (cual ? ' ' + cual : '') + ' en el violín', 'var(--dorado)');
+  }
+  function manejarDedo(frec, el) {
+    if (!el) return;
+    const pos = el.dataset.pos, [dedo, nombre, cual] = DEDOS_DO[secuencia.pos], ok = pos === secuencia.pos;
+    const buena = document.querySelector(`#violin .lv-n[data-pos="${secuencia.pos}"]`);
+    el.classList.remove('activa');
+    const cuerda = nombresCuerda[secuencia.pos.split('-')[0]];
+    const lugar = (cual ? nombre + ' ' + cual : nombre) + ': ' + (dedo ? 'dedo ' + dedo + ' en la cuerda ' + cuerda : 'la cuerda ' + cuerda + ' al aire') + '.';
+    if (ok) { emitirSonido(frec); el.classList.add('bien-escala', 'revela'); return terminarRonda(true, '¡Sí! ' + lugar, 1500); }
+    emitirSonidoError();
+    el.classList.add('mal-escala', 'revela');
+    if (buena) buena.classList.add('pista', 'revela');
+    terminarRonda(false, 'Ese es ' + DEDOS_DO[pos][1] + '. ' + lugar, 2600);
   }
   function siguienteDeLeccion() {
-    if (juegoLeccion.tipo === 'escala') nuevaEscala(); else if (juegoLeccion.tipo === 'tono') nuevoTono(); else nuevaLineaEspacio();
+    if (juegoLeccion.tipo === 'dedos') nuevoDedo(); else if (juegoLeccion.tipo === 'escala') nuevaEscala(); else if (juegoLeccion.tipo === 'tono') nuevoTono(); else nuevaLineaEspacio();
   }
   function limpiarSecuencia() {
-    document.querySelectorAll('#violin .lv-n').forEach(n => n.classList.remove('en-escala', 'desde', 'pista', 'mal-escala', 'tocada', 'bien-escala'));
+    document.querySelectorAll('#violin .lv-n').forEach(n => n.classList.remove('en-escala', 'desde', 'pista', 'mal-escala', 'tocada', 'bien-escala', 'revela', 'activa'));
     const r = document.getElementById('respuestas-juego'); if (juegoLeccion && juegoLeccion.tipo !== 'lineaEspacio') { r.hidden = true; r.replaceChildren(); }
   }
   function avisar(texto, color) { const fb = document.getElementById('feedback-juego'); fb.textContent = texto; fb.style.color = color; }
@@ -918,6 +1020,7 @@
     const [tipo, raiz] = elegida.split(':'), t = SprinkloudEscalas.TIPOS[tipo];
     secuencia = { clave: elegida, tipo, notas: SprinkloudEscalas.armar(tipo, raiz), tocadas: [] };
     renderizarPentagrama(secuencia.notas[0].clave, secuencia.notas[0].alt || 'n');
+    if (juegoLeccion.texto) { avisar(juegoLeccion.texto, 'var(--dorado)'); return; }   // 16-dic-2026: lecciones propias del violín, con las palabras de su libro (sin T-T-S)
     avisar('Toca ' + SprinkloudEscalas.titulo(tipo, raiz) + ', nota por nota, subiendo' + (t.formula ? ' (' + t.formula + ')' : ': sus 5 notas') + '. Pon todas las notas y al final te digo cuáles están bien. Empieza aquí:', 'var(--dorado)');
   }
   function nuevoTono() {
@@ -942,6 +1045,7 @@
   }
   function manejarSecuencia(frec, el) {
     if (esperandoSiguiente || !secuencia) return;
+    if (esDedos()) return manejarDedo(frec, el);
     const m = midiDeFrec(frec);
     if (juegoLeccion.tipo === 'tono') {
       const d = m - secuencia.inicio;
@@ -1029,7 +1133,12 @@
     const xy = p => h ? [p.y, MASTIL.W - p.x] : [p.x, p.y];
     const cintas = [2, 3, 5].map(k => { const a = xy(posiciones.find(p => p.id === 'sol' && p.k === k)), b = xy(posiciones.find(p => p.id === 'mi' && p.k === k)), r = posiciones.find(p => p.k === k).r;
       return `<line class="lv-cinta" x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke-width="${(2 * r).toFixed(1)}"/>`; }).join('');
+    const dedos = esDedos();
     const notas = posiciones.map((p, i) => { const [x, y] = xy(p), nom = p.n.label;
+      if (dedos) {
+        const d = DEDOS_DO[p.id + '-' + p.k]; if (!d) return '';
+        return `<g class="lv-n" data-i="${i}" data-cuerda="${p.id}" data-pos="${p.id}-${p.k}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" role="button" aria-label="${d[0] ? 'Dedo ' + d[0] : 'Al aire'} en la cuerda ${nombresCuerda[p.id]}"><g class="lv-in"><circle r="${p.r.toFixed(1)}"/><text class="t-dedo" y="${(p.r * .32).toFixed(1)}" text-anchor="middle" style="font-size:${(p.r * .95).toFixed(1)}px">${d[0]}</text><text class="t-nombre" y="${(p.r * .3).toFixed(1)}" text-anchor="middle" style="font-size:${(p.r * .8).toFixed(1)}px">${d[1]}</text></g></g>`;
+      }
       return `<g class="lv-n${p.n.tipo === 'alterada' ? ' alterada' : ''}" data-i="${i}" data-cuerda="${p.id}" data-pos="${p.id}-${p.k}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" role="button" aria-label="${nom} en la cuerda ${nombresCuerda[p.id]}"><g class="lv-in"><circle r="${p.r.toFixed(1)}"/><text y="${(p.r * .3).toFixed(1)}" text-anchor="middle" style="font-size:${(p.r * (nom.length > 3 ? .62 : .8)).toFixed(1)}px">${nom}</text></g></g>`; }).join('');
     const caja = document.getElementById('violin');
     caja.dataset.h = String(h);
@@ -1037,12 +1146,12 @@
     // que crece 1,3): el papel de alrededor del mástil ya no ocupa pantalla
     let vb = `0 0 ${W} ${H}`;
     if (h && LAPTOP.matches) {
-      const arriba = Math.max(0, Math.min(...posiciones.map(p => xy(p)[1] - 1.45 * p.r)));
-      const abajo = Math.min(H, Math.max(...posiciones.map(p => xy(p)[1] + 1.45 * p.r)));
+      const arriba = Math.max(0, Math.min(...posiciones.map(p => xy(p)[1] - 1.45 * p.r - 6)));
+      const abajo = Math.min(H, Math.max(...posiciones.map(p => xy(p)[1] + 1.45 * p.r + 6)));
       vb = `0 ${arriba.toFixed(1)} ${W} ${(abajo - arriba).toFixed(1)}`;
       caja.style.setProperty('--proporcion', (W / (abajo - arriba)).toFixed(3));
     }
-    caja.innerHTML = `<svg class="lv" viewBox="${vb}" role="group" aria-label="Violín: toca una nota"><image href="/images/violin-mastil${h ? '-h' : ''}.webp" width="${W}" height="${H}"/>${cintas}${notas}</svg>`;
+    caja.innerHTML = `<svg class="lv${dedos ? ' dedos' : ''}" viewBox="${vb}" role="group" aria-label="Violín: toca una nota"><image href="/images/violin-mastil${h ? '-h' : ''}.webp" width="${W}" height="${H}"/>${cintas}${notas}</svg>`;
     marcarNotas(verNotas);
   }
   // laptop: el violín llena el alto que queda entre la cabecera y el pie
@@ -1082,7 +1191,7 @@
   </nav>
   <p class="pie-copy">&copy; 2026 Sprinkloud · Club musical</p>
 </footer>
-<script>window.SprinkloudPractica = { app: 'Violín virtual', detalle: function () { return aciertos ? (juegoLeccion ? (juegoLeccion.tipo === 'escala' ? 'Escalas tocadas sin error: ' : juegoLeccion.tipo === 'tono' ? 'Tono y semitono: ' : '¿Línea o espacio?: ') : 'Juego de notas: ') + aciertos + ' aciertos · ' + estrellasGanadas + ' de 5 estrellas' : 'Exploró las notas en el violín'; } };</script>
+<script>window.SprinkloudPractica = { app: 'Violín virtual', detalle: function () { return aciertos ? (juegoLeccion ? (juegoLeccion.tipo === 'dedos' ? 'La escala de Do en el violín: ' : juegoLeccion.tipo === 'escala' ? 'Escalas tocadas sin error: ' : juegoLeccion.tipo === 'tono' ? 'Tono y semitono: ' : '¿Línea o espacio?: ') : 'Juego de notas: ') + aciertos + ' aciertos · ' + estrellasGanadas + ' de 5 estrellas' : 'Exploró las notas en el violín'; } };</script>
 <script src="/practica/lectura.js"></script>
 <script>
   /* Lectura hablada (Dandelot) con las notas del modo elegido */

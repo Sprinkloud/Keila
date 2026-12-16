@@ -34,7 +34,16 @@
   var etapa = 0, leccion = semana;
   while (etapa < ETAPAS.length && leccion > ETAPAS[etapa]) leccion -= ETAPAS[etapa++];
   var NIVEL = 'Etapa ' + (etapa + 1) + ' · Lección ' + leccion;
-  if (!app || !(semana >= 1 && semana <= 60)) return;
+  /* 16-dic-2026: lecciones que existen solo en el libro de violín (Libro_Sprinkloud/contenido/violin-lecciones.js).
+     El libro las abre con ?vl=E-L (etapa y número de lección en el libro de violín). La dueña: «abrí la lección y no
+     tiene ninguna lección, solo aparece la app de violín». */
+  var PROPIAS_VIOLIN = {
+    '1-2': { tema: 'La escala de Do en tu violín', meta: 'Decir en qué cuerda y con qué dedo va cada nota de la escala de Do.',
+             especial: { tipo: 'dedos' } }   // 16-dic-2026, la dueña: el alumno no conoce el pentagrama: sale el nombre y toca su círculo (con el número de dedo)
+  };
+  var propia = app === 'violin' && PROPIAS_VIOLIN[q.get('vl')];
+  if (propia) { semana = 0; NIVEL = 'Etapa ' + q.get('vl').replace('-', ' · Lección '); }
+  if (!app || !(propia || (semana >= 1 && semana <= 60))) return;
   /* el instrumento (en las hojas sale de la dirección) y el texto de cada uno: los temas «piano / violín» de la guía */
   var ins = app === 'violin' || (rutaHoja || rutaNueva || [])[1] === 'violin' || q.get('i') === 'violin' ? 'violin' : 'piano';   // &i=violin: los libros de violín lo mandan a las apps comunes (modos)
   function para(t) { var p = String(t).split(' / '); return p.length === 2 && (app === 'piano' || app === 'violin' || rutaHoja || rutaNueva) ? p[ins === 'violin' ? 1 : 0] : t; }
@@ -200,10 +209,12 @@
   /* fuera del bloque que copia el bosque (App_Bosque/herramientas/copiar_motores.py): ahí no existen app ni semana */
   /* 14-nov-2026 (la dueña: «las tarjetas están muy largas»): cada paso son dos o tres palabras. La app se entiende sola;
      la tarjeta solo dice qué tocar. */
+  if (propia) { GUIA[0] = [propia.tema, propia.meta]; ESPECIAL.violin[0] = propia.especial; }   // 16-dic-2026: lección propia del violín
   var especial = (app === 'piano' || app === 'violin') ? ESPECIAL[app][semana] : null;
   var CAMARA = 'Al final, <b>📷</b> y envíala.';
   function pasos() {
     var instrumento = app === 'violin' ? 'en el violín' : 'en el teclado';
+    if (especial && especial.tipo === 'dedos') return ['Toca <b>Empezar</b>.', 'Toca el <b>círculo</b> de la nota.', 'Junta <b>5 estrellas</b>.'];
     if (especial && especial.tipo === 'escala') return ['Toca <b>Empezar</b>.', 'Toca la escala, <b>subiendo</b>.', 'Junta <b>5 estrellas</b>.'];
     if (especial && especial.tipo === 'lineaEspacio') return ['Toca <b>Empezar</b>.', '¿<b>Línea</b> o <b>espacio</b>?', 'Junta <b>5 estrellas</b>.'];
     if (especial && especial.tipo === 'lectura') return ['Toca <b>Empezar</b>.', '<b>Di cada nota</b> a tiempo.', 'Tócala ' + instrumento + '.'];

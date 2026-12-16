@@ -3,7 +3,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const RAIZ = __dirname;
 const tipos = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp',
-  '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.xml': 'application/xml', '.txt': 'text/plain', '.json': 'application/json', '.mp4': 'video/mp4' };
+  '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.ttf': 'font/ttf', '.xml': 'application/xml', '.txt': 'text/plain', '.json': 'application/json', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg' };
 const patron = s => new RegExp('^' + s.replace(/\.(?!\*)/g, '\\.').replace(/:[a-z]+/g, '([^/]+)') + '$');
 http.createServer((req, res) => {
   const v = JSON.parse(fs.readFileSync(RAIZ + '/vercel.json', 'utf8'));

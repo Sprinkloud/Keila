@@ -67,7 +67,11 @@
     var bien = notas.map(function (n, i) { return tocadas[i] === n.midi; });
     var aciertos = bien.filter(Boolean).length;
     var errores = notas.map(function (n, i) {
-      return bien[i] ? null : 'nota ' + (i + 1) + ': tocaste ' + (nombreTocada ? nombreTocada(tocadas[i]) : NOMBRE_MIDI[((tocadas[i] % 12) + 12) % 12]) + ', era ' + n.nombre;
+      if (bien[i]) return null;
+      /* 16-dic-2026: la nota correcta en otra octava decía «tocaste Do, era Do»; ahora dice si fue más aguda o más grave */
+      var otraOctava = (tocadas[i] - n.midi) % 12 === 0;
+      if (otraOctava) return 'nota ' + (i + 1) + ': ' + n.nombre + ' ' + (tocadas[i] > n.midi ? 'más agudo' : 'más grave') + ' de lo que va';
+      return 'nota ' + (i + 1) + ': tocaste ' + (nombreTocada ? nombreTocada(tocadas[i]) : NOMBRE_MIDI[((tocadas[i] % 12) + 12) % 12]) + ', era ' + n.nombre;
     }).filter(Boolean);
     return { bien: bien, aciertos: aciertos, texto: aciertos === notas.length ? '¡Todas bien! ' + notas.map(function (n) { return n.nombre; }).join(' · ')
       : 'Bien ' + aciertos + ' de ' + notas.length + '. ' + errores.join('; ') + '.' };
