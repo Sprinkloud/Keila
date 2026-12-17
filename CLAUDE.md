@@ -20,6 +20,11 @@ Sitio web público del Club Musical Sprinkloud, publicado en https://sprinkloud.
 | `servidor-local.js` | Servidor para probar el sitio como en Vercel. No se publica (`.vercelignore`, igual que este archivo). |
 | `api/avisos.js` | **Función de Vercel de los avisos del bosque** (16-dic-2026, publicada en 27b293c; variables puestas por la dueña el mismo día). Ver «Avisos del bosque» abajo. |
 
+## Los libros llevan a Amazon (16-dic-2026, pedido de la dueña; publicado)
+- Cada libro 3D de la portada (el del hero y los 7 del estante) y de Material es un enlace (`<a class="libro3d">`, ventana nueva) a su página de Amazon Kindle. El del hero y los de Material van con `tabindex="-1"` porque están en un bloque `aria-hidden`; los del estante llevan `aria-label` «Comprar el libro N en Amazon».
+- Enlaces: libro 1 `B0H67VFV38`, 2 `B0GX2YKKTY`, 3 `B0HQF3LR33`, 4 `B0HQFTZX8K`, 5 `B0HVQK4D7H`, 6 `B0HW9XRF9T` (`https://www.amazon.com/dp/<código>`); la serie `B0HQ1SMLFN`. **El libro 7 lleva a la serie** hasta que esté en Amazon (sube el 20-dic): entonces cambiar su enlace en `index.html`.
+- El botón «Ver en Amazon Kindle» de Material y `BOSQUE_CLUB.amazon` del bosque (`App_Bosque/js/config.js`) llevan a la serie.
+
 ## Avisos del bosque (`api/avisos.js`, 16-dic-2026, sin subir)
 - Lo único del sitio que corre en el servidor: una función de Vercel (Node, CommonJS, **sin paquetes**). `POST /api/avisos` con `{secreto, avisos: [{endpoint, p256dh, auth, titulo, texto, etiqueta}]}` (hasta 300, de 20 en 20) y responde `{ok, resultados: [{estado}]}` con el código de cada servidor de avisos (201 entregado; 404 o 410, ese celular ya no existe). Sin el secreto: 401; sin variables: 503.
 - Hace lo que Apps Script no puede: firma VAPID (JWT ES256, `dsaEncoding: 'ieee-p1363'`, `sub` = https://sprinkloud.vercel.app, sin correo) y cifra el texto en `aes128gcm` (RFC 8291/8188) con `crypto` de Node.
@@ -34,7 +39,7 @@ Rehecha el 2-nov-2026 con el estilo nuevo, en tres grupos (pedido de la dueña: 
 - **Teoría musical** (sirve para los dos instrumentos): ritmo, hojas de práctica, oído, armaduras, círculo de quintas, acordes e inversiones, modos griegos y palabras de música.
 - **Violín:** violín y pentagrama, afinador y partituras con acordes.
 - **Piano:** piano y pentagrama y partituras con acordes (las partituras son para los dos, por eso van en ambos).
-- **Libros:** solo la serie nueva «Aprendo música con Sprinkloud», con enlace a la búsqueda en Amazon Kindle. **Se quitaron los PDF viejos de Drive** («Primero escucho», «Segundo repito», «Primero escucho violín») para que no confundan.
+- **Libros:** solo la serie nueva «Aprendo música con Sprinkloud», con enlace a la página de la serie en Amazon Kindle (desde el 16-dic-2026; antes, la búsqueda). **Se quitaron los PDF viejos de Drive** («Primero escucho», «Segundo repito», «Primero escucho violín») para que no confundan.
 - Antes (22-oct) se habían quitado "Sujetar el violín" y "Notas en el violín" (Genially) y la página "Sonido & Notas" (su ruta redirige a `/material`; `cdn.tailwindcss.com` salió de la CSP).
 
 ## Privacidad, términos y lanzamiento (2-nov-2026)
