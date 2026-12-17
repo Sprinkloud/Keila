@@ -830,11 +830,20 @@
   /* El teclado va de Do4 a Sol5 (una octava y una quinta), como pidió la dueña: con tantas octavas los alumnos se
      confundían y en el celular no cabía. Alcanza para todos los acordes de tres notas. En el juego cuenta el nombre de
      la nota y, si en el pentagrama está en otra octava, al acertar sale un recordatorio de dónde va en el piano real.
-     notasPiano sigue completo (F2 a C6) porque el pentagrama muestra notas de todo ese rango. */
-  const TECLADO_DESDE = notasPiano.findIndex(n => n.label === 'C4'), TECLADO_HASTA = notasPiano.findIndex(n => n.label === 'G5');
+     notasPiano sigue completo (F2 a C6) porque el pentagrama muestra notas de todo ese rango.
+     17-dic-2026 (la dueña: «añade unas teclas más al piano porque veo que sí alcanzan unas más; recuerda mantener lo
+     estético y proporcionado»): en la computadora las 12 teclas llegaban al tope de 280 px de alto y se ensanchaban
+     (90 × 280, proporción 3,1). Ahora, si caben teclas de 280 px de alto con la proporción 3,9 (unos 72 px de ancho), el
+     teclado sigue hacia arriba, una blanca por vez, hasta Do6: dos octavas completas (15 blancas). En el celular y la
+     tableta, donde las teclas ya tienen la proporción 3,9, no cambia nada: Do4 a Sol5. ajustarRango() lo calcula. */
+  const TECLADO_DESDE = notasPiano.findIndex(n => n.label === 'C4');
+  const TECLADO_BASE = notasPiano.findIndex(n => n.label === 'G5');   // las 12 de siempre
+  const BLANCAS_EXTRA = ['A5', 'B5', 'C6'].map(l => notasPiano.findIndex(n => n.label === l));   // las que se suman si caben
+  let TECLADO_HASTA = TECLADO_BASE;
   const enTeclado = i => i >= TECLADO_DESDE && i <= TECLADO_HASTA;
   // Si la pantalla es muy angosta se muestra un tramo del teclado (ventana) y se mueve con las flechas
-  const totalBlancas = notasPiano.filter((n, i) => n.tipo === 'blanca' && enTeclado(i)).length;
+  const BLANCAS_BASE = notasPiano.filter((n, i) => n.tipo === 'blanca' && i >= TECLADO_DESDE && i <= TECLADO_BASE).length;
+  let totalBlancas = BLANCAS_BASE;
   let inicioVentana = null;
 
   // octava (campo "octava" de notasPiano) -> [nombre largo, nombre corto]
@@ -859,8 +868,20 @@
   /* largo de la tecla blanca ÷ su ancho; para probar otros valores en vivo: ?proporcion=6 */
   const PROPORCION_TECLA = Number(new URLSearchParams(location.search).get('proporcion')) || 3.9;   // 15-nov: la dueña las pidió más cortas, dos veces (5,4 → 4,5 → 3,9)
 
+  const ALTO_TECLA_MAXIMO = 280, ALTO_TECLA_MINIMO = 96;
+
+  /* Cuántas blancas de ALTO_TECLA_MAXIMO de alto y proporción PROPORCION_TECLA caben a lo ancho; las que pasen de 12
+     se suman arriba (La5, Si5, Do6). El 0,02 evita perder la 15.ª por medio píxel (la proporción queda en 3,90). */
+  function ajustarRango(ancho) {
+    const caben = Math.floor(ancho * PROPORCION_TECLA / ALTO_TECLA_MAXIMO + 0.02);
+    const extra = Math.max(0, Math.min(BLANCAS_EXTRA.length, caben - BLANCAS_BASE));
+    TECLADO_HASTA = extra ? BLANCAS_EXTRA[extra - 1] : TECLADO_BASE;
+    totalBlancas = BLANCAS_BASE + extra;
+  }
+
   function blancasVisibles() {
     const ancho = document.getElementById('teclado-piano').clientWidth;
+    ajustarRango(ancho);
     return Math.max(7, Math.min(totalBlancas, Math.floor(ancho / 24)));   // con teclas de 24 px entran las 12 en un celular común
   }
 
@@ -896,7 +917,7 @@
        teclado sale del ancho de la tecla, como en un piano de verdad (una blanca mide unas 6 veces su ancho; aquí 5,4
        para que quede cómodo al pulgar). Antes era 30 % del alto de la pantalla: en el celular, teclas de 28 px de ancho
        y 250 de largo. Tope de 280 px en pantallas grandes y piso de 120. */
-    contenedor.style.height = Math.round(Math.max(96, Math.min(280, anchoTeclaBlanca * PROPORCION_TECLA))) + 'px';
+    contenedor.style.height = Math.round(Math.max(ALTO_TECLA_MINIMO, Math.min(ALTO_TECLA_MAXIMO, anchoTeclaBlanca * PROPORCION_TECLA))) + 'px';
 
     let contadorBlancas = 0;
     const octavasVisibles = {};

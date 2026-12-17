@@ -70,7 +70,7 @@ Las rutas son cortas, en minúsculas, sin acentos, sin espacios y sin `.html` (`
 
 ## Juego de notas del piano (`practica/piano.html`)
 
-- **Teclado de una octava y una quinta** (26-oct-2026): solo Do4 a Sol5, 12 blancas (`TECLADO_DESDE` / `TECLADO_HASTA`, `enTeclado`).
+- **Teclado de una octava y una quinta** (26-oct-2026): solo Do4 a Sol5, 12 blancas (`TECLADO_DESDE` / `TECLADO_HASTA`, `enTeclado`). Desde el 17-dic-2026, en pantallas anchas sigue hasta La5, Si5 o Do6 (ver «Más teclas en pantallas anchas»).
   - La dueña lo pidió porque con tantas octavas los alumnos se confundían y en el celular no cabía.
   - Entran todos los acordes de tres notas. En los de cuatro (7), la nota que pasaría de Sol5 suena una octava más abajo (`obtenerNotasAcorde`). Los acordes funcionan en cualquier tecla.
   - **En el juego cuenta el nombre de la nota** (la letra de `vfKey`), no la octava. Si la nota del pentagrama está en otra octava que la tecla tocada, al acertar sale un recordatorio pequeño (`recordarOctava`, `#recordatorio-octava`), por ejemplo: «En el piano real, este Sol va 1 octava más arriba».
@@ -82,7 +82,7 @@ Las rutas son cortas, en minúsculas, sin acentos, sin espacios y sin `.html` (`
 - Los pentagramas empiezan en x = 28 para que la llave que une clave de Sol y clave de Fa no quede cortada. Las notas van centradas en cada pentagrama (`dibujarCentrada`), como en la app.
 - Plicas con `auto_stem: true` (piano y violín): desde la línea del medio hacia arriba la plica va hacia abajo (Si4 en clave de Sol, Re3 en clave de Fa); por debajo, hacia arriba.
 - Aspecto: el mismo sistema visual que la app de violín (tokens de `App_Sprinkloud/DESIGN.md`: papel, musgo, ocre, Fraunces, Caveat y Nunito Sans, con tema oscuro). El pentagrama y las teclas quedan siempre sobre papel claro.
-- Tiene que funcionar en cualquier dispositivo. El teclado muestra tantas teclas blancas como quepan (24 px cada una como mínimo, de 7 a 12) y las flechas mueven una octava. Al elegir un modo se centra en sus notas; en el juego NO se mueve solo: el alumno busca la octava. Cada octava tiene un tono neutro apenas distinto (`oct-1` a `oct-5`; hasta el 7-nov-2026 eran celeste y rosado) y su nombre encima (`NOMBRE_OCTAVA`: 2 octavas abajo, 1 octava abajo, Octava central, 1 octava arriba, 2 octavas arriba). En computadora se ve completo y las flechas se ocultan. El pie de página no es fijo, los toques miden 44 px y el zoom está permitido.
+- Tiene que funcionar en cualquier dispositivo. El teclado muestra tantas teclas blancas como quepan (24 px cada una como mínimo, de 7 a 12; desde el 17-dic, hasta 15 en pantallas anchas) y las flechas mueven una octava. Al elegir un modo se centra en sus notas; en el juego NO se mueve solo: el alumno busca la octava. Cada octava tiene un tono neutro apenas distinto (`oct-1` a `oct-5`; hasta el 7-nov-2026 eran celeste y rosado) y su nombre encima (`NOMBRE_OCTAVA`: 2 octavas abajo, 1 octava abajo, Octava central, 1 octava arriba, 2 octavas arriba). En computadora se ve completo y las flechas se ocultan. El pie de página no es fijo, los toques miden 44 px y el zoom está permitido.
 
 ## Violín virtual (`practica/violin.html`)
 
@@ -839,6 +839,24 @@ Los 7 libros se rehicieron como teoría autodidacta (`Libro_Sprinkloud/rehacer-p
 - **Ahora** (`construirTecladoPiano` en `piano.html`): el alto sale del ancho de la tecla blanca × `PROPORCION_TECLA` = **3,9** (piso 96 px, tope 280). La dueña lo eligió viéndolo en vivo: 5,4 → 4,5 → 3,9 («más cortas», «un poco más»). En un celular de 390 px: 28 × 109 px; en computadora sigue en 280 (el tope).
 - Para probar otro valor sin tocar el código: `?proporcion=4.5`.
 - **Cómo se revisó en vivo:** un proxy de la sesión en el puerto 8011 reenvía al servidor local (8010) y recarga la página sola cuando cambia un archivo de `practica/`; se abrió en el navegador de Playwright a 390 × 844 y sirve también desde el celular por la IP de la computadora (misma wifi).
+
+## Más teclas en pantallas anchas (17-dic-2026, sin subir; la dueña: «añade unas teclas más al piano porque veo que sí alcanzan unas más; recuerda mantener lo estético y proporcionado»)
+- **Antes:** siempre 12 blancas (Do4–Sol5). En la computadora llegaban al tope de 280 px de alto y se ensanchaban: 90 × 280 px (proporción 3,1) de 1280 a 1920, 81 × 280 (3,5) a 1024. En el celular y la tableta ya tenían la proporción 3,9.
+- **Ahora** (`ajustarRango` en `piano.html`, llamado desde `blancasVisibles`): se cuentan cuántas blancas de 280 px de alto con la proporción 3,9 (unos 72 px de ancho) caben a lo ancho del teclado. Las que pasen de 12 se suman arriba, una por vez, hasta Do6 (`BLANCAS_EXTRA`: La5, Si5, Do6). Con 15 son dos octavas completas, de Do a Do. `TECLADO_HASTA` y `totalBlancas` pasaron a `let` y se recalculan al cambiar el tamaño de la ventana. El tope (`ALTO_TECLA_MAXIMO` 280) y el piso (`ALTO_TECLA_MINIMO` 96) no cambian, y el teclado sigue en la misma columna de 1100 px.
+- **Medido** (`node pruebas/piano_teclado.js [carpeta] [prefijo]`):
+
+| Pantalla | Antes | Ahora |
+|---|---|---|
+| 320 × 568 | 11 de 12 (con flechas), 24 × 96 | igual |
+| 360 × 740 | 12 (Do4–Sol5), 25,5 × 99 | igual |
+| 390 × 844 | 12, 28 × 109 | igual |
+| 768 × 1024 | 12, 59,5 × 232 | igual |
+| 1024 × 600 | 12, 81 × 280 (3,5) | **13 (Do4–La5), 75 × 280 (3,75)** |
+| 1280 × 720, 1366 × 768 y 1920 × 1080 | 12, 90 × 280 (3,1) | **15 (Do4–Do6), 72 × 280 (3,9)** |
+
+- Encima del teclado sale «Octava central | 1 octava arriba | 2 arriba» (el Do6 es la octava 5, con su tono neutro `oct-5`). Las negras quedan en la unión de sus blancas.
+- **Lo que cambia en el juego:** el acorde de 7 desde Do5 suena en su lugar (Do5 Mi5 Sol5 Si♭5; antes el Si♭ bajaba una octava). En los intervalos y las escalas hay más teclas de partida. Las notas que no caben arriba siguen bajando una octava (`obtenerNotasAcorde`), y la regla del nombre de la nota y `recordarOctava` no cambian.
+- **Pruebas:** `piano_teclado.js` mide los 8 tamaños (320, 360, 390, 768, 1024 × 600, 1280 × 720, 1366 × 768, 1920 × 1080) sin fallas: sin scroll de lado, nada se sale, centrado, las negras en su lugar. Prueba también los acordes, el juego, el recordatorio, 40 intervalos y el modo lección (etapa 2-3, semana 28 de intervalos y semana 44 de escalas). Con `PAGINA=/practica/otra.html` mide otra copia. `revision_tamanos.js`: piano sin hallazgos nuevos (los botones de acordes de 34 px a 1280 ya estaban). `sonidos_test.js`: 19/19. Las capturas de antes y después quedaron en `C:\Users\Aby\AppData\Local\Temp\claude\piano-teclas\`.
 
 ## Revisión en 7 tamaños de pantalla con impeccable (15-nov-2026, pedido de la dueña)
 - **Cómo:** `impeccable live` (config en `.impeccable/live/config.json`: piano, violín y ritmo; la dueña abre las páginas en su navegador con el servidor local en 8010 y ve la barra de Impeccable) más una revisión automática a 320×568, 360×740, 390×844, 740×360 (celular acostado), 768×1024, 1024×768 y 1280×800: scroll horizontal, elementos que se salen, botones de menos de 40 px para el dedo, la insignia de estrellas sobre el pentagrama y el tambor. Prueba: `node pruebas/revision_tamanos.js` (con el servidor local; deja las capturas en `Libro_Sprinkloud/revision-app/tamanos/`). **Ojo:** `impeccable live` inyecta un script en los tres HTML; antes de un commit hay que correr `impeccable live-server stop`, que lo quita.
