@@ -18,6 +18,15 @@ Sitio web público del Club Musical Sprinkloud, publicado en https://sprinkloud.
 | `images/` | Fotos y logos. `logo-sprinkloud.png` (1200×630, fondo blanco) es la imagen para compartir de las páginas que no tienen una propia. |
 | `vercel.json` | Rutas limpias, redirecciones de las rutas viejas y encabezados de seguridad (ver "Rutas" y "Seguridad"). |
 | `servidor-local.js` | Servidor para probar el sitio como en Vercel. No se publica (`.vercelignore`, igual que este archivo). |
+| `api/avisos.js` | **Función de Vercel de los avisos del bosque** (16-dic-2026, sin subir). Ver «Avisos del bosque» abajo. |
+
+## Avisos del bosque (`api/avisos.js`, 16-dic-2026, sin subir)
+- Lo único del sitio que corre en el servidor: una función de Vercel (Node, CommonJS, **sin paquetes**). `POST /api/avisos` con `{secreto, avisos: [{endpoint, p256dh, auth, titulo, texto, etiqueta}]}` (hasta 300, de 20 en 20) y responde `{ok, resultados: [{estado}]}` con el código de cada servidor de avisos (201 entregado; 404 o 410, ese celular ya no existe). Sin el secreto: 401; sin variables: 503.
+- Hace lo que Apps Script no puede: firma VAPID (JWT ES256, `dsaEncoding: 'ieee-p1363'`, `sub` = https://sprinkloud.vercel.app, sin correo) y cifra el texto en `aes128gcm` (RFC 8291/8188) con `crypto` de Node.
+- **Variables de Vercel** (producción): `AVISOS_SECRETO`, `VAPID_PUBLICA` y `VAPID_PRIVADA`. Están en `Registro_Sprinkloud/.claves-avisos.json` (fuera de git); nunca en el código.
+- La llama el proyecto de maestros (`Registro_Sprinkloud/maestros`, sección 9g), que decide quién recibe qué. La app está en `App_Bosque` (`js/avisos.js`, `sw.js`).
+- Probado (16-dic): el descifrado con la librería `http_ece` da el mismo texto, la firma se verifica con la llave pública, y un aviso de verdad por el servidor de Google (FCM) respondió 201 y apareció en el navegador; un celular inventado dio 410.
+- No toca la CSP de las páginas: la función no sirve HTML.
 
 ## Material (`material.html`)
 
