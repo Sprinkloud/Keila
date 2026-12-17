@@ -18,7 +18,7 @@ Sitio web público del Club Musical Sprinkloud, publicado en https://sprinkloud.
 | `images/` | Fotos y logos. `logo-sprinkloud.png` (1200×630, fondo blanco) es la imagen para compartir de las páginas que no tienen una propia. |
 | `vercel.json` | Rutas limpias, redirecciones de las rutas viejas y encabezados de seguridad (ver "Rutas" y "Seguridad"). |
 | `servidor-local.js` | Servidor para probar el sitio como en Vercel. No se publica (`.vercelignore`, igual que este archivo). |
-| `api/avisos.js` | **Función de Vercel de los avisos del bosque** (16-dic-2026, publicada en 27b293c; responde 503 hasta que la dueña ponga las variables en Vercel). Ver «Avisos del bosque» abajo. |
+| `api/avisos.js` | **Función de Vercel de los avisos del bosque** (16-dic-2026, publicada en 27b293c; variables puestas por la dueña el mismo día). Ver «Avisos del bosque» abajo. |
 
 ## Avisos del bosque (`api/avisos.js`, 16-dic-2026, sin subir)
 - Lo único del sitio que corre en el servidor: una función de Vercel (Node, CommonJS, **sin paquetes**). `POST /api/avisos` con `{secreto, avisos: [{endpoint, p256dh, auth, titulo, texto, etiqueta}]}` (hasta 300, de 20 en 20) y responde `{ok, resultados: [{estado}]}` con el código de cada servidor de avisos (201 entregado; 404 o 410, ese celular ya no existe). Sin el secreto: 401; sin variables: 503.
