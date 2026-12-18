@@ -20,6 +20,12 @@ Sitio web público del Club Musical Sprinkloud, publicado en https://sprinkloud.
 | `servidor-local.js` | Servidor para probar el sitio como en Vercel. No se publica (`.vercelignore`, igual que este archivo). |
 | `api/avisos.js` | **Función de Vercel de los avisos del bosque** (16-dic-2026, publicada en 27b293c; variables puestas por la dueña el mismo día). Ver «Avisos del bosque» abajo. |
 
+## La compra de Google Play (`api/play.js`, 18-dic-2026, publicado)
+- **Para qué:** la app de Android del bosque compra con Google Play y manda aquí el comprobante. `POST /api/play {token, k, nombre, local}` (cuerpo `text/plain`, sin preflight; CORS para `https://sprinkloud.github.io` y `http://localhost:8020`).
+- **Qué hace:** firma un JWT RS256 con la cuenta de servicio (`crypto.sign`, sin paquetes; el permiso se recuerda mientras la función está despierta), pide `purchases.subscriptionsv2` de `com.sprinkloud.bosque`, manda al sistema (maestros, `playActivar`, con `AVISOS_SECRETO`) la huella SHA-256 del comprobante (nunca el comprobante), y solo si el sistema la anotó la confirma a Google (`acknowledge`). Responde `{ok, clave, vence, vigente, producto}`; pendiente → 202; compra desconocida → 400; falla → 502 con un mensaje corto.
+- **Variables de Vercel:** `PLAY_CUENTA` (el JSON completo de la cuenta de servicio; lo pone la dueña) y `AVISOS_SECRETO` (ya está). Sin ellas responde 503. `vercel.json` le da hasta 60 s (`functions`).
+- **Prueba:** `node pruebas/play_test.js` (40, Google y el sistema falsos, firma verificada con la llave pública).
+
 ## Los libros llevan a Amazon (16-dic-2026, pedido de la dueña; publicado)
 - Cada libro 3D de la portada (el del hero y los 7 del estante) y de Material es un enlace (`<a class="libro3d">`, ventana nueva) a su página de Amazon Kindle. El del hero y los de Material van con `tabindex="-1"` porque están en un bloque `aria-hidden`; los del estante llevan `aria-label` «Comprar el libro N en Amazon».
 - Enlaces: libro 1 `B0H67VFV38`, 2 `B0GX2YKKTY`, 3 `B0HQF3LR33`, 4 `B0HQFTZX8K`, 5 `B0HVQK4D7H`, 6 `B0HW9XRF9T` (`https://www.amazon.com/dp/<código>`); la serie `B0HQ1SMLFN`. **El libro 7 lleva a la serie** hasta que esté en Amazon (sube el 20-dic): entonces cambiar su enlace en `index.html`.

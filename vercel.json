@@ -1,5 +1,8 @@
 {
   "cleanUrls": true,
+  "functions": {
+    "api/play.js": { "maxDuration": 60 }
+  },
   "trailingSlash": false,
   "redirects": [
     {
