@@ -73,13 +73,6 @@ window.CERT_LECTURAS[3] = {
       <li><b>Sí:</b> parar cuando todavía quiere más. <b>No:</b> alargar el ejercicio hasta que se canse.</li>
       <li><b>Sí:</b> «tu pie no se movió ni una vez del pulso». <b>No:</b> «qué buen oído tienes».</li>
     </ul>
-    <h3>Tu práctica de esta semana</h3>
-    <ol>
-      <li><b>Antes del papel.</b> En cada clase, enseña un ritmo nuevo sin mostrarlo escrito: primero con el cuerpo, después con sílabas, después en el instrumento. Muestra la figura solo al final.</li>
-      <li><b>Un juego guiado.</b> Prepara un juego de ritmo con una meta escrita en una línea (por ejemplo: «distinguir ta de ti-ti») y deja que el alumno dirija dentro de él.</li>
-      <li><b>El tropiezo.</b> La próxima vez que un alumno pierda el pulso, sigue los seis pasos y anota en su cuaderno qué preparaste para la clase siguiente.</li>
-    </ol>
-    <p>Si todavía no tienes alumnos, practícalo con alguien de tu casa: el cuerpo y la voz funcionan igual.</p>
     <p class="fuente">Shinichi Suzuki, «Educados con amor». Zoltán Kodály y las sílabas de ritmo. Émile Jaques-Dalcroze, la euritmia; Tetsuko Kuroyanagi, «Totto-chan», sobre la escuela Tomoe. Carl Orff. Edwin Gordon. Kathy Hirsh-Pasek y Roberta Golinkoff, sobre el juego guiado. El libro 3 de Sprinkloud, «Lectura y ritmo».</p>` },
   herramientas: { titulo: 'La app de ritmo y la etapa 3', minutos: 3, html: `
     <h3>La app de ritmo</h3>

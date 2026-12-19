@@ -574,3 +574,78 @@ button.enlace { border: 0; background: none; font: inherit; font-weight: 700; cu
   .anita-panel .anita-plan, .anita-panel .cal-dia { box-shadow: 0 4px 0 #4a4130; }
 }
 @media (max-width: 520px) { .pie { padding-bottom: 96px; } }   /* que el botón de Anita no tape el pie */
+
+/* ---------- Trabaja con nosotros: el formulario para postular (19-dic-2026, pedido de la dueña) ----------
+   Que la persona sienta confianza: lo que garantizamos arriba, el camino en 4 pasos al lado del formulario, quiénes somos
+   con pruebas reales y las preguntas de confianza al final. Campos grandes (16 px o más: el iPhone no hace zoom).
+   Sin Anita aquí: es la asistente de ventas para alumnos, y su botón tapaba el formulario. */
+.sin-anita .anita { display: none; }
+.confianza { list-style: none; margin: 26px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.confianza li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: .95rem;
+  color: #fff; background: rgb(255 255 255 / .09); border: 1px solid rgb(255 255 255 / .18); }
+.confianza i { color: var(--acento-claro); font-size: 1.2rem; }
+.cab-trabaja .cta-fila { margin-top: 28px; }
+.postular-zona { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 6vw, 80px); align-items: start; padding-top: clamp(32px, 5vw, 64px); }
+.proceso { position: sticky; top: 96px; }
+.proceso .linea { margin-top: 28px; }
+.form-caja { background: var(--superficie); border-radius: calc(var(--radio) + 6px); box-shadow: var(--sombra-alta); padding: clamp(22px, 4vw, 40px); scroll-margin-top: 90px; }
+.form-titulo { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 20px; }
+#form-postular { display: grid; gap: 16px; }
+.campos-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.campo { display: grid; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.campo > span, .campo legend { font-weight: 700; font-size: .95rem; padding: 0; }
+.campo input, .campo select { width: 100%; min-height: 50px; padding: 0 14px; font-family: inherit; font-size: 16px; font-weight: 500; line-height: 1.2; color: var(--tinta); background: var(--fondo);
+  border: 1.5px solid var(--linea); border-radius: 12px; transition: border-color .15s var(--ease), box-shadow .15s var(--ease); }
+.campo select { appearance: none; padding-right: 40px; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--tinta-2) 50%), linear-gradient(135deg, var(--tinta-2) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+.campo input:focus, .campo select:focus { outline: none; border-color: var(--acento); box-shadow: 0 0 0 4px color-mix(in srgb, var(--acento) 18%, transparent); }
+.campo [aria-invalid="true"] { border-color: #b3261e; box-shadow: 0 0 0 4px rgb(179 38 30 / .14); }
+.con-prefijo { display: flex; align-items: stretch; }
+.con-prefijo b { display: grid; place-items: center; min-width: 64px; padding: 0 12px; border: 1.5px solid var(--linea); border-right: 0; border-radius: 12px 0 0 12px;
+  background: var(--superficie-2); font-weight: 700; color: var(--tinta-2); }
+.con-prefijo input { border-radius: 0 12px 12px 0; }
+.opciones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.opciones label { position: relative; }
+.opciones input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.opciones span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 70px; padding: 8px; border-radius: 14px;
+  background: var(--fondo); border: 1.5px solid var(--linea); font-weight: 700; text-align: center; cursor: pointer;
+  box-shadow: 0 3px 0 var(--linea); transition: transform .12s var(--ease), box-shadow .12s var(--ease), border-color .15s var(--ease), background-color .15s var(--ease); }
+.opciones span i { font-size: 1.5rem; color: var(--tinta-2); }
+.opciones label:active span { transform: translateY(3px); box-shadow: 0 0 0 var(--linea); }
+.opciones input:checked + span { border-color: var(--acento); background: color-mix(in srgb, var(--acento) 10%, var(--superficie)); box-shadow: 0 3px 0 var(--acento); }
+.opciones input:checked + span i { color: var(--acento); }
+.opciones input:focus-visible + span { outline: 3px solid var(--acento); outline-offset: 3px; }
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.acepto { display: grid; grid-template-columns: 26px 1fr; gap: 12px; align-items: start; font-size: .95rem; color: var(--tinta-2); cursor: pointer; }
+.acepto input { width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--acento); cursor: pointer; }
+.acepto a { color: var(--tinta); font-weight: 700; }
+.form-error { margin: 0; padding: 12px 16px; border-radius: 12px; background: rgb(179 38 30 / .09); color: #8c1d18; font-weight: 700; }
+.enviar { width: 100%; margin-top: 6px; }
+.enviar:disabled { filter: saturate(.6) brightness(.95); cursor: progress; }
+.form-nota { display: flex; gap: 8px; align-items: center; justify-content: center; text-align: center; font-size: .88rem; color: var(--tinta-2); margin: 0; }
+.form-nota i { color: var(--acento); font-size: 1.05rem; flex: none; }
+.form-listo { display: grid; justify-items: center; text-align: center; gap: 16px; padding: 18px 0; outline: none; scroll-margin-top: 90px; }
+.form-listo[hidden], #form-postular[hidden] { display: none; }
+.form-listo h2 { margin: 0 auto; }
+.form-listo p { color: var(--tinta-2); max-width: 40ch; }
+.form-listo .btn { white-space: normal; }
+.listo-ico { font-size: 3.2rem; color: var(--acento); }
+.prueba-real { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.prueba-real a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 999px; text-decoration: none; font-weight: 700;
+  color: var(--tinta); background: var(--superficie); border: 1px solid var(--linea); box-shadow: 0 3px 0 var(--linea); transition: transform .12s var(--ease), box-shadow .12s var(--ease); }
+.prueba-real a:active { transform: translateY(3px); box-shadow: none; }
+.prueba-real i { color: var(--acento); font-size: 1.2rem; }
+@media (prefers-color-scheme: dark) {
+  .form-error { background: rgb(242 184 181 / .12); color: #f2b8b5; }
+  .campo [aria-invalid="true"] { border-color: #f2b8b5; }
+}
+@media (max-width: 900px) {
+  .postular-zona { grid-template-columns: 1fr; }
+  .proceso { position: static; }
+}
+@media (max-width: 520px) {
+  .campos-2 { grid-template-columns: 1fr; }
+  .confianza li { font-size: .9rem; }
+  .opciones span { min-height: 64px; font-size: .92rem; }
+}

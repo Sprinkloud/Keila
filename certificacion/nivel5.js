@@ -71,12 +71,6 @@ window.CERT_LECTURAS[5] = {
       <li><b>Sí:</b> resolverlo antes de la próxima clase. <b>No:</b> esperar a ver si mejora.</li>
     </ul>
 
-    <h3>Tu práctica de esta semana</h3>
-    <ol>
-      <li><b>La respiración:</b> en cada clase, antes de la primera corrección, haz una respiración y baja la voz. Al terminar, anota si te acordaste.</li>
-      <li><b>Contar hasta 10:</b> elige a un alumno y, cada vez que quieras ayudarlo, cuenta hasta 10 primero. Anota cuántas veces lo resolvió solo.</li>
-      <li><b>Las tres preguntas:</b> cierra cada clase con un comentario que diga adónde vamos, cómo va y qué sigue. Uno solo, en tres frases.</li>
-    </ol>
     <p class="fuente">Diana Baumrind, estilos de crianza. John Gottman, «Raising an Emotionally Intelligent Child» (1997). Akiko Hayashi y Joseph Tobin, «Teaching Embodied» (2015). John Hattie y Helen Timperley, «The Power of Feedback» (2007).</p>` },
 
   herramientas: { titulo: 'El seguimiento de tus alumnos, el círculo de quintas y el entrenador de oído', minutos: 4, html: `

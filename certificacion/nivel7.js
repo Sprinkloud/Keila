@@ -88,12 +88,6 @@ window.CERT_LECTURAS[7] = {
     <p>Un video no nota que hoy llegaste triste. Un curso grabado no se alegra contigo cuando por fin te sale. Ninguna máquina se acuerda de que el sábado le ibas a tocar la canción a tu abuela, ni te pregunta el lunes cómo te fue.</p>
     <div class="clave">La compañía, la calidez y la ternura del maestro no se pueden reemplazar. Eso es lo que certifica Sprinkloud.</div>
     <p>Sirve para el niño de cinco años, y sirve igual para el adulto que empieza algo que de pequeño no tuvo la oportunidad de aprender, y que con cada canción siente que consigue un pequeño triunfo. Los dos necesitan lo mismo: alguien que camine a su lado.</p>
-    <h3>Tu práctica de esta semana</h3>
-    <ol>
-      <li>Elige a un alumno y dale a su familia <b>una sola cosa</b> concreta para la casa, con hora fija. Anótala en su cuaderno y pregunta cómo les fue en la clase siguiente.</li>
-      <li>Cuéntale a un papá o a una mamá <b>algo que su hijo hizo bien</b> hoy, sin pedirle nada a cambio.</li>
-      <li>Mira tu lista de alumnos en el panel y busca <b>una señal de aviso</b>: alguien sin practicar, o con semanas en la misma canción. Actúa antes de su próxima clase.</li>
-    </ol>
     <p class="fuente">Shinichi Suzuki, «Educados con amor» (el método de la lengua materna y el papel de los padres). Charlotte Mason, «Home Education» (un hábito a la vez). Grover Whitehurst, lectura dialógica; llevarla a la práctica musical es una adaptación de Sprinkloud. Las ideas sobre el educador de esta era son de Keila Espín, fundadora del club.</p>` },
 
   herramientas: { titulo: 'Todo el ecosistema Sprinkloud, de punta a punta', minutos: 5, html: `

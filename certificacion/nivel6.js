@@ -70,12 +70,6 @@ window.CERT_LECTURAS[6] = {
       <li><b>Sí:</b> recibirlo con alegría aunque no practicó. <b>No:</b> recordarle que sin práctica las clases no rinden.</li>
     </ul>
 
-    <h3>Tu práctica de esta semana</h3>
-    <ol>
-      <li><b>Un triunfo por clase.</b> En cada clase con un adulto, dile una cosa concreta que hoy le sale y antes no. Anótala en su cuaderno.</li>
-      <li><b>La pregunta del para qué.</b> Antes de cada ejercicio, dile en una frase para qué le sirve en su canción.</li>
-      <li><b>La tarea de diez minutos.</b> Cambia la tarea de un alumno adulto por una meta pequeña que quepa en diez minutos al día, y pregúntale la clase siguiente cómo le fue.</li>
-    </ol>
     <p class="fuente">Malcolm Knowles, los supuestos de la andragogía (cómo aprenden los adultos). Carl Rogers, sobre la escucha y la aceptación. Lo demás es la forma de enseñar del Club musical Sprinkloud.</p>` },
 
   herramientas: { titulo: 'Partituras con acordes, las hojas de práctica y el entrenador de oído', minutos: 5, html: `

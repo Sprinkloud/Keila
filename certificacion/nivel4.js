@@ -71,12 +71,6 @@ window.CERT_LECTURAS[4] = {
     <h3>Cuando no practicó</h3>
     <p>Va a pasar, con niños y con adultos. No practicar casi nunca es flojera: es que la tarea era muy grande, que la canción no le dice nada o que tuvo una semana difícil. Lo recibes igual de bien, practican juntos una meta pequeña y te preguntas qué de las tres necesidades faltó. La culpa no hace practicar a nadie. Las ganas, sí.</p>
 
-    <h3>Tu práctica de esta semana</h3>
-    <ol>
-      <li><b>Deja elegir.</b> En cada clase, ofrece una elección de verdad: entre 2 o 3 canciones, o con cuál parte empezamos hoy.</li>
-      <li><b>Nombra un avance.</b> A cada alumno, dile una cosa concreta que hoy le salió y antes no. A los adultos, sin falta.</li>
-      <li><b>Revisa tus canciones.</b> Busca en tu cuaderno al alumno que lleva más tiempo con la misma canción. Antes de su próxima clase, simplifícale la partitura o llévale otra opción.</li>
-    </ol>
     <p class="fuente">Deci y Ryan, teoría de la autodeterminación. Evans, McPherson y Davidson (2013), sobre quienes dejan el instrumento. Renwick y McPherson (2002), sobre el repertorio elegido por el alumno. Mueller y Dweck (1998), sobre el elogio. Deci, Koestner y Ryan (1999), sobre los premios. Dunlosky y colegas (2013), sobre las técnicas de estudio.</p>` },
 
   herramientas: { titulo: 'Partituras con acordes, la app de acordes y la etapa 4', minutos: 4, html: `

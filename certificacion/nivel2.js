@@ -65,13 +65,6 @@ window.CERT_LECTURAS[2] = {
       <li><b>Sí:</b> cambiar de actividad antes de que se canse. <b>No:</b> seguir veinte minutos con lo mismo porque «ya casi sale».</li>
       <li><b>Sí:</b> una meta pequeña y comprobable para la semana. <b>No:</b> «practica mucho».</li>
     </ul>
-    <h3>Tu práctica de esta semana</h3>
-    <ol>
-      <li><b>Un punto por clase.</b> Antes de cada clase, escribe en una línea el único punto nuevo que vas a enseñar. Si escribiste dos, borra uno.</li>
-      <li><b>Los tres momentos.</b> Con ese punto, haz a propósito los tres: muéstralo tú, háganlo juntos, y después cállate y míralo hacerlo solo.</li>
-      <li><b>Cero «¿entendiste?».</b> Cámbialo cada vez por «muéstrame», «tócalo» o «dime cuál». Y si algo no sale, en vez de repetirlo, pártelo en dos.</li>
-    </ol>
-    <p>Si todavía no tienes alumnos, hazlo con alguien de tu casa: enséñale algo corto con los tres momentos.</p>
     <p class="fuente">María Montessori (mostrar despacio; de lo concreto a lo abstracto). Lev Vygotsky (la zona de desarrollo próximo). Wood, Bruner y Ross, 1976 (el andamiaje). Charlotte Mason, «Home Education» (lecciones cortas). Shinichi Suzuki, «Educados con amor», y Toru Kumon (pasos pequeños hasta dominar). Barak Rosenshine, «Principios de instrucción», 2012.</p>` },
   herramientas: { titulo: 'La app de tu instrumento, el bosque y las etapas de las partituras', minutos: 4, html: `
     <p>En este nivel conoces por dentro lo que usa tu alumno para practicar, y aprendes a llevar una canción de una etapa a la siguiente.</p>

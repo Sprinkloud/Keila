@@ -125,15 +125,6 @@ window.CERT_LECTURAS[1] = {
       <li><b>Con los adultos también.</b> La dulzura y el carisma no son solo para niños. Un adulto que empieza siente vergüenza; necesita cercanía, confianza y una prueba de que sí puede («esto que te sale hoy no te salía la semana pasada»).</li>
     </ul>
     <p>Los estudios sobre el entusiasmo del maestro lo confirman: con un maestro entusiasta, los alumnos se interesan más por lo que aprenden y se esfuerzan más.</p>
-    <h3>La primera clase con un alumno nuevo</h3>
-    <p>La primera clase decide si habrá una segunda. Tu meta ese día es una sola: que toque algo y que se vaya con ganas de volver.</p>
-    <ul>
-      <li><b>Conócelo antes de enseñarle:</b> qué música le gusta, qué escucha en su casa, por qué quiso empezar. Anótalo en su cuaderno: con eso eliges las 2 o 3 canciones que le vas a ofrecer para que escoja una (lo ves en el nivel 4).</li>
-      <li><b>Que toque hoy,</b> aunque sean tres notas. Nadie debería salir de su primera clase sin haber hecho música.</li>
-      <li><b>Sin exámenes ni teoría larga.</b> Su nivel de teoría lo ubica la prueba de nivel de la app; cómo toca, lo vas a ver tocando.</li>
-      <li><b>Con un niño, saluda también a quien lo acompaña.</b> Mamá o papá son tus aliados desde el primer día.</li>
-      <li><b>Deja listo el encuadre:</b> que se vean sus manos y que el sonido llegue bien. Cómo se hace está en la lectura de herramientas de este nivel.</li>
-    </ul>
     <h3>Cuando algo sale mal</h3>
     <ul>
       <li><b>Calma ante el error.</b> Si se equivoca tres veces y se frustra, no se repite hasta que salga: se baja la dificultad a un paso que sí le sale hoy.</li>
@@ -147,18 +138,8 @@ window.CERT_LECTURAS[1] = {
     <p>Eso vale para lo que pasa con el alumno y también con su familia: un malentendido por un horario se aclara hoy, con amabilidad.</p>
     <div class="clave">2. Si no avanza con una canción aunque lo intentaste de varias maneras, casi siempre la partitura está sobre su nivel o la canción no significa nada para él.</div>
     <p>Hay que empujar al alumno a ser constante y a terminar lo que empezó. Pero después de intentarlo todo, no arriesgamos perderlo por insistir: se le da la misma canción en una etapa más baja o se cambia la canción. Y si pide una canción de moda, búscala en las partituras del club, en la etapa que le toca.</p>
-    <h3>Tu práctica de esta semana</h3>
-    <ul>
-      <li><b>El saludo.</b> Empieza cada clase con el nombre del alumno, una sonrisa y una pregunta sobre su día.</li>
-      <li><b>Empieza ganando.</b> Lo primero que toque en la clase, que sea algo que ya le sale.</li>
-      <li><b>Una cosa que logró.</b> Cierra cada clase diciéndole una cosa concreta que hoy le salió.</li>
-      <li><b>Escuchar, tocar, escuchar.</b> En cada bloque con el instrumento, haz sonar el pedazo antes de que lo toque y otra vez después, para que lo compare.</li>
-      <li><b>Tu clase por bloques.</b> Antes de cada clase, escribe sus bloques con los minutos, y qué forma de practicar y qué juego vas a usar.</li>
-      <li><b>Lo que te contó.</b> Anota una cosa de su vida y pregúntasela en la clase siguiente.</li>
-    </ul>
-    <p>Si todavía no tienes alumnos, hazlo con alguien de tu casa: arma una clase de 30 minutos por bloques, con un pizarrón y un juego.</p>
-    <p class="fuente">Davidson, Moore, Sloboda y Howe (1998), sobre los maestros de jóvenes instrumentistas. Rita Pierson, «Every kid needs a champion» (2013). Shinichi Suzuki, «Educados con amor». Centro para el Niño en Desarrollo de Harvard, «servir y devolver». Ericsson, Krampe y Tesch-Römer (1993), sobre la práctica deliberada. Wammes, Meade y Fernandes (2016), el efecto del dibujo. Roediger y Karpicke (2006), el efecto de la evocación. Keller, Hoy, Goetz y Frenzel (2016), sobre el entusiasmo del maestro. La misión, la clase por bloques y sus formas de practicar son del Club musical Sprinkloud; los pizarrones son de Keila.</p>` },
-  herramientas: { titulo: 'Tu aula en línea, tu panel y las partituras del club', minutos: 7, html: `
+    <p class="fuente">Davidson, Moore, Sloboda y Howe (1998), sobre los maestros de jóvenes instrumentistas. Rita Pierson, «Every kid needs a champion» (2013). Shinichi Suzuki, «Educados con amor». Centro para el Niño en Desarrollo de Harvard, «servir y devolver». Ericsson, Krampe y Tesch-Römer (1993), sobre la práctica deliberada. Wammes, Meade y Fernandes (2016), el efecto del dibujo. Roediger y Karpicke (2006), el efecto de la evocación. Keller, Hoy, Goetz y Frenzel (2016), sobre el entusiasmo del maestro. La misión, la clase por bloques y sus formas de practicar son del Club musical Sprinkloud; los pizarrones son del club.</p>` },
+  herramientas: { titulo: 'Tu aula en línea, tu panel, las partituras y MuseScore', minutos: 9, html: `
     <p>Todas las clases del club son en vivo, por videollamada de Google Meet. Tu aula es una pantalla, y tres cosas deciden si la clase funciona: que el instrumento se oiga, que las manos se vean y que los dos sepan de quién es el turno.</p>
     <h3>El sonido: apaga la cancelación de ruido</h3>
     <p>Meet está hecho para la voz. Su <b>cancelación de ruido</b> borra los sonidos que no son voz, y el propio Google lo avisa: si necesitas que se oiga música, hay que apagarla. Con ella prendida, el piano y el violín se cortan o suenan como bajo el agua.</p>
@@ -206,19 +187,44 @@ window.CERT_LECTURAS[1] = {
     <h3>Tu panel del maestro</h3>
     <ul>
       <li><b>Mis alumnos:</b> de cada uno ves cómo va en la app del bosque. «Sin practicar» quiere decir que lleva más de 7 días sin practicar.</li>
-      <li><b>El cuaderno</b> de cada alumno guarda la canción en la que trabaja, lo que trabaja en el instrumento y tus notas con fecha.</li>
-      <li><b>Libros de la guía:</b> ahí lees la lección antes de la clase, para preparar el tema.</li>
+      <li><b>El cuaderno</b> de cada alumno guarda la canción en la que trabaja, lo que trabaja en el instrumento y tus notas con fecha. Arriba tiene el recordatorio «La clase Sprinkloud», con los bloques de su clase.</li>
+      <li><b>Su bosque en la clase:</b> en el cuaderno, «Copiar su enlace» te da el enlace de la app de tu alumno. En la clase, él abre su bosque, comparte su pantalla con sonido y practican juntos.</li>
+      <li><b>Material Sprinkloud:</b> las apps de teoría, ritmo, oído, piano y violín del sitio, a la mano para usarlas en la clase.</li>
+      <li><b>Canciones en espera:</b> si la canción que quiere tu alumno no está en las partituras del club, la anotas y el club la prepara.</li>
+      <li><b>Tu certificación:</b> abre esta página.</li>
     </ul>
-    <h3>Las partituras del club, por etapas</h3>
-    <p>No tienes que escribir ni editar partituras: el club te las da listas. Están en la cuenta del club en <b>musescore.com</b>, son públicas y van en carpetas por instrumento y etapa, por ejemplo «Piano · Etapa 2 · Lectura». El club te pasa el enlace. No hace falta usuario ni contraseña.</p>
-    <p>Cada canción está en varias versiones, una por etapa:</p>
-    <ul>
-      <li><b>Etapa 2:</b> la melodía, con el nombre de cada nota arriba.</li>
-      <li><b>Etapa 3:</b> sin nombres; la mano izquierda toca una sola nota.</li>
-      <li><b>Etapa 4:</b> la izquierda toca los acordes.</li>
-      <li><b>Etapa 5:</b> la derecha también lleva acordes.</li>
-    </ul>
-    <p>Elige la etapa por lo que tu alumno ya sabe, no por su edad. Si todavía no lee el pentagrama, usa la etapa 2.</p>
+    <h3>Las partituras del club</h3>
+    <p>Sprinkloud tiene sus propias canciones en <b>musescore.com</b>, por instrumento y por etapa. Las encuentras rápido en el perfil del club, en <b>Conjuntos</b>: cada conjunto es una etapa, por ejemplo «Piano · Etapa 2 · Lectura». Son públicas.</p>
+    <p>También puedes usar otras: las de musescore.com, un PDF que encuentres o una grabación que conviertes en partitura.</p>
+    <h3>MuseScore Studio: lo que más vas a usar</h3>
+    <p>Es el editor de partituras para la computadora (gratis, se baja de musescore.org). Entra con tu cuenta PRO de musescore.com.</p>
+    <p><b>Poner el nombre de las notas.</b> Para quien todavía no lee el pentagrama.</p>
+    <ol>
+      <li>La primera vez, activa el complemento: <kbd>Inicio → Complementos</kbd> (<i>Home → Plugins</i>), elige <kbd>Note Names</kbd> y toca <kbd>Activar</kbd> (<i>Enable</i>).</li>
+      <li>Abre la partitura. Si no seleccionas nada, pone los nombres en toda la canción; si seleccionas unos compases, solo en esos.</li>
+      <li>Ve a <kbd>Complementos → Note Names</kbd>. El nombre de cada nota aparece arriba del pentagrama, en el idioma de tu MuseScore (en español: Do, Re, Mi).</li>
+    </ol>
+    <p><b>Cambiar de tonalidad.</b> Para que quede cómoda para tu alumno.</p>
+    <ol>
+      <li>Abre la partitura. Si no seleccionas nada, se transporta completa.</li>
+      <li>Ve a <kbd>Herramientas → Transportar…</kbd> (<i>Tools → Transpose…</i>), elige <kbd>A la tonalidad</kbd> (<i>To key</i>) y la tonalidad nueva.</li>
+      <li>Deja marcadas las casillas que transportan las armaduras y los acordes, y toca <kbd>Aceptar</kbd>.</li>
+    </ol>
+    <p>Después escúchala: en el violín, ninguna nota por debajo del sol grave.</p>
+    <p><b>Convertir un PDF o un audio en partitura.</b></p>
+    <ol>
+      <li>Ve a <kbd>Inicio → Partituras → Convertir</kbd> (<i>Home → Scores → Convert</i>), o a <kbd>Archivo → Convertir archivo…</kbd>.</li>
+      <li>Elige un PDF, una foto de la partitura o un audio (MP3, WAV). También puedes pegar un enlace de YouTube.</li>
+      <li>Cuando esté lista, aparece un aviso en la esquina: toca <kbd>Abrir</kbd>.</li>
+    </ol>
+    <p>Convertir audio todavía está en prueba (beta) y funciona mejor con un solo instrumento. Revísalo escuchándolo: puede equivocarse en notas o ritmos. Queda privado en tu cuenta: úsalo en tus clases, sin publicarlo. Necesitas la versión 4.7.6 o más nueva.</p>
+    <p><b>Guardar en PDF y en MP3 para tu alumno.</b></p>
+    <ol>
+      <li>En MuseScore Studio, ve a <kbd>Archivo → Exportar…</kbd> (<i>File → Export…</i>).</li>
+      <li>Elige <b>PDF</b> para leer o imprimir y <b>MP3</b> para escuchar. Toca <kbd>Exportar…</kbd>.</li>
+      <li>Mándale los dos archivos por WhatsApp.</li>
+    </ol>
+    <p>Desde musescore.com, en la partitura, el botón <kbd>Descargar</kbd> (<i>Download</i>) te da el PDF y el MP3.</p>
     <h3>La canción en la clase y en su casa</h3>
     <ol>
       <li>Abre la canción en una pestaña de Chrome.</li>
@@ -226,20 +232,14 @@ window.CERT_LECTURAS[1] = {
       <li>Para que suene más lento, baja el tempo en el menú de los tres puntos.</li>
       <li>Para repetir un pedazo, toca su primer compás y dale play desde ahí.</li>
     </ol>
-    <p>Haz sonar cada pedazo antes de que lo toque y otra vez después, para que compare. Al terminar la clase, mándale el enlace de su canción: en su casa la abre, la escucha las veces que quiera y toca encima.</p>
+    <p>Haz sonar cada pedazo antes de que lo toque y otra vez después, para que compare. Al terminar la clase, mándale el enlace de su canción, o su PDF y su MP3: en su casa la escucha las veces que quiera y toca encima.</p>
     <h3>Con violín: el violín y su pista</h3>
-    <p>Las canciones de violín tienen dos instrumentos: el violín, con la melodía, y un piano que lo acompaña. Se usan dos etapas:</p>
-    <ul>
-      <li><b>«Violín · Etapa 2 · Lectura»:</b> con el nombre de cada nota, en las cuerdas Re y La.</li>
-      <li><b>«Violín · Etapa 4 · Acordes»:</b> sin nombres, para leer, con el piano que acompaña.</li>
-    </ul>
-    <p>Primero escuchan los dos instrumentos juntos. Después, en el mezclador del reproductor, apaga el violín: queda sonando el piano, y tu alumno toca la melodía con esa pista.</p>
-    <h3>Si la canción no está</h3>
-    <p>Anótala en tu panel, en <b>Canciones en espera</b>: la canción, el artista, el instrumento y la etapa del alumno. Mientras tanto, dale otra canción de su etapa. Cada lunes el club revisa la lista y prepara las canciones.</p>
-    <p>Editar partituras en MuseScore Studio no es parte del trabajo. Si te interesa, está en el anexo opcional, debajo de esta lectura.</p>
+    <p>Las canciones de violín del club tienen dos instrumentos: el violín, con la melodía, y un piano que lo acompaña. Primero escuchan los dos juntos. Después, en el mezclador del reproductor, apaga el violín: queda sonando el piano, y tu alumno toca la melodía con esa pista.</p>
+    <p>Quitar y poner notas y escribir los acordes están en el anexo opcional, debajo de esta lectura.</p>
+    <p class="fuente">Los pasos salen del manual oficial de MuseScore Studio. Los menús en español pueden cambiar un poco según tu versión.</p>
     <h3>Tus dos entregas de este nivel</h3>
     <ol>
-      <li>Tu primer bloque con una canción del club: qué etapa usas, qué pedazo toca, a qué tempo y cuándo lo escucha.</li>
+      <li>Una captura de MuseScore Studio con una canción y el nombre de cada nota escrito arriba.</li>
       <li>Una captura de tu pizarrón de Miro explicando un tema del libro 1, como para un niño.</li>
     </ol>` }
 };

@@ -211,7 +211,7 @@ window.CERT_LECTURAS = window.CERT_LECTURAS || {};
 const PROGRAMA = [
   { nombre: 'Conectar', libro: 'Pulso', horas: 2.5,
     logro: 'Aprendes a recibir a un alumno y a dar una clase por videollamada en la que toca y sale contento.',
-    puedes: ['Dar una primera clase en la que el alumno toca desde el primer día.', 'Armar una clase de 30 o 60 minutos por bloques: el instrumento con pausas, el pizarrón, un juego y el ritmo.','Preparar tu aula en línea: el sonido, la cámara y la regla del retraso.', 'Usar en clase las partituras del club: elegir la etapa, compartirla con sonido y bajar el tempo.', 'Explicar un tema del libro en un pizarrón de Miro, como para un niño.'] },
+    puedes: ['Armar una clase de 30 o 60 minutos por bloques: el instrumento con pausas, el pizarrón, un juego y el ritmo.', 'Preparar tu aula en línea: el sonido, la cámara y la regla del retraso.', 'Encontrar las partituras del club y usarlas en clase: compartirlas con sonido y bajar el tempo.', 'En MuseScore Studio, poner el nombre de las notas, cambiar de tonalidad, convertir un PDF o un audio en partitura y mandarle a tu alumno su canción en PDF y MP3.', 'Explicar un tema del libro en un pizarrón de Miro, como para un niño.'] },
   { nombre: 'Pasos pequeños', libro: 'Primeras lecturas', horas: 2.5,
     logro: 'Aprendes a enseñar cualquier tema en pasos pequeños y a llevar una canción de una etapa a la siguiente.',
     puedes: ['Enseñar algo nuevo en tres momentos: lo muestras, lo hacen juntos y lo hace solo.', 'Comprobar que entendió sin preguntarle «¿entendiste?».', 'Elegir la etapa de una canción y subirla un escalón a la vez.', 'Usar en la clase el piano o el violín virtual, y el bosque.'] },
@@ -348,9 +348,9 @@ function programa() {
       <ol>
         <li><b>Lees «Ser educador».</b> Cómo se enseña, con casos de clase.</li>
         <li><b>Lees el libro del nivel.</b> La teoría que vas a enseñar, con las mismas palabras que lee tu alumno.</li>
-        <li><b>Lees «Tus herramientas».</b> Las apps del club, tu panel, Miro y las partituras del club.</li>
+        <li><b>Lees «Tus herramientas».</b> Las apps del club, tu panel, Miro, las partituras del club y MuseScore.</li>
         <li><b>Das la prueba.</b> Son 20 preguntas y se aprueba con ${estado ? estado.aprobarCon : 85}.</li>
-        <li><b>Mandas tus entregas.</b> Son trabajos de verdad: un plan de clase, un pizarrón, un caso resuelto. Cada una dice con qué se aprueba, y Keila las revisa una por una.</li>
+        <li><b>Mandas tus entregas.</b> Son trabajos de verdad: un plan de clase, un pizarrón, un caso resuelto. Cada una dice con qué se aprueba.</li>
       </ol>
       <h3>Los 7 niveles</h3>
       ${PROGRAMA.map((x, i) => `<section class="prog-nivel"><h4>Nivel ${i + 1} · ${esc(x.nombre)}</h4>
@@ -359,13 +359,12 @@ function programa() {
       <h3>Los 3 certificados</h3>
       ${formacion ? `<p><b>Empiezas a dar clases con el nivel 1 completo,</b> como maestro en formación${formacion.pago != null ? ' (' + dinero(formacion.pago) + ' la hora)' : ''}. Los niveles 2 y 3 los haces ya con tus alumnos. Las clases que te asignamos aparecen en tu Calendario de Google, con el correo que nos diste.</p>` : ''}
       <ul>${certs.map(c => `<li><b>${esc(c.nombre)}:</b> niveles ${rango(c.niveles)}${c.pago != null ? ', ' + dinero(c.pago) + ' la hora' : ''}.</li>`).join('')}</ul>
-      <p>Un certificado sale cuando Keila aprobó todas las entregas de sus niveles.${conPago ? ' Cada subida de pago también la aprueba ella.' : ''}</p>
+      <p>Un certificado sale cuando están aprobadas todas las entregas de sus niveles.</p>
       <h3>Lo que conviene saber</h3>
       <ul>
         <li>Vas a tu ritmo: no hay fechas. Un nivel se abre cuando enviaste todo lo del anterior.</li>
         <li>No hace falta tener alumnos para empezar: las entregas del nivel 1 se hacen antes de tu primera clase.</li>
         <li>Por ahora todos se certifican con los libros de piano, también quienes enseñan violín.</li>
-        <li>Si Keila te devuelve una entrega, viene con un comentario: la corriges y la mandas otra vez.</li>
       </ul>
       <div class="fila"><button class="btn" data-ir="inicio">${empezo ? 'Seguir con mi nivel' : 'Empezar el nivel 1'}</button></div>
     </article></div>`;
@@ -446,7 +445,7 @@ function entregas() {
       <div class="fila bajo"><span class="letras" id="c-${e.id}">${t.trim().length} de ${min} letras como mínimo</span>
       <button class="btn ${e.estado === 'pendiente' ? 'blanco' : ''}" data-enviar-texto="${e.id}">${e.estado === 'pendiente' ? 'Enviar otra vez' : 'Enviar'}</button></div>`; };
   return `<div class="vista">${volver}
-    <h1 class="titulo">Tus entregas del nivel ${nivelVisto}</h1><p class="bajada">Keila revisa cada entrega y la aprueba o te la devuelve con un comentario.</p>
+    <h1 class="titulo">Tus entregas del nivel ${nivelVisto}</h1><p class="bajada">Cada entrega dice con qué se aprueba.</p>
     ${ent.map(e => `<section class="entrega"><header><h3>${esc(e.nombre)}</h3><span class="pastilla ${pastilla[e.estado][1]}">${pastilla[e.estado][0]}</span></header>
       <p>${esc(e.pide)}</p>
       ${e.estado !== 'aprobada' && (e.criterios || []).length ? `<div class="criterios"><b>Se aprueba si:</b><ul>${e.criterios.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>` : ''}
@@ -524,7 +523,7 @@ function enviar(ent, cuerpo) {
   ent.estado = 'subiendo'; ent.comentario = ''; pintar();
   return mandar(Object.assign({ accion: 'certEntrega', nivel: n, entrega: ent.id }, cuerpo))
     .then(r => { const abiertos = estado.niveles.filter(x => x.abierto).length; ponerEstado(r.estado); const ahora = estado.niveles.filter(x => x.abierto).length;
-      if (vista.v === 'entregas' || vista.v === 'inicio') pintar(); aviso(ahora > abiertos ? 'Recibido. Ya puedes empezar el nivel ' + ahora + ' 🎉' : 'Recibido. Keila lo va a revisar.'); return true; })
+      if (vista.v === 'entregas' || vista.v === 'inicio') pintar(); aviso(ahora > abiertos ? 'Recibido. Ya puedes empezar el nivel ' + ahora + ' 🎉' : 'Recibido. Lo vamos a revisar.'); return true; })
     .catch(e => { Object.assign(ent, antes); if (vista.v === 'entregas') pintar(); aviso(e.message); return false; });
 }
 function enviarTexto(id) {
