@@ -12,14 +12,23 @@
   var error = document.getElementById('form-error'), boton = form.querySelector('.enviar'), prefijo = document.getElementById('prefijo');
   var listo = document.getElementById('form-listo');
 
-  /* el código del país junto al WhatsApp; con «Otro», la persona escribe el número completo */
-  function ponerPrefijo() {
-    var c = PREFIJOS[form.pais.value];
+  /* el código del WhatsApp: se pone solo con el país, pero se puede cambiar (alguien de Guatemala que vive en México).
+     La lista muestra «Guatemala +502»; el cuadro, solo «+502». Con «Otro», la persona escribe el número completo. */
+  var codigo = form.codigo;
+  Object.keys(PREFIJOS).forEach(function (p) {
+    var o = document.createElement('option');
+    o.value = p; o.textContent = PREFIJOS[p] ? p + ' +' + PREFIJOS[p] : 'Otro: escríbelo en el número';
+    codigo.appendChild(o);
+  });
+  function verCodigo() {
+    var c = PREFIJOS[codigo.value];
     prefijo.textContent = c ? '+' + c : '+';
     form.whatsapp.placeholder = c ? '' : 'Con el código de tu país';
   }
-  form.pais.addEventListener('change', ponerPrefijo);
-  ponerPrefijo();
+  form.pais.addEventListener('change', function () { codigo.value = form.pais.value; verCodigo(); });
+  codigo.addEventListener('change', verCodigo);
+  codigo.value = form.pais.value;
+  verCodigo();
 
   function mostrarError(msj, campo) {
     error.textContent = msj; error.hidden = false;
@@ -35,7 +44,7 @@
     var edad = Number(d.edad);
     if (!(edad >= 18 && edad <= 80)) return ['Escribe tu edad (desde 18 años).', form.edad];
     var dig = d.whatsapp.replace(/\D/g, '');
-    if (dig.length < 7) return [PREFIJOS[d.pais] ? 'Revisa tu número de WhatsApp.' : 'Escribe tu WhatsApp completo, con el código de tu país.', form.whatsapp];
+    if (dig.length < 7) return [d.codigo ? 'Revisa tu número de WhatsApp.' : 'Escribe tu WhatsApp completo, con el código de tu país.', form.whatsapp];
     if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(d.correo)) return ['Revisa tu correo.', form.correo];
     if (!d.instrumento) return ['Elige qué enseñas.', form.querySelector('[name=instrumento]')];
     if (!d.estudios) return ['Elige dónde estudiaste música.', form.estudios];
@@ -69,7 +78,7 @@
     if (enviando) return;
     var marcado = form.querySelector('[name=instrumento]:checked');
     var d = { accion: 'postular', nombre: form.nombre.value.trim(), apellido: form.apellido.value.trim(), edad: form.edad.value.trim(),
-      pais: form.pais.value, whatsapp: form.whatsapp.value.trim(), correo: form.correo.value.trim(), instrumento: marcado ? marcado.value : '',
+      pais: form.pais.value, codigo: PREFIJOS[codigo.value] || '', whatsapp: form.whatsapp.value.trim(), correo: form.correo.value.trim(), instrumento: marcado ? marcado.value : '',
       estudios: form.estudios.value, experiencia: form.experiencia.value, acepta: form.acepta.checked, web: form.web.value };
     var malo = revisar(d);
     if (malo) return mostrarError(malo[0], malo[1]);

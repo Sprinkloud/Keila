@@ -142,13 +142,13 @@ window.CERT_LECTURAS[1] = {
   herramientas: { titulo: 'Tu aula en línea, tu panel, las partituras y MuseScore', minutos: 9, html: `
     <p>Todas las clases del club son en vivo, por videollamada de Google Meet. Tu aula es una pantalla, y tres cosas deciden si la clase funciona: que el instrumento se oiga, que las manos se vean y que los dos sepan de quién es el turno.</p>
     <h3>El sonido: apaga la cancelación de ruido</h3>
-    <p>Meet está hecho para la voz. Su <b>cancelación de ruido</b> borra los sonidos que no son voz, y el propio Google lo avisa: si necesitas que se oiga música, hay que apagarla. Con ella prendida, el piano y el violín se cortan o suenan como bajo el agua.</p>
+    <p>Meet está hecho para la voz: su <b>cancelación de ruido</b> borra los sonidos que no son voz. Con ella prendida, el piano y el violín se cortan o suenan como bajo el agua.</p>
     <ol>
       <li>En la llamada (o antes de entrar), toca <kbd>Más opciones</kbd> (los tres puntos).</li>
       <li>Entra a <kbd>Configuración</kbd> y después a <kbd>Audio</kbd>.</li>
       <li>Apaga <kbd>Cancelación de ruido</kbd>.</li>
     </ol>
-    <p>Pídele lo mismo al alumno o a su familia en la primera clase: es su sonido el que más necesitas oír. No todas las cuentas tienen ese interruptor; si no aparece, no hay nada que apagar. En el celular el camino cambia según el teléfono.</p>
+    <p>Pídele lo mismo al alumno en la primera clase: es su sonido el que más necesitas oír. Si el interruptor no aparece, no hay nada que apagar.</p>
     <ul>
       <li><b>Usa audífonos.</b> Así tu micrófono no vuelve a meter en la llamada lo que sale de tu parlante.</li>
       <li><b>Entra con «Unirse ahora».</b> Si entras con «Presentar», quedas en un modo sin micrófono ni parlante.</li>
@@ -157,15 +157,15 @@ window.CERT_LECTURAS[1] = {
     <ul>
       <li><b>Piano:</b> la cámara de costado, a la altura del teclado, de modo que se vean las dos manos y las teclas.</li>
       <li><b>Violín:</b> de frente y un poco de lado, desde la cabeza hasta la cintura: que se vean la mano izquierda, el arco y la postura.</li>
-      <li><b>Tú también:</b> el alumno aprende imitando, así que tiene que ver tus manos igual de bien.</li>
+      <li><b>Tú también:</b> el alumno aprende imitando: tiene que ver tus manos igual de bien.</li>
       <li><b>La luz de frente,</b> no detrás: con una ventana a la espalda solo se ve una sombra.</li>
     </ul>
     <p>Un celular apoyado en unos libros alcanza. Pídeselo a la familia con amabilidad y de una en una: hoy la cámara, la próxima clase el sonido.</p>
     <h3>La regla del retraso: no se toca a la vez</h3>
-    <p>En toda videollamada el sonido llega un instante tarde. Es poco, pero alcanza para que dos personas no puedan tocar a la vez oyéndose una a la otra. No es tu conexión: pasa en todas. Hay tres formas de hacer música juntos igual:</p>
+    <p>En toda videollamada el sonido llega un instante tarde: alcanza para que dos personas no puedan tocar a la vez oyéndose. No es tu conexión. Hay tres formas de hacer música juntos igual:</p>
     <ol>
       <li><b>Por turnos:</b> tú tocas y él repite, como un eco. Es la base de casi todo.</li>
-      <li><b>Él te sigue:</b> tú tocas o cantas con el pulso firme y él toca contigo desde su casa. Él te oye a tiempo; tú lo vas a oír atrasado. No te guíes por lo que oyes, y para saber cómo le sale, pídele después que lo toque solo.</li>
+      <li><b>Él te sigue:</b> tú tocas o cantas con el pulso firme y él toca contigo desde su casa. Tú lo vas a oír atrasado: no te guíes por lo que oyes, y después pídele que lo toque solo.</li>
       <li><b>Con la canción en su casa:</b> él abre su canción del club y toca encima. Tú miras y escuchas.</li>
     </ol>
     <div class="clave">Cuando en estas lecturas veas «háganlo juntos», en línea quiere decir una de estas tres formas.</div>
@@ -176,10 +176,10 @@ window.CERT_LECTURAS[1] = {
       <li>En Meet, toca <kbd>Presentar ahora</kbd> y elige <kbd>Una pestaña</kbd>.</li>
       <li>Revisa que esté prendido <kbd>Compartir también el audio de la pestaña</kbd> y toca <kbd>Compartir</kbd>.</li>
     </ol>
-    <p>Si compartes una ventana o toda la pantalla, el sonido no va a menos que lo actives aparte.</p>
-    <p class="fuente">Los pasos de Meet salen de la ayuda oficial de Google. Los nombres de los botones pueden cambiar un poco según la versión.</p>
+    <p>Si compartes una ventana o toda la pantalla, el sonido puede no ir.</p>
+    <p class="fuente">Los pasos de Meet salen de la ayuda oficial de Google; los botones pueden cambiar un poco según la versión.</p>
     <h3>El pizarrón de Miro</h3>
-    <p>Es tu pizarrón en la videollamada: sirve para explicar un tema con dibujos, imágenes y stickers, como en un pizarrón de verdad. Tiene lápiz para rayar y puedes pegar imágenes. Se muestra compartiendo su pestaña.</p>
+    <p>Es tu pizarrón en la videollamada (<a href="https://miro.com/es/pizarra-virtual/" target="_blank" rel="noopener">ábrelo en miro.com</a>): sirve para explicar un tema con dibujos, imágenes y stickers, como en un pizarrón de verdad. Tiene lápiz para rayar y puedes pegar imágenes. Se muestra compartiendo su pestaña.</p>
     <div class="clave">Para un niño: pocas palabras, imágenes grandes y un solo tema por pizarrón. Un niño entiende por la imagen, no por el párrafo.</div>
     <h3>Si enseñas violín: que llegue afinado</h3>
     <p>El club tiene su propio afinador, en el sitio: <b>sprinkloud.vercel.app/practica/afinador</b>. Mándale el enlace para que afine antes de la clase. El alumno elige la cuerda, y el afinador le dice si tiene que ajustar o aflojar, y si está lejos (se usa la clavija) o cerca (se usa el microafinador). También tiene «Poner las cintas», para marcar dónde van los dedos.</p>
@@ -194,10 +194,10 @@ window.CERT_LECTURAS[1] = {
       <li><b>Tu certificación:</b> abre esta página.</li>
     </ul>
     <h3>Las partituras del club</h3>
-    <p>Sprinkloud tiene sus propias canciones en <b>musescore.com</b>, por instrumento y por etapa. Las encuentras rápido en el perfil del club, en <b>Conjuntos</b>: cada conjunto es una etapa, por ejemplo «Piano · Etapa 2 · Lectura». Son públicas.</p>
-    <p>También puedes usar otras: las de musescore.com, un PDF que encuentres o una grabación que conviertes en partitura.</p>
+    <p>Sprinkloud tiene sus propias canciones en <a href="https://musescore.com/" target="_blank" rel="noopener">musescore.com</a>, por instrumento y por etapa. Las encuentras en el perfil del club, en <b>Conjuntos</b>: cada conjunto es una etapa, por ejemplo «Piano · Etapa 2 · Lectura». Son públicas.</p>
+    <p><b>¿La canción no está?</b> Busca otra partitura en musescore.com. Y si solo la encuentras en PDF, o tienes una grabación, MuseScore la convierte en una partitura de MuseScore: se puede editar y suena. Así tu alumno la ve y la escucha en musescore.com, aunque solo hubiera un PDF.</p>
     <h3>MuseScore Studio: lo que más vas a usar</h3>
-    <p>Es el editor de partituras para la computadora (gratis, se baja de musescore.org). Entra con tu cuenta PRO de musescore.com.</p>
+    <p>Es el editor de partituras para la computadora, gratis: <a href="https://musescore.org/es/download" target="_blank" rel="noopener">descárgalo aquí</a>. Entra con tu cuenta PRO de musescore.com.</p>
     <p><b>Poner el nombre de las notas.</b> Para quien todavía no lee el pentagrama.</p>
     <ol>
       <li>La primera vez, activa el complemento: <kbd>Inicio → Complementos</kbd> (<i>Home → Plugins</i>), elige <kbd>Note Names</kbd> y toca <kbd>Activar</kbd> (<i>Enable</i>).</li>
@@ -214,10 +214,11 @@ window.CERT_LECTURAS[1] = {
     <p><b>Convertir un PDF o un audio en partitura.</b></p>
     <ol>
       <li>Ve a <kbd>Inicio → Partituras → Convertir</kbd> (<i>Home → Scores → Convert</i>), o a <kbd>Archivo → Convertir archivo…</kbd>.</li>
-      <li>Elige un PDF, una foto de la partitura o un audio (MP3, WAV). También puedes pegar un enlace de YouTube.</li>
-      <li>Cuando esté lista, aparece un aviso en la esquina: toca <kbd>Abrir</kbd>.</li>
+      <li>Elige un PDF, una foto de la partitura o un audio (MP3, WAV), o pega un enlace de YouTube.</li>
+      <li>Cuando esté lista, aparece un aviso en la esquina: toca <kbd>Abrir</kbd>. Escúchala y corrige: puede equivocarse en notas o ritmos.</li>
+      <li>Para tu alumno: en musescore.com, en esa partitura, toca <kbd>Compartir</kbd> (<i>Share</i>) y mándale el enlace.</li>
     </ol>
-    <p>Convertir audio todavía está en prueba (beta) y funciona mejor con un solo instrumento. Revísalo escuchándolo: puede equivocarse en notas o ritmos. Queda privado en tu cuenta: úsalo en tus clases, sin publicarlo. Necesitas la versión 4.7.6 o más nueva.</p>
+    <p>La partitura convertida queda privada en tu cuenta. El enlace de Compartir es secreto: solo la abre quien lo tiene. No la publiques. Convertir audio todavía está en prueba (beta) y funciona mejor con un solo instrumento. Necesitas la versión 4.7.6 o más nueva.</p>
     <p><b>Guardar en PDF y en MP3 para tu alumno.</b></p>
     <ol>
       <li>En MuseScore Studio, ve a <kbd>Archivo → Exportar…</kbd> (<i>File → Export…</i>).</li>

@@ -101,9 +101,10 @@
             </select>
           </label>
         </div>
-        <label class="campo"><span>WhatsApp</span>
-          <span class="con-prefijo"><b id="prefijo">+502</b><input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" required maxlength="20"></span>
-        </label>
+        <div class="campo"><label for="whatsapp">WhatsApp</label>
+          <span class="con-prefijo"><span class="codigo"><b id="prefijo" aria-hidden="true">+502</b>
+            <select name="codigo" id="codigo" aria-label="Código de país del WhatsApp"></select></span><input name="whatsapp" id="whatsapp" type="tel" inputmode="tel" autocomplete="tel-national" required maxlength="20"></span>
+        </div>
         <label class="campo"><span>Correo</span><input name="correo" type="email" inputmode="email" autocomplete="email" required maxlength="80"></label>
         <fieldset class="campo">
           <legend>¿Qué enseñas?</legend>
