@@ -322,6 +322,12 @@
     .lv.dedos .lv-n circle { fill-opacity: .94; stroke-opacity: .6; stroke-width: .7; }
     .lv.dedos .lv-n text { opacity: .9; }
     .lv-n .t-nombre { display: none; }
+    /* tercera posición (21-dic-2026): primera en color suave, tercera en color fuerte, como en el libro */
+    .lv-suave { pointer-events: none; }
+    .lv-suave circle { fill: #DDE5C4; stroke: #FBF7EE; stroke-width: .7; }
+    .lv-suave text { fill: #3A3128; font-weight: 800; opacity: .75; }
+    .lv.tercera .lv-n:not(.bien-escala):not(.mal-escala):not(.pista):not(.activa) circle { fill: #4B6420; fill-opacity: 1; }
+    .lv.tercera .lv-n:not(.bien-escala):not(.mal-escala):not(.pista):not(.activa) text { fill: #FBF7EE; }
     .lv-n.revela .t-nombre { display: inline; }
     .lv-n.revela .t-dedo { display: none; }
     .nombre-nota { font-family: var(--f-display); font-weight: 600; font-size: clamp(2.6rem, 7vw, 3.8rem); line-height: 1.1;
@@ -914,7 +920,7 @@
     document.querySelector('.btn-lectura').style.display = 'none';
     /* sin las marcas de la escala de Do: sus colores de cuerda se confundían con el verde y el rojo de la corrección */
     if (cfg.tipo !== 'lineaEspacio') { const v = document.querySelector('.ver-notas'); if (v) v.style.display = 'none'; marcarNotas('ninguna'); }
-    if (cfg.tipo === 'dedos' || cfg.tipo === 'cuerdas') {
+    if (cfg.tipo === 'dedos' || cfg.tipo === 'cuerdas' || cfg.tipo === 'tercera') {
       document.getElementById('pentagrama').hidden = true;
       const ley = document.querySelector('.leyenda'); if (ley) ley.style.display = 'none';   // «Notas marcadas / Otras notas» no aplica
       const caja = document.createElement('div'); caja.id = 'nombre-nota'; caja.className = 'nombre-nota'; caja.setAttribute('aria-live', 'polite');
@@ -928,17 +934,28 @@
   /* tipo 'cuerdas' (16-dic-2026, lección 1 del libro de violín, la dueña: «la app de violín en lugar de la de ritmo, para
      trabajar el nombre de las cuerdas»): solo las 4 cuerdas al aire, con el 0 adentro; sale el nombre y toca su cuerda */
   const CUERDAS_AIRE = { 'sol-0': [0, 'Sol'], 're-0': [0, 'Re'], 'la-0': [0, 'La'], 'mi-0': [0, 'Mi'] };
-  const esDedos = () => !!juegoLeccion && (juegoLeccion.tipo === 'dedos' || juegoLeccion.tipo === 'cuerdas');
-  const MARCAS = () => juegoLeccion.tipo === 'cuerdas' ? CUERDAS_AIRE : DEDOS_DO;
+  /* tipo 'tercera' (21-dic-2026, la dueña): las notas naturales de la tercera posición, en color fuerte y con su dedo; las de
+     primera posición quedan detrás en color suave (SUAVES_PRIMERA, no se tocan), como en el libro. Las 5 primeras preguntas
+     son de la cuerda Mi, que es donde empieza la lección; después, de las cuatro. */
+  const DEDOS_TERCERA = { 'mi-5': [1, 'La', 'agudo'], 'mi-7': [2, 'Si', 'agudo'], 'mi-8': [3, 'Do', 'sobreagudo'], 'mi-10': [4, 'Re', 'sobreagudo'],
+    'la-5': [1, 'Re', 'agudo'], 'la-7': [2, 'Mi', 'agudo'], 'la-8': [3, 'Fa', 'agudo'], 'la-10': [4, 'Sol', 'agudo'],
+    're-5': [1, 'Sol', 'central'], 're-7': [2, 'La', 'central'], 're-9': [3, 'Si', 'central'], 're-10': [4, 'Do', 'agudo'],
+    'sol-5': [1, 'Do', 'central'], 'sol-7': [2, 'Re', 'central'], 'sol-9': [3, 'Mi', 'central'], 'sol-10': [4, 'Fa', 'central'] };
+  const SUAVES_PRIMERA = { 'sol-0': 0, 'sol-2': 1, 'sol-4': 2, 're-0': 0, 're-2': 1, 're-3': 2, 'la-0': 0, 'la-2': 1, 'la-3': 2, 'mi-0': 0, 'mi-1': 1, 'mi-3': 2 };
+  let rondasTercera = 0;
+  const esDedos = () => !!juegoLeccion && ['dedos', 'cuerdas', 'tercera'].includes(juegoLeccion.tipo);
+  const MARCAS = () => juegoLeccion.tipo === 'cuerdas' ? CUERDAS_AIRE : juegoLeccion.tipo === 'tercera' ? DEDOS_TERCERA : DEDOS_DO;
   function nuevoDedo() {
     esperandoSiguiente = false; limpiarSecuencia();
-    const M = MARCAS(), lugares = juegoLeccion.pide || Object.keys(M);   // pide: solo algunas (la 1-6: sol y mi)
+    const M = MARCAS();
+    let lugares = juegoLeccion.pide || Object.keys(M);   // pide: solo algunas (la 1-6: sol y mi)
+    if (juegoLeccion.tipo === 'tercera' && rondasTercera++ < 5) lugares = lugares.filter(x => x.startsWith('mi-'));
     let pos;
     do { pos = lugares[Math.floor(Math.random() * lugares.length)]; } while (secuencia && secuencia.pos === pos);
     const [, nombre, cual] = M[pos];
     secuencia = { pos };
     document.getElementById('nombre-nota').innerHTML = nombre + (cual ? '<small>' + cual + '</small>' : '');
-    avisar(juegoLeccion.tipo === 'cuerdas' ? 'Toca la cuerda ' + nombre : 'Toca ' + nombre + (cual ? ' ' + cual : '') + ' en el violín', 'var(--dorado)');
+    avisar(juegoLeccion.tipo === 'cuerdas' ? 'Toca la cuerda ' + nombre : 'Toca ' + nombre + (cual ? ' ' + cual : '') + ' en ' + (juegoLeccion.tipo === 'tercera' ? 'tercera posición' : 'el violín'), 'var(--dorado)');
   }
   function manejarDedo(frec, el) {
     if (!el) return;
@@ -1087,7 +1104,9 @@
     const dedos = esDedos();
     const notas = posiciones.map((p, i) => { const [x, y] = xy(p), nom = p.n.label;
       if (dedos) {
-        const d = MARCAS()[p.id + '-' + p.k]; if (!d) return '';
+        const d = MARCAS()[p.id + '-' + p.k];
+        if (!d) { const s = juegoLeccion.tipo === 'tercera' ? SUAVES_PRIMERA[p.id + '-' + p.k] : undefined;
+          return s === undefined ? '' : `<g class="lv-suave" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" aria-hidden="true"><circle r="${(p.r * .92).toFixed(1)}"/><text y="${(p.r * .32).toFixed(1)}" text-anchor="middle" style="font-size:${(p.r * .95).toFixed(1)}px">${s}</text></g>`; }
         return `<g class="lv-n" data-i="${i}" data-cuerda="${p.id}" data-pos="${p.id}-${p.k}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" role="button" aria-label="${d[0] ? 'Dedo ' + d[0] : 'Al aire'} en la cuerda ${nombresCuerda[p.id]}"><g class="lv-in"><circle r="${p.r.toFixed(1)}"/><text class="t-dedo" y="${(p.r * .32).toFixed(1)}" text-anchor="middle" style="font-size:${(p.r * .95).toFixed(1)}px">${d[0]}</text><text class="t-nombre" y="${(p.r * .3).toFixed(1)}" text-anchor="middle" style="font-size:${(p.r * .8).toFixed(1)}px">${d[1]}</text></g></g>`;
       }
       return `<g class="lv-n${p.n.tipo === 'alterada' ? ' alterada' : ''}" data-i="${i}" data-cuerda="${p.id}" data-pos="${p.id}-${p.k}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" role="button" aria-label="${conOctava(nom, midiDeFrec(p.freq))} en la cuerda ${nombresCuerda[p.id]}"><g class="lv-in"><circle r="${p.r.toFixed(1)}"/><text y="${(p.r * .3).toFixed(1)}" text-anchor="middle" style="font-size:${(p.r * (nom.length > 3 ? .62 : .8)).toFixed(1)}px">${nom}</text></g></g>`; }).join('');
@@ -1102,7 +1121,7 @@
       vb = `0 ${arriba.toFixed(1)} ${W} ${(abajo - arriba).toFixed(1)}`;
       caja.style.setProperty('--proporcion', (W / (abajo - arriba)).toFixed(3));
     }
-    caja.innerHTML = `<svg class="lv${dedos ? ' dedos' : ''}" viewBox="${vb}" role="group" aria-label="Violín: toca una nota"><image href="/images/violin-mastil${h ? '-h' : ''}.webp" width="${W}" height="${H}"/>${cintas}${notas}</svg>`;
+    caja.innerHTML = `<svg class="lv${dedos ? ' dedos' : ''}${dedos && juegoLeccion.tipo === 'tercera' ? ' tercera' : ''}" viewBox="${vb}" role="group" aria-label="Violín: toca una nota"><image href="/images/violin-mastil${h ? '-h' : ''}.webp" width="${W}" height="${H}"/>${cintas}${notas}</svg>`;
     marcarNotas(verNotas);
   }
   // laptop: el violín llena el alto que queda entre la cabecera y el pie
@@ -1142,7 +1161,7 @@
   </nav>
   <p class="pie-copy">&copy; 2026 Sprinkloud · Club musical</p>
 </footer>
-<script>window.SprinkloudPractica = { app: 'Violín virtual', detalle: function () { return aciertos ? (juegoLeccion ? (juegoLeccion.tipo === 'dedos' ? 'La escala de Do en el violín: ' : juegoLeccion.tipo === 'cuerdas' ? 'Las 4 cuerdas del violín: ' : juegoLeccion.tipo === 'escala' ? 'Escalas tocadas sin error: ' : juegoLeccion.tipo === 'tono' ? 'Tono y semitono: ' : '¿Línea o espacio?: ') : 'Juego de notas: ') + aciertos + ' aciertos · ' + estrellasGanadas + ' de 5 estrellas' : 'Exploró las notas en el violín'; } };</script>
+<script>window.SprinkloudPractica = { app: 'Violín virtual', detalle: function () { return aciertos ? (juegoLeccion ? (juegoLeccion.tipo === 'dedos' ? 'La escala de Do en el violín: ' : juegoLeccion.tipo === 'cuerdas' ? 'Las 4 cuerdas del violín: ' : juegoLeccion.tipo === 'tercera' ? 'La tercera posición: ' : juegoLeccion.tipo === 'escala' ? 'Escalas tocadas sin error: ' : juegoLeccion.tipo === 'tono' ? 'Tono y semitono: ' : '¿Línea o espacio?: ') : 'Juego de notas: ') + aciertos + ' aciertos · ' + estrellasGanadas + ' de 5 estrellas' : 'Exploró las notas en el violín'; } };</script>
 <script src="/practica/lectura.js"></script>
 <script>
   /* Lectura hablada (Dandelot) con las notas del modo elegido */

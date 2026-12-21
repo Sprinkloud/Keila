@@ -43,8 +43,10 @@ const VF = new Proxy(function () {}, { get: (t, p) => p === Symbol.toPrimitive ?
 /* ---------- El código de la hoja (como lo copia App_Bosque/herramientas/copiar_motores.py) ---------- */
 const html = fs.readFileSync(path.join(__dirname, '..', 'practica', 'hojas.html'), 'utf8').split('\n');
 const i0 = html.findIndex(l => l.startsWith('/* ---------- La guía (semana')), i1 = html.findIndex(l => l.startsWith('const tieneHoja'));
-const codigo = html.slice(i0, i1 + 1).join('\n');
-const H = new Function('document', 'Vex', codigo + '\nreturn { ejerciciosDe, GUIA, SIN_HOJA, armar(s, ins, sem) { semilla = sem; campos = []; idCampo = 0; return { secciones: [].concat(ejerciciosDe(s, ins)), campos }; } };')(documento, { Flow: VF });
+/* 21-dic-2026: las hojas de las lecciones propias del violín (PROPIAS_HOJA: el vibrato y la tercera posición) */
+const p0 = html.findIndex(l => l.startsWith('const PROPIAS_HOJA = {')), p1 = html.findIndex((l, i) => i > p0 && l.startsWith('};'));
+const codigo = html.slice(i0, i1 + 1).concat(html.slice(p0, p1 + 1)).join('\n');
+const H = new Function('document', 'Vex', codigo + `\nreturn { ejerciciosDe, GUIA, SIN_HOJA, PROPIAS_HOJA, armar(s, ins, sem) { semilla = sem; campos = []; idCampo = 0; LISTA_OCTAVAS = ['grave', 'central', 'agudo']; if (PROPIAS_HOJA[s]) { OCTAVAS = true; if (PROPIAS_HOJA[s].sobreagudo) LISTA_OCTAVAS.push('sobreagudo'); return { secciones: PROPIAS_HOJA[s].ejercicios(), campos }; } return { secciones: [].concat(ejerciciosDe(s, ins)), campos }; } };`)(documento, { Flow: VF });
 
 /* ---------- La teoría de los libros (comprobar_soluciones.js sin su recorrido de los libros) ---------- */
 const comp = fs.readFileSync(path.join(__dirname, '..', '..', 'Libro_Sprinkloud', 'herramientas', 'comprobar_soluciones.js'), 'utf8');
@@ -203,9 +205,10 @@ const VIEJOS = /^(Dibuja la nota|Toca donde va la nota|Escribe el nombre|¿Sol o
 let octavas = 0, errores = 0, items = 0, campos = 0, verificados = 0;
 const tipos = {};
 const falla = m => { if (errores++ < 40) console.log('✗ ' + m); };
-for (let s = 1; s <= 60; s++) for (const ins of ['piano', 'violin']) for (let v = 1; v <= SEMILLAS; v++) {
+const LECCIONES = Array.from({ length: 60 }, (_, k) => k + 1).concat(Object.keys(H.PROPIAS_HOJA));
+for (const s of LECCIONES) for (const ins of H.PROPIAS_HOJA[s] ? ['violin'] : ['piano', 'violin']) for (let v = 1; v <= SEMILLAS; v++) {
   let r;
-  try { r = H.armar(s, ins, s * 9973 + v * 131); } catch (e) { falla(`${s} ${ins} v${v}: ${e.stack.split('\n').slice(0, 3).join(' ')}`); continue; }
+  try { r = H.armar(s, ins, (H.PROPIAS_HOJA[s] ? H.PROPIAS_HOJA[s].semilla : s) * 9973 + v * 131); } catch (e) { falla(`${s} ${ins} v${v}: ${e.stack.split('\n').slice(0, 3).join(' ')}`); continue; }
   if (!r.secciones.length) falla(`${s} ${ins}: sin ejercicios`);
   for (const sec of r.secciones) {
     const titulo = sec.querySelector('h3').children[0].textContent.trim(), its = sec.querySelectorAll('.items > .item');
@@ -233,7 +236,7 @@ for (let s = 1; s <= 60; s++) for (const ins of ['piano', 'violin']) for (let v 
       }
       /* 21-dic-2026: «Do grave» era un error (era Do central); en piano no sale ninguna octava, y en violín una octava mal escrita no vale */
       if (ins === 'piano' && /(Do|Re|Mi|Fa|Sol|La|Si)[♯♭]? (grave|central)\b/.test(txt)) falla(`${donde}: octava en piano «${txt}»`);
-      for (const c of suyos) { const m = ins === 'violin' && !c.dibujo && c.el.tagName === 'INPUT' && String(c.solucion).match(/^(\S+) (grave|central|agudo)$/); if (!m) continue; octavas++;
+      for (const c of suyos) { const m = ins === 'violin' && !c.dibujo && c.el.tagName === 'INPUT' && String(c.solucion).match(/^(\S+) (grave|central|agudo|sobreagudo)$/); if (!m) continue; octavas++;
         if (!c.ok(m[1]) || !c.ok(c.solucion.toLowerCase()) || ['grave', 'central', 'agudo'].some(o => o !== m[2] && c.ok(m[1] + ' ' + o))) falla(`${donde}: la octava no se corrige bien «${c.solucion}»`); }
       const f = VERIF[titulo];
       if (f) {
@@ -245,6 +248,6 @@ for (let s = 1; s <= 60; s++) for (const ins of ['piano', 'violin']) for (let v 
     }
   }
 }
-console.log(`${60 * 2 * SEMILLAS} hojas, ${items} ítems, ${campos} campos; ${verificados} respuestas recalculadas con teoría; ${octavas} notas de violín con su octava; ${errores} errores.`);
+console.log(`${(60 * 2 + Object.keys(H.PROPIAS_HOJA).length) * SEMILLAS} hojas, ${items} ítems, ${campos} campos; ${verificados} respuestas recalculadas con teoría; ${octavas} notas de violín con su octava; ${errores} errores.`);
 console.log('Tipos de ejercicio:', Object.keys(tipos).length);
 process.exit(errores ? 1 : 0);

@@ -20,9 +20,13 @@ const variantes = Number(process.argv[4]) || 1;
     let donde = '';
     page.on('pageerror', e => hallazgos.push(donde + ' JS: ' + String(e.message).slice(0, 200)));
     page.on('console', m => { if (m.type() === 'error') hallazgos.push(donde + ' consola: ' + m.text().slice(0, 200)); });
-    for (let s = desde; s <= hasta; s++) for (const ins of ['piano', 'violin']) for (let v = 1; v <= variantes; v++) {
+    /* 21-dic-2026: después de las lecciones de la guía, las propias del libro de violín (vibrato y tercera posición) */
+    const lista = []; for (let s = desde; s <= hasta; s++) lista.push([s, 'piano'], [s, 'violin']);
+    if (hasta === 60) lista.push(['3-10', 'violin'], ['6-6', 'violin']);
+    for (const [s, ins] of lista) for (let v = 1; v <= variantes; v++) {
       donde = w + 'px ' + ins + ' ' + s + (v > 1 ? ' v' + v : '');
-      await page.goto('http://localhost:8010/practica/hojas/' + ins + '/semana-' + s + (v > 1 ? '?v=' + v : ''), { waitUntil: 'load' });
+      const [e, l] = String(s).split('-');
+      await page.goto('http://localhost:8010/practica/hojas/' + ins + (l ? '/etapa-' + e + '-leccion-' + l + '?vl=' + s + '&v=' + v : '/semana-' + s + (v > 1 ? '?v=' + v : '')), { waitUntil: 'load' });
       await page.waitForTimeout(150);
       const mirar = async cuando => (await page.evaluate(() => {
         const malos = [], W = document.documentElement.clientWidth;

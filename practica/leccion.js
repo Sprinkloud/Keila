@@ -46,11 +46,17 @@
     '1-1': { tema: 'El pulso · Las 4 cuerdas', meta: 'Decir el nombre de cada cuerda del violín: Sol, Re, La y Mi.',
              especial: { tipo: 'cuerdas' } },
     '1-2': { tema: 'La escala de Do en tu violín', meta: 'Decir en qué cuerda y con qué dedo va cada nota de la escala de Do.',
-             especial: { tipo: 'dedos' } }   // 16-dic-2026, la dueña: el alumno no conoce el pentagrama: sale el nombre y toca su círculo (con el número de dedo)
+             especial: { tipo: 'dedos' } },   // 16-dic-2026, la dueña: el alumno no conoce el pentagrama: sale el nombre y toca su círculo (con el número de dedo)
     /* (16-dic-2026: la lección «Sol-mi» salió del libro de violín; su modo '1-6' se quitó. El juego `dedos` sigue aceptando
        `pide: [...]` para pedir solo algunos círculos.) */
+    /* 21-dic-2026: la lección del vibrato (libro 3) repasa las lecciones pasadas: leer las notas de primera posición, con los
+       sostenidos que ya vio (la dueña). La de la tercera posición (libro 6): sale el nombre y toca su círculo, primero en la
+       cuerda Mi y después en las cuatro. Las dos tienen también su hoja (PROPIAS_HOJA en hojas.html). */
+    '3-10': { tema: 'El vibrato', meta: 'Explicar cómo se mueve el dedo en el vibrato y repasar las notas y los ritmos de este libro.',
+              notas: ['g/3', 'a/3', 'b/3', 'c/4', 'd/4', 'e/4', 'f/4', 'f/4:#', 'g/4', 'a/4', 'b/4', 'c/5', 'c/5:#', 'd/5', 'e/5', 'f/5', 'f/5:#', 'g/5', 'a/5', 'b/5'] },
+    '6-6': { tema: 'La tercera posición', meta: 'Decir qué nota da cada dedo en tercera posición.', especial: { tipo: 'tercera' } }
   };
-  var propia = app === 'violin' && PROPIAS_VIOLIN[q.get('vl')];
+  var propia = (app === 'violin' || (rutaNueva && rutaNueva[1] === 'violin' && q.get('modo') === 'leccion')) && PROPIAS_VIOLIN[q.get('vl')];
   if (propia) { semana = 0; NIVEL = 'Etapa ' + q.get('vl').replace('-', ' · Lección '); }
   if (!app || !(propia || (semana >= 1 && semana <= 60))) return;
   /* el instrumento (en las hojas sale de la dirección) y el texto de cada uno: los temas «piano / violín» de la guía */
@@ -143,12 +149,13 @@
     return null;   // desde la semana 24: todas (el modo normal de la app)
   }
   function notasViolin(s) {
+    if (propia && propia.notas) return propia.notas;   // 21-dic-2026: lección propia con sus notas (el vibrato)
     if (s <= 7) return ['e/4', 'g/4'];
     if (s === 8) return ['e/4', 'g/4', 'a/4'];
     if (s === 9) return ['c/4', 'd/4', 'e/4', 'g/4', 'a/4'];   // 7-nov-2026: do fijo, como el piano (Do es el dedo 3 de la cuerda Sol)
     if (s <= 19) return ['c/4', 'd/4', 'e/4', 'f/4', 'g/4', 'a/4', 'b/4', 'c/5'];   // la escala de Do (7-nov-2026: el libro pasó a do fijo; antes, la de Re con Fa♯ y Do♯)
     if (s === 20) return ['g/3', 'a/3', 'b/3', 'c/4'];                 // cuerda Sol
-    if (s === 21) return ['e/5', 'g/5', 'a/5'];                        // cuerda Mi (sin Fa♯: el juego usa naturales)
+    if (s === 21) return ['e/5', 'f/5', 'g/5', 'a/5'];                 // cuerda Mi, con Fa natural (21-dic-2026, como el libro)
     if (s === 22) return ['g/3', 'a/3', 'b/3', 'c/4', 'd/4', 'e/4'];   // líneas adicionales abajo, con las vecinas
     if (s === 23) return ['e/5', 'f/5', 'g/5', 'a/5', 'b/5'];          // líneas adicionales arriba
     /* 25 (Las 12 notas): primera posición, con sostenidos y bemoles («dedos bajos y altos») */
@@ -218,13 +225,13 @@
   /* fuera del bloque que copia el bosque (App_Bosque/herramientas/copiar_motores.py): ahí no existen app ni semana */
   /* 14-nov-2026 (la dueña: «las tarjetas están muy largas»): cada paso son dos o tres palabras. La app se entiende sola;
      la tarjeta solo dice qué tocar. */
-  if (propia) { GUIA[0] = [propia.tema, propia.meta]; ESPECIAL.violin[0] = propia.especial; }   // 16-dic-2026: lección propia del violín
+  if (propia) { GUIA[0] = [propia.tema, propia.meta]; ESPECIAL.violin[0] = propia.especial || null; }   // 16-dic-2026: lección propia del violín
   var especial = (app === 'piano' || app === 'violin') ? ESPECIAL[app][semana] : null;
   var CAMARA = 'Al final, <b>📷</b> y envíala.';
   function pasos() {
     var instrumento = app === 'violin' ? 'en el violín' : 'en el teclado';
     if (especial && especial.tipo === 'cuerdas') return ['Toca <b>Empezar</b>.', 'Toca la <b>cuerda</b> que sale.', 'Junta <b>5 estrellas</b>.'];
-    if (especial && especial.tipo === 'dedos') return ['Toca <b>Empezar</b>.', 'Toca el <b>círculo</b> de la nota.', 'Junta <b>5 estrellas</b>.'];
+    if (especial && (especial.tipo === 'dedos' || especial.tipo === 'tercera')) return ['Toca <b>Empezar</b>.', 'Toca el <b>círculo</b> de la nota.', 'Junta <b>5 estrellas</b>.'];
     if (especial && especial.tipo === 'escala') return ['Toca <b>Empezar</b>.', 'Toca la escala, <b>subiendo</b>.', 'Junta <b>5 estrellas</b>.'];
     if (especial && especial.tipo === 'lineaEspacio') return ['Toca <b>Empezar</b>.', '¿<b>Línea</b> o <b>espacio</b>?', 'Junta <b>5 estrellas</b>.'];
     if (especial && especial.tipo === 'lectura') return ['Toca <b>Empezar</b>.', '<b>Di cada nota</b> a tiempo.', 'Tócala ' + instrumento + '.'];
