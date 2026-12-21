@@ -57,7 +57,21 @@ const FIG = { redonda: 4, blanca: 2, negra: 1, corchea: 0.5, semicorchea: 0.25, 
 const num = s => Number(String(s).replace(',', '.'));
 
 /* Cada verificador recibe (texto del ítem sin el número, soluciones de sus campos en orden) y devuelve true o un mensaje */
+/* 21-dic-2026: en violín cada nota dice su octava; se comprueba con la altura (MIDI), no con las palabras */
+const OCTAVA_MIDI = m => ['grave', 'central', 'agudo'][Math.floor(m / 12) - 4];
+const sinOctava = x => x.replace(/ (grave|central|agudo)$/, '');
+const AIRE_V = { Sol: 55, Re: 62, La: 69, Mi: 76 }, PC_V = { Do: 0, Re: 2, Mi: 4, Fa: 5, Sol: 7, La: 9, Si: 11 };
+const pcV = n => (PC_V[n.replace(/[♯♭]/, '')] + (n.includes('♯') ? 1 : n.includes('♭') ? -1 : 0) + 12) % 12;
 const VERIF = {
+  /* cada lugar de la solución, en la cuerda y con el dedo que dice, tiene que dar esa nota en esa octava */
+  'Toca en el violín y escribe el dedo': (t, rs, it, suyos) => { const m = suyos[0].solucion.match(/^(\S+) (grave|central|agudo): (.*)$/);
+    if (!m || t !== m[1] + ' ' + m[2]) return 'sin octava: ' + suyos[0].solucion;
+    return m[3].split(' · ').every(l => { const q = l.match(/^cuerda (\S+?),? (?:al aire \((0)\)|dedo (\d))$/), a = AIRE_V[q[1]], st = (pcV(m[1]) - a % 12 + 12) % 12, d = Number(q[2] || q[3]);
+      return OCTAVA_MIDI(a + st) === m[2] && [[0], [1], [1], [2], [2, 3], [3], [3, 4], [4]][st].includes(d); }) || ('lugar equivocado: ' + suyos[0].solucion); },
+  '¿Qué nota es?': (t, rs, it, suyos) => { const q = t.match(/^Cuerda (\S+), (?:dedo (\d)|al aire \(0\))$/), a = AIRE_V[q[1]], st = (pcV(rs[0]) - a % 12 + 12) % 12, o = OCTAVA_MIDI(a + st);
+    return [[0], [1], [1], [2], [2, 3], [3]][st].includes(Number(q[2] || 0)) && suyos[0].solucion === rs[0] + ' ' + o && (rs[1] ? rs[1] === o : it.textContent.includes(o)); },
+  '¿Qué nota viene, subiendo?': (t, rs) => { const v = rs.length > 1, E = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'].map(n => n + ' central').concat('Do agudo'), m = t.match(/^(Después|Antes) de (.*)$/);
+    if (!v) return true; return E[E.indexOf(m[2]) + (m[1] === 'Antes' ? -1 : 1)] === rs.join(' '); },
   'Escribe la nota de arriba': (t, [r]) => { const m = t.match(/^(\S+) \+ (.+)$/); return m[2] === 'octava' || INTERVALOS_LIBRO[m[2]] ? L.CHK.arriba(t, r) : L.intervalo(L.nota(m[1]), L.nota(r)).nombre === m[2]; },
   'Completa la escala menor armónica': (t, rs, item) => L.CHK.escalaArmonica(t.split(' ')[0], escalaDelItem(item, rs).join(', ')),
   'Completa la escala menor melódica': (t, rs, item) => L.CHK.escalaMelodica(t.split(' ')[0], escalaDelItem(item, rs).join(', ')),
@@ -95,6 +109,18 @@ const VERIF = {
   'Escribe lo que falta': (t, [r]) => { const m = t.match(/^(.*) \((\d+) sonidos\)$/); return m[1].split(' | ').reduce((s, c) => s + (c === '___' ? SIL[r] : SIL[c]), 0) === Number(m[2]); },
   '¿En qué escalón termina?': (t, [fin, dir]) => { const m = t.match(/^Empieza en el (\d), (.*)$/); let p = Number(m[1]);
     m[2].split(' y ').forEach(x => { const [v, n] = x.split(' '); p += v === 'sube' ? +n : -n; }); return p === num(fin) && p >= 1 && p <= 8 && (dir === undefined || (p > Number(m[1]) ? 'Más aguda' : 'Más grave') === dir); },
+  /* 16-dic-2026: en violín (lección 4 de la guía), la escalera son las 8 notas de la escala de Do */
+  '¿En qué nota termina?': (t, [fin, dir]) => { const E = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'].map(n => n + ' central').concat('Do agudo'), m = t.match(/^Empieza en (\S+ \S+), (.*)$/);
+    const s = E.indexOf(m[1]); let p = s; if (s < 0) return 'nota desconocida ' + m[1];
+    m[2].split(' y ').forEach(x => { const [v, n] = x.split(' '); p += v === 'sube' ? +n : -n; }); return p >= 0 && p <= 7 && E[p] === fin && (dir === undefined || (p > s ? 'Más aguda' : 'Más grave') === dir) || ('esperaba ' + E[p]); },
+  /* ¿Sube o baja? del escalón a al b (piano) o entre cuerdas y notas del violín (16-dic-2026), con la altura real de cada
+     posición: cuerdas al aire Sol 55, Re 62, La 69, Mi 76; un dedo más en la misma cuerda, nota siguiente de la escala */
+  '¿Sube o baja?': (t, [r]) => { if (!t) return true; let m;
+    if ((m = t.match(/^Del escalón (\d) al (\d)$/))) return (+m[2] > +m[1] ? 'Sube' : 'Baja') === r;
+    const AIRE = { Sol: 55, Re: 62, La: 69, Mi: 76 }, PC = { Do: 0, Re: 2, Mi: 4, Fa: 5, Sol: 7, La: 9, Si: 11 };
+    const alt = x => { let q; if ((q = x.match(/^[Cc]uerda (\S+)$/))) return AIRE[q[1]];
+      q = x.match(/^(\S+) (\S+) en la cuerda (\S+)$/); const a = AIRE[q[3]], st = (PC[q[1]] - a % 12 + 12) % 12; return st >= 1 && st <= 5 && OCTAVA_MIDI(a + st) === q[2] ? a + st : NaN; };   // dedos 1 a 3 en primera posición
+    const [a, b] = t.split(' → ').map(alt); return a !== b && !isNaN(a) && !isNaN(b) && (b > a ? 'Sube' : 'Baja') === r || ('alturas ' + a + ' → ' + b); },
   'El metrónomo': (t, [r]) => { let m;
     if ((m = t.match(/en (\d+), ¿cuántos pulsos suenan en un minuto/))) return +m[1] === num(r);
     if ((m = t.match(/en (\d+), ¿cuántos pulsos suenan en medio minuto/))) return +m[1] / 2 === num(r);
@@ -160,7 +186,7 @@ const VERIF = {
       if (!vuelta && (b.dc || b.ds)) { vuelta = true; i = b.dc ? 0 : bs.findIndex(x => x.segno); continue; }
       i++; }
     return orden.join(',') === (String(r).match(/\d+/g) || []).join(',') || ('esperaba ' + orden.join(',')); },
-  '¿Paso o salto?': (t, [r]) => { const [a, b] = t.split(' → ').map(L.nota); return (Math.abs(b.l - a.l) === 1 ? 'Paso' : 'Salto') === r; },
+  '¿Paso o salto?': (t, [r]) => { const [a, b] = t.split(' → ').map(x => L.nota(sinOctava(x))); return (Math.abs(b.l - a.l) === 1 ? 'Paso' : 'Salto') === r; },
   'Escribe la forma con letras': (t, [r]) => { const fr = t.split(' · ').map(x => x.replace(/^Frase \d+: /, '')), vistas = []; return fr.map(f => { if (!vistas.includes(f)) vistas.push(f); return 'ABCD'[vistas.indexOf(f)]; }).join('') === r; },
   '¿Dónde está?': (t, [r]) => { const POS = ['línea 1', 'espacio 1', 'línea 2', 'espacio 2', 'línea 3', 'espacio 3', 'línea 4', 'espacio 4', 'línea 5']; let m;
     if ((m = t.match(/más arriba: (.+) o (.+)\?/))) return POS[Math.max(POS.indexOf(m[1]), POS.indexOf(m[2]))] === r.toLowerCase();
@@ -174,7 +200,7 @@ function escalaDelItem(item, rs) { const r = item.querySelector('.respuestas'); 
 /* ---------- Recorrido ---------- */
 /* los tipos de antes del 7-nov repiten ítems a propósito cuando hay pocas notas (varios()); los nuevos, nunca */
 const VIEJOS = /^(Dibuja la nota|Toca donde va la nota|Escribe el nombre|¿Sol o mi?|Las notas de la cuerda|Clave de|Líneas|Notas con|Notas en clave|Lectura rápida|¿Línea o espacio?|¿Sube o baja?|Escribe las sílabas|¿Cuántos pulsos)/;
-let errores = 0, items = 0, campos = 0, verificados = 0;
+let octavas = 0, errores = 0, items = 0, campos = 0, verificados = 0;
 const tipos = {};
 const falla = m => { if (errores++ < 40) console.log('✗ ' + m); };
 for (let s = 1; s <= 60; s++) for (const ins of ['piano', 'violin']) for (let v = 1; v <= SEMILLAS; v++) {
@@ -205,16 +231,20 @@ for (let s = 1; s <= 60; s++) for (const ins of ['piano', 'violin']) for (let v 
         if (!c.ok(c.muestra)) falla(`${donde}: no acepta su propia respuesta «${c.muestra}» («${txt}»)`);
         if (c.ok('zzz')) falla(`${donde}: acepta cualquier cosa`);
       }
+      /* 21-dic-2026: «Do grave» era un error (era Do central); en piano no sale ninguna octava, y en violín una octava mal escrita no vale */
+      if (ins === 'piano' && /(Do|Re|Mi|Fa|Sol|La|Si)[♯♭]? (grave|central)\b/.test(txt)) falla(`${donde}: octava en piano «${txt}»`);
+      for (const c of suyos) { const m = ins === 'violin' && !c.dibujo && c.el.tagName === 'INPUT' && String(c.solucion).match(/^(\S+) (grave|central|agudo)$/); if (!m) continue; octavas++;
+        if (!c.ok(m[1]) || !c.ok(c.solucion.toLowerCase()) || ['grave', 'central', 'agudo'].some(o => o !== m[2] && c.ok(m[1] + ' ' + o))) falla(`${donde}: la octava no se corrige bien «${c.solucion}»`); }
       const f = VERIF[titulo];
       if (f) {
         const enun = it.querySelector('.enunciado'); const t = enun ? enun.textContent.trim() : '';
-        let ok; try { ok = f(t, suyos.map(c => c.muestra), it); } catch (e) { ok = e.message; }
+        let ok; try { ok = f(t, suyos.map(c => c.muestra), it, suyos); } catch (e) { ok = e.message; }
         verificados++;
         if (ok !== true) falla(`${donde}: la teoría no coincide (${ok}) «${t}» → ${suyos.map(c => c.muestra).join(' | ')}`);
       }
     }
   }
 }
-console.log(`${60 * 2 * SEMILLAS} hojas, ${items} ítems, ${campos} campos; ${verificados} respuestas recalculadas con teoría; ${errores} errores.`);
+console.log(`${60 * 2 * SEMILLAS} hojas, ${items} ítems, ${campos} campos; ${verificados} respuestas recalculadas con teoría; ${octavas} notas de violín con su octava; ${errores} errores.`);
 console.log('Tipos de ejercicio:', Object.keys(tipos).length);
 process.exit(errores ? 1 : 0);

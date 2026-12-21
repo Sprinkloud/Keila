@@ -849,6 +849,7 @@
       // MODO LIBRE
       emitirSonido(frec);
       renderizarPentagrama(vfKey, acc);
+      if (elementoNodo) { const fl = document.getElementById('feedback-juego'), p = posiciones[+elementoNodo.dataset.i]; fl.textContent = conOctava(p.n.label, midiDeFrec(frec)); fl.style.color = 'var(--dorado)'; }
       return;
     }
 
@@ -864,13 +865,15 @@
       esperandoSiguiente = true;
       const gano = registrarResultado(true);
       emitirSonido(frec);
-      feedbackEl.textContent = gano ? (estrellasGanadas === 5 ? "¡Cinco estrellas!" : "¡Ganaste una estrella!") : "¡Correcto!";
+      const LETRA_NOMBRE = { c: 'Do', d: 'Re', e: 'Mi', f: 'Fa', g: 'Sol', a: 'La', b: 'Si' };
+      const nombreNota = LETRA_NOMBRE[notaObjetivo.vfKey.charAt(0)] + (notaObjetivo.acc === '#' ? '♯' : notaObjetivo.acc === 'b' ? '♭' : '');
+      feedbackEl.textContent = (gano ? (estrellasGanadas === 5 ? "¡Cinco estrellas! " : "¡Ganaste una estrella! ") : "¡Correcto! ") + conOctava(nombreNota, midiDeFrec(frec));
       feedbackEl.style.color = gano ? "var(--dorado)" : "var(--acierto)";
       if (gano) sonidoEstrella();
 
       setTimeout(() => {
         if (juegoActivo) generarSiguienteNotaJuego();
-      }, gano ? 1300 : 700);
+      }, gano ? 1500 : 1100);   // con tiempo para leer «Fa central»
     } else {
       emitirSonidoError();
       registrarResultado(false);
@@ -896,6 +899,11 @@
   const LETRA_PC = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
   const midiDeFrec = f => Math.round(69 + 12 * Math.log2(f / 440));
   const midiDeClave = (vfKey, acc) => 12 * (Number(vfKey.split('/')[1]) + 1) + LETRA_PC[vfKey.charAt(0)] + (acc === '#' ? 1 : acc === 'b' ? -1 : 0);
+  /* 21-dic-2026 (la dueña): «especifica fa central, fa agudo, sol grave… aunque es la misma nota, en el violín son dedos y
+     cuerdas diferentes». Las mismas palabras del libro y de las hojas: central va de Do central (dedo 3 en la cuerda Sol) al
+     Si de la cuerda La; sobreagudo solo sale en las posiciones altas de la cuerda Mi. */
+  const octavaMidi = m => ['grave', 'central', 'agudo', 'sobreagudo'][Math.floor(m / 12) - 4];
+  const conOctava = (nombre, m) => bonito(nombre) + ' ' + octavaMidi(m);
   const nodo = i => document.querySelector(`#violin .lv-n[data-i="${i}"]`);
   const bonito = s => s.replace('#', '♯');
   let juegoLeccion = null, secuencia = null;   // secuencia: { notas: [{ midi, nombre }], k, errores, fallosNota, desde }
@@ -915,8 +923,8 @@
     }
   }
   /* tipo 'dedos': las 8 notas de la escala de Do en primera posición, cuerda-semitono → dedo y nombre (el del libro) */
-  const DEDOS_DO = { 'sol-5': [3, 'Do', 'grave'], 're-0': [0, 'Re'], 're-2': [1, 'Mi'], 're-3': [2, 'Fa'], 're-5': [3, 'Sol'],
-                     'la-0': [0, 'La'], 'la-2': [1, 'Si'], 'la-3': [2, 'Do', 'agudo'] };
+  const DEDOS_DO = { 'sol-5': [3, 'Do', 'central'], 're-0': [0, 'Re', 'central'], 're-2': [1, 'Mi', 'central'], 're-3': [2, 'Fa', 'central'], 're-5': [3, 'Sol', 'central'],
+                     'la-0': [0, 'La', 'central'], 'la-2': [1, 'Si', 'central'], 'la-3': [2, 'Do', 'agudo'] };
   /* tipo 'cuerdas' (16-dic-2026, lección 1 del libro de violín, la dueña: «la app de violín en lugar de la de ritmo, para
      trabajar el nombre de las cuerdas»): solo las 4 cuerdas al aire, con el 0 adentro; sale el nombre y toca su cuerda */
   const CUERDAS_AIRE = { 'sol-0': [0, 'Sol'], 're-0': [0, 'Re'], 'la-0': [0, 'La'], 'mi-0': [0, 'Mi'] };
@@ -945,7 +953,7 @@
     emitirSonidoError();
     el.classList.add('mal-escala', 'revela');
     if (buena) buena.classList.add('pista', 'revela');
-    terminarRonda(false, (soloCuerdas ? 'Esa es la cuerda ' : 'Ese es ') + M[pos][1] + '. ' + lugar, 2600);
+    terminarRonda(false, (soloCuerdas ? 'Esa es la cuerda ' : 'Ese es ') + M[pos][1] + (M[pos][2] ? ' ' + M[pos][2] : '') + '. ' + lugar, 2600);
   }
   function siguienteDeLeccion() {
     if (esDedos()) nuevoDedo(); else if (juegoLeccion.tipo === 'escala') nuevaEscala(); else if (juegoLeccion.tipo === 'tono') nuevoTono(); else nuevaLineaEspacio();
@@ -964,7 +972,7 @@
     secuencia = { clave: elegida, tipo, notas: SprinkloudEscalas.armar(tipo, raiz), tocadas: [] };
     renderizarPentagrama(secuencia.notas[0].clave, secuencia.notas[0].alt || 'n');
     if (juegoLeccion.texto) { avisar(juegoLeccion.texto, 'var(--dorado)'); return; }   // 16-dic-2026: lecciones propias del violín, con las palabras de su libro (sin T-T-S)
-    avisar('Toca ' + SprinkloudEscalas.titulo(tipo, raiz) + ', nota por nota, subiendo' + (t.formula ? ' (' + t.formula + ')' : ': sus 5 notas') + '. Pon todas las notas y al final te digo cuáles están bien. Empieza aquí:', 'var(--dorado)');
+    avisar('Toca ' + SprinkloudEscalas.titulo(tipo, raiz) + ', nota por nota, subiendo' + (t.formula ? ' (' + t.formula + ')' : ': sus 5 notas') + '. Pon todas las notas y al final te digo cuáles están bien. Empieza en ' + conOctava(nombreMidi(secuencia.notas[0].midi), secuencia.notas[0].midi) + ':', 'var(--dorado)');
   }
   function nuevoTono() {
     esperandoSiguiente = false; limpiarSecuencia();
@@ -977,7 +985,7 @@
     secuencia = { desde: i, st, inicio: midiDeFrec(p.freq), meta: midiDeFrec(p.freq) + st, nombre: bonito(p.n.label) };
     const n = nodo(i); if (n) n.classList.add('desde');
     renderizarPentagrama(p.n.vfKey, p.n.acc);
-    avisar('Desde ' + secuencia.nombre + ' (cuerda ' + nombresCuerda[p.id] + '), toca ' + (st === 1 ? 'un semitono' : 'un tono') + ' más arriba', 'var(--dorado)');
+    avisar('Desde ' + conOctava(secuencia.nombre, secuencia.inicio) + ' (cuerda ' + nombresCuerda[p.id] + '), toca ' + (st === 1 ? 'un semitono' : 'un tono') + ' más arriba', 'var(--dorado)');
   }
   function terminarRonda(limpia, texto, espera) {
     esperandoSiguiente = true;
@@ -1082,7 +1090,7 @@
         const d = MARCAS()[p.id + '-' + p.k]; if (!d) return '';
         return `<g class="lv-n" data-i="${i}" data-cuerda="${p.id}" data-pos="${p.id}-${p.k}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" role="button" aria-label="${d[0] ? 'Dedo ' + d[0] : 'Al aire'} en la cuerda ${nombresCuerda[p.id]}"><g class="lv-in"><circle r="${p.r.toFixed(1)}"/><text class="t-dedo" y="${(p.r * .32).toFixed(1)}" text-anchor="middle" style="font-size:${(p.r * .95).toFixed(1)}px">${d[0]}</text><text class="t-nombre" y="${(p.r * .3).toFixed(1)}" text-anchor="middle" style="font-size:${(p.r * .8).toFixed(1)}px">${d[1]}</text></g></g>`;
       }
-      return `<g class="lv-n${p.n.tipo === 'alterada' ? ' alterada' : ''}" data-i="${i}" data-cuerda="${p.id}" data-pos="${p.id}-${p.k}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" role="button" aria-label="${nom} en la cuerda ${nombresCuerda[p.id]}"><g class="lv-in"><circle r="${p.r.toFixed(1)}"/><text y="${(p.r * .3).toFixed(1)}" text-anchor="middle" style="font-size:${(p.r * (nom.length > 3 ? .62 : .8)).toFixed(1)}px">${nom}</text></g></g>`; }).join('');
+      return `<g class="lv-n${p.n.tipo === 'alterada' ? ' alterada' : ''}" data-i="${i}" data-cuerda="${p.id}" data-pos="${p.id}-${p.k}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" role="button" aria-label="${conOctava(nom, midiDeFrec(p.freq))} en la cuerda ${nombresCuerda[p.id]}"><g class="lv-in"><circle r="${p.r.toFixed(1)}"/><text y="${(p.r * .3).toFixed(1)}" text-anchor="middle" style="font-size:${(p.r * (nom.length > 3 ? .62 : .8)).toFixed(1)}px">${nom}</text></g></g>`; }).join('');
     const caja = document.getElementById('violin');
     caja.dataset.h = String(h);
     // en laptop el dibujo se recorta arriba y abajo hasta donde llegan las notas (con lugar para la nota tocada,

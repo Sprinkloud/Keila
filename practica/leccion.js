@@ -258,6 +258,17 @@
   function queNotas() {
     var lista = app === 'piano' ? notasPiano(semana) : app === 'violin' ? notasViolin(semana) : null;
     if (!lista || (especial && especial.tipo !== 'lectura')) return '';
+    /* 21-dic-2026 (la dueña): en violín, con su octava, como el libro y las hojas: «Sol, La y Si graves · Do central» */
+    if (app === 'violin') {
+      var nomV = function (n) { return NOMBRE[n.charAt(0)] + (/:#/.test(n) ? '♯' : /:b/.test(n) ? '♭' : ''); };
+      var OCT = { 3: ['grave', 'graves'], 4: ['central', 'centrales'], 5: ['agudo', 'agudos'] }, octV = function (n) { return Number(n.split('/')[1].charAt(0)); };
+      if (lista.length > 12) { var u = lista[lista.length - 1]; return 'Notas de hoy: <b>de ' + nomV(lista[0]) + ' ' + OCT[octV(lista[0])][0] + ' a ' + nomV(u) + ' ' + OCT[octV(u)][0] + '</b>.'; }
+      var grupos = [3, 4, 5].map(function (o) {
+        var ns = lista.filter(function (n) { return octV(n) === o; }).map(nomV);
+        return !ns.length ? '' : ns.length === 1 ? ns[0] + ' ' + OCT[o][0] : ns.slice(0, -1).join(', ') + ' y ' + ns[ns.length - 1] + ' ' + OCT[o][1];
+      }).filter(Boolean);
+      return 'Notas de hoy: <b>' + grupos.join(' · ') + '</b>.';
+    }
     var vistos = [];
     lista.forEach(function (n) {
       var k = (typeof n === 'string' ? n : n[0]).charAt(0), alt = typeof n === 'string' ? (n.split(':')[1] || '') : (n[2] || '');

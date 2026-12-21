@@ -204,6 +204,14 @@ const MAYOR = [0, 2, 4, 5, 7, 9, 11], MENOR = [0, 2, 3, 5, 7, 8, 10];
 const nota = (l, a = 0, o = 4) => ({ l: ((l % 7) + 7) % 7, a, o });
 const semis = n => PC[n.l] + n.a + 12 * n.o;
 const nombre = n => SOLFEO[n.l] + (n.a === 1 ? '♯' : n.a === -1 ? '♭' : n.a === 2 ? '𝄪' : n.a === -2 ? '𝄫' : '');
+/* 21-dic-2026 (la dueña): «en las hojas de práctica y en las actividades de violín especifica fa central, fa agudo, sol grave…
+   aunque es la misma nota, en el violín son dedos y cuerdas diferentes». Solo en violín (OCTAVAS lo pone ejerciciosDe), con
+   las palabras del libro (Libro_Sprinkloud/contenido/violin.js): de Do central al Si de la cuerda La, central; por debajo,
+   grave; desde el Do de la cuerda La, agudo. La teoría suelta (intervalos, acordes, armaduras) sigue con el nombre solo. */
+let OCTAVAS = false;
+const LISTA_OCTAVAS = ['grave', 'central', 'agudo'];
+const octava = n => LISTA_OCTAVAS[Math.max(0, Math.min(2, n.o - 3))];
+const nombreOct = n => nombre(n) + (OCTAVAS ? ' ' + octava(n) : '');
 const vfKey = n => LETRA[n.l] + (n.a === 1 ? '#' : n.a === -1 ? 'b' : '') + '/' + n.o;
 /** La nota que está a "pasos" letras y "st" semitonos arriba de n, con la alteración que corresponda. */
 function arriba(n, pasos, st) {
@@ -356,6 +364,13 @@ function eleccion(opciones, correcta, etiqueta) {
   return s;
 }
 const campoNota = n => campo(v => mismaNota(v, n), nombre(n), 'nota', 'Nombre de la nota');
+/** Una nota con su octava: en piano, el campo de siempre. En violín vale «Fa» o «Fa central» (si escribe la octava, tiene que
+    ser la suya) y la respuesta la dice. */
+const campoNotaOct = n => !OCTAVAS ? campoNota(n) : campo(v => { const m = limpio(v).match(/^(.*?)\s*(grave|central|agud[oa])$/);
+  return mismaNota(m ? m[1] : v, n) && (!m || m[2].replace(/a$/, 'o') === octava(n)); }, nombreOct(n), 'nota', 'Nombre de la nota', nombre(n));
+/** En violín, el nombre y su octava para elegir; si todas las notas del ejercicio son de la misma octava, la palabra ya va puesta. */
+const campoConOctava = (n, todas) => !OCTAVAS ? [campoNota(n)]
+  : [campoNotaOct(n), todas.every(x => x.o === n.o) ? sep(octava(n)) : eleccion(LISTA_OCTAVAS, octava(n), 'Octava')];
 const campoAcorde = (r, tipo) => campo(v => { const x = leerAcorde(v); return !!x && x.r.l === r.l && x.r.a === r.a && x.tipo === tipo; }, nombreAcorde(r, tipo) + ' (' + nombre(r) + ' ' + tipo + ')', '', 'Acorde', nombreAcorde(r, tipo));
 const campoNumero = (n, sol) => campo(v => Math.abs(leerNumero(v) - n) < 1e-9, sol || String(n).replace('.', ','), 'corto', 'Número');
 function ejercicio(titulo, consigna, items, { anchos = false, medianos = false, papel = '' } = {}) {
@@ -482,10 +497,10 @@ const RANGO = {
 };
 const T = {
   nombrar({ notas, clave = 'treble', cant = 8, titulo = 'Escribe el nombre de cada nota' }) {
-    const lista = varios(notas.map(([l, o, a]) => nota(l, a || 0, o)), cant);
+    const todas = notas.map(([l, o, a]) => nota(l, a || 0, o)), lista = varios(todas, cant);
     return ejercicio(titulo, null, lista.map((n, i) => {
       const d = el('div'); notasEn(d, [n], { clave, ancho: 150, alto: clave === 'bass' ? 120 : 130 });
-      return item(i, d, el('div', { class: 'respuestas' }, campoNota(n)));
+      return item(i, d, el('div', { class: 'respuestas' }, campoConOctava(n, todas)));
     }), { papel: 'Hoja pautada' });
   },
   dibujar({ notas, clave = 'treble', cant = 6, porLugar = false }) {
@@ -536,8 +551,8 @@ const T = {
         buena.replaceChildren(e); lineasPara(k, buena, verde);
         buena.querySelectorAll('line').forEach(l => { l.setAttribute('x1', '69'); l.setAttribute('x2', '87'); });
       };
-      campos.push({ el: d, ok: () => !!elegida && elegida.l === n.l && elegida.o === n.o, solucion: porLugar ? lugarDe(n) : nombre(n) + n.o, dibujo: true, limpiar, mostrar });
-      return item(i, d, el('div', { class: 'enunciado', text: porLugar ? lugarDe(n) : nombre(n) }));
+      campos.push({ el: d, ok: () => !!elegida && elegida.l === n.l && elegida.o === n.o, solucion: porLugar ? lugarDe(n) : OCTAVAS ? nombreOct(n) : nombre(n) + n.o, dibujo: true, limpiar, mostrar });
+      return item(i, d, el('div', { class: 'enunciado', text: porLugar ? lugarDe(n) : nombreOct(n) }));
     }), { medianos: true, papel: 'Hoja pautada' });
   },
   lineaEspacio({ clave = 'treble', cant = 8 }) {
@@ -588,8 +603,12 @@ const T = {
       let huecos, intento = 0;
       do { huecos = mezclar(s.map((_, k) => k).slice(1)).slice(0, Math.max(1, Math.round(s.length / 3))); } while (usados.has(s.map(nombre) + huecos.sort()) && ++intento < 20);
       usados.add(s.map(nombre) + huecos.sort());
+      /* en violín, la primera y la última nota dicen su octava (Do central … Do agudo), si la serie sube o baja sin saltar
+         de lado (el orden de los sostenidos es teoría suelta y va sin octava) */
+      const sentido = Math.sign(semis(s[1]) - semis(s[0])), corrida = OCTAVAS && s.every((n, k) => !k || Math.sign(semis(n) - semis(s[k - 1])) === sentido);
+      const punta = k => corrida && (k === 0 || k === s.length - 1);
       return item(i, el('div', { class: 'respuestas' }, s.map((n, k) => [k ? el('span', { class: 'sep', text: '·' }) : null,
-        huecos.includes(k) ? campoNota(n) : el('span', { class: 'enunciado', text: nombre(n) })])));
+        huecos.includes(k) ? (punta(k) ? [campoNotaOct(n), sep(octava(n))] : campoNota(n)) : el('span', { class: 'enunciado', text: punta(k) ? nombreOct(n) : nombre(n) })])));
     }), { anchos: true, papel: 'Hoja rayada' });
   },
   tonoSemitono({ cant = 8 }) {
@@ -804,12 +823,26 @@ const T = {
     const lista = distintos(cant, () => { const a = 1 + Math.floor(azar() * 8); let b; do { b = 1 + Math.floor(azar() * 8); } while (b === a); return { a, b }; }, x => x.a + '-' + x.b);
     return preguntas('¿Sube o baja?', 'Escalón 1: el más grave · 8: el más agudo', lista.map(({ a, b }) => ({ t: 'Del escalón ' + a + ' al ' + b, w: [eleccion(['Sube', 'Baja'], b > a ? 'Sube' : 'Baja')] })), { anchos: true });
   },
+  /* 4 en violín · ¿sube o baja?, con las cuerdas y las notas que el alumno ya toca (16-dic-2026, la dueña: «en lugar de
+     decir solo escalones, uso ya las notas que el alumno aprendió en su violín»). notas: [{ t, c (cuerda), d (dedo, 0 = al
+     aire), m (altura real, MIDI) }]. Siempre una de cuerda a cuerda al aire, una que cambia de cuerda y el resto en una
+     misma cuerda (más dedo, más agudo). La respuesta sale de la altura real, no del nombre (la cuerda Sol es más grave que
+     Sol en la cuerda Re). */
+  subeBajaViolin({ notas, cant = 4 }) {
+    const pares = f => notas.flatMap(a => notas.filter(b => b !== a && f(a, b)).map(b => [a, b]));
+    const aire = x => x.d === 0;
+    const lista = mezclar([].concat(mezclar(pares((a, b) => aire(a) && aire(b))).slice(0, 1), mezclar(pares((a, b) => a.c === b.c)).slice(0, cant - 2),
+      mezclar(pares((a, b) => a.c !== b.c && !(aire(a) && aire(b)))).slice(0, 1)));
+    const may = s => s.charAt(0).toUpperCase() + s.slice(1);
+    return preguntas('¿Sube o baja?', null, lista.map(([a, b]) => ({ t: may(a.t) + ' → ' + b.t, w: [eleccion(['Sube', 'Baja'], b.m > a.m ? 'Sube' : 'Baja')] })), { anchos: true });
+  },
   /* 1, 3, 6 y 38 · verdadero o falso (frases [texto, es verdad]) */
   verdaderoFalso({ frases, cant = 4 }) {
     return preguntas('¿Verdadero o falso?', null, mezclar(frases).slice(0, cant).map(([t, v]) => ({ t, w: [eleccion(['Verdadero', 'Falso'], v ? 'Verdadero' : 'Falso')] })), { anchos: true });
   },
-  /* 4 · la escalera de sonidos: escalón 1 (grave) a 8 (agudo) */
-  escalera({ cant = 4 }) {
+  /* 4 · la escalera de sonidos: escalón 1 (grave) a 8 (agudo). Con `notas` (violín, 16-dic-2026) los escalones son las 8
+     notas de la escala de Do que el alumno ya toca, y se responde con el nombre de la nota en vez del número */
+  escalera({ cant = 4, notas = null }) {
     const lista = distintos(cant, () => {
       const s = 1 + Math.floor(azar() * 8), movs = []; let pos = s;
       for (let k = 0, n = 1 + Math.floor(azar() * 2); k < n; k++) {
@@ -818,6 +851,8 @@ const T = {
       }
       return { s, movs, fin: pos };
     }, x => x.s + x.movs.join());
+    if (notas) return preguntas('¿En qué nota termina?', null,
+      lista.map(x => ({ t: 'Empieza en ' + notas[x.s - 1] + ', ' + x.movs.join(' y '), w: [eleccion(notas, notas[x.fin - 1], 'Nota')].concat(x.fin === x.s ? [sep('(igual)')] : [eleccion(['Más aguda', 'Más grave'], x.fin > x.s ? 'Más aguda' : 'Más grave')]) })), { anchos: true });
     return preguntas('¿En qué escalón termina?', null,
       lista.map(x => ({ t: 'Empieza en el ' + x.s + ', ' + x.movs.join(' y '), w: [campoNumero(x.fin), sep('escalón')].concat(x.fin === x.s ? [sep('(igual)')] : [eleccion(['Más aguda', 'Más grave'], x.fin > x.s ? 'Más aguda' : 'Más grave')]) })), { anchos: true });
   },
@@ -832,7 +867,7 @@ const T = {
       return { idx, dichos };
     }, x => x.idx.join());
     return preguntas(titulo, null, lista.map(({ idx, dichos }) => ({
-      t: 'Empieza en ' + nombre(notas[idx[0]]) + ', ' + dichos.join(', '), w: [el('span', { class: 'enunciado', text: nombre(notas[idx[0]]) })].concat(idx.slice(1).map(k => [sep('·'), campoNota(notas[k])])) })), { anchos: true });
+      t: 'Empieza en ' + nombreOct(notas[idx[0]]) + ', ' + dichos.join(', '), w: [el('span', { class: 'enunciado', text: nombre(notas[idx[0]]) })].concat(idx.slice(1).map(k => [sep('·'), campoNotaOct(notas[k])])) })), { anchos: true });
   },
   /* 5 · contar cuántas veces suena cada nota */
   contarNotas({ notas, cant = 3 }) {
@@ -845,7 +880,7 @@ const T = {
     const lista = distintos(cant, () => { const [a, b] = mezclar(notas).slice(0, 2); return { a, b }; }, x => nombre(x.a) + x.a.o + nombre(x.b) + x.b.o);
     const pos = n => n.l + 7 * n.o;
     return preguntas(conDireccion ? '¿Paso o salto? ¿Sube o baja?' : '¿Paso o salto?', null, lista.map(({ a, b }) => ({
-      t: nombre(a) + ' → ' + nombre(b), w: [eleccion(['Paso', 'Salto'], Math.abs(pos(b) - pos(a)) === 1 ? 'Paso' : 'Salto')].concat(conDireccion ? [eleccion(['Sube', 'Baja'], pos(b) > pos(a) ? 'Sube' : 'Baja')] : []) })));
+      t: nombreOct(a) + ' → ' + nombreOct(b), w: [eleccion(['Paso', 'Salto'], Math.abs(pos(b) - pos(a)) === 1 ? 'Paso' : 'Salto')].concat(conDireccion ? [eleccion(['Sube', 'Baja'], pos(b) > pos(a) ? 'Sube' : 'Baja')] : []) })));
   },
   /* 7 · posición en el pentagrama: líneas y espacios contados de abajo hacia arriba */
   posicion({ cant = 4 }) {
@@ -921,13 +956,13 @@ const T = {
     const VFK = { 1: 'G', '-1': 'F', 2: 'D', 0: null };
     const lectura = ejercicio('Lee la melodía', null, barras.map((b, k) => {
       const d = el('div'); melodiaEn(d, b.ns, { compas: k === 0 ? compas : null, armadura: tonalidad ? VFK[tonalidad.n] : null, ancho: 330 });
-      return item(k, texto('Compás ' + (k + 1)), d, resp(b.ns.filter(x => x.n).map(x => campoNota(x.n))),
+      return item(k, texto('Compás ' + (k + 1)), d, resp(b.ns.filter(x => x.n).map(x => campoNotaOct(x.n))),
         resp(sep('Sílabas:'), campo(v => silabas(v) === silabas(b.cs.map(c => c.s).join('')), b.cs.map(c => c.s).join(' '), 'largo', 'Sílabas')));
     }), { medianos: true, papel: 'Hoja pautada' });
     const boton = el('button', { type: 'button', class: 'escuchar no-print', 'aria-label': 'Escuchar', text: '🔊' });
     boton.addEventListener('click', () => tocarMelodia(barras, boton));
     lectura.querySelector('h3').append(boton);
-    const qs = [{ t: '¿En qué nota termina?', w: [campoNota(todas[todas.length - 1])] }, { t: '¿Cuál es la nota más aguda?', w: [campoNota(aguda)] }, { t: '¿Y la más grave?', w: [campoNota(grave)] }];
+    const qs = [{ t: '¿En qué nota termina?', w: campoConOctava(todas[todas.length - 1], pool) }, { t: '¿Cuál es la nota más aguda?', w: campoConOctava(aguda, pool) }, { t: '¿Y la más grave?', w: campoConOctava(grave, pool) }];
     if (tonalidad) qs.unshift({ t: '¿En qué tonalidad mayor está?', w: [campoNota(tonalidad.t), sep('mayor')] }, { t: '¿Qué nota cambia por la armadura?', w: [campoNota(alterada)] });
     return [lectura, preguntas('Mira toda la melodía', null, qs)];
   },
@@ -984,9 +1019,9 @@ const T = {
   },
   /* 20 y 21 (violín) · cuerda y dedo → nota */
   dedoNota({ cuerda }) {
-    const c = CUERDAS[cuerda];
+    const c = CUERDAS[cuerda], todas = c.st.map((st, k) => arriba(c.t, k, st));
     return preguntas('¿Qué nota es?', null, mezclar([0, 1, 2, 3]).map(k => ({
-      t: 'Cuerda ' + cuerda + ', ' + (k ? 'dedo ' + k : 'al aire (0)'), w: [campoNota(arriba(c.t, k, c.st[k]))] })));
+      t: 'Cuerda ' + cuerda + ', ' + (k ? 'dedo ' + k : 'al aire (0)'), w: campoConOctava(todas[k], todas) })));
   },
   /* 20 a 23 · ¿cuántas rayitas (líneas adicionales) lleva? */
   rayitas({ notas, clave = 'treble', cant = 4 }) {
@@ -1188,15 +1223,16 @@ const T = {
      TODAS las hojas de violín: sale el nombre de una nota, el alumno la toca en el mástil (la imagen de la app) y escribe
      el dedo. Son las notas que lleva aprendidas en el violín hasta esa lección (NOTAS_VIOLIN), con más peso para las
      nuevas. Si la nota está en dos lugares (Re al aire o con el dedo 4 en la cuerda Sol), vale cualquiera, y el dedo es
-     el del lugar que tocó. */
+     el del lugar que tocó. 21-dic-2026: cada nota se pide con su octava («Sol grave», «Sol central», «Sol agudo»). */
   enElViolin({ s, cant = 6 }) {
     const pool = NOTAS_VIOLIN.filter(n => n[4] <= s);
     const desdeUltimo = Math.max(...pool.map(n => n[4]));
-    const nombres = [...new Set(pool.map(n => n[3]))];
-    const nuevos = [...new Set(pool.filter(n => n[4] === desdeUltimo).map(n => n[3]))];
+    const conOct = n => n[3] + ' ' + LISTA_OCTAVAS[Math.floor((AIRE_MIDI[n[0]] + n[1]) / 12) - 4];   // «Fa central»: el lugar tiene que ser el de esa altura
+    const nombres = [...new Set(pool.map(conOct))];
+    const nuevos = [...new Set(pool.filter(n => n[4] === desdeUltimo).map(conOct))];
     const elegidos = mezclar(nuevos).slice(0, Math.min(3, nuevos.length));
     mezclar(nombres.filter(x => !elegidos.includes(x))).slice(0, Math.max(0, cant - elegidos.length)).forEach(x => elegidos.push(x));
-    const lugares = nom => pool.filter(n => n[3] === nom);
+    const lugares = nom => pool.filter(n => conOct(n) === nom);
     const textoLugar = n => n[2] === 0 ? 'cuerda ' + CUERDA_NOMBRE[n[0]] + ' al aire (0)' : 'cuerda ' + CUERDA_NOMBRE[n[0]] + ', dedo ' + n[2];
     const kmax = Math.max(5, ...pool.map(n => n[1]));
     return ejercicio('Toca en el violín y escribe el dedo', null, mezclar(elegidos).map((nom, i) => {
@@ -1453,7 +1489,7 @@ const T = {
     const ns = escala(nota(0), MAYOR).concat([nota(0, 0, 5)]);
     const lista = distintos(cant, () => { const desp = azar() < 0.5; return { desp, k: desp ? Math.floor(azar() * 7) : 1 + Math.floor(azar() * 7) }; }, x => x.desp + '' + x.k);
     return preguntas('¿Qué nota viene, subiendo?', null, lista.map(({ desp, k }) => ({
-      t: (desp ? 'Después de ' : 'Antes de ') + nombre(ns[k]) + (k === 7 ? ' (el agudo)' : ''), w: [campoNota(ns[desp ? k + 1 : k - 1])] })));
+      t: (desp ? 'Después de ' : 'Antes de ') + (OCTAVAS ? nombreOct(ns[k]) : nombre(ns[k]) + (k === 7 ? ' (el agudo)' : '')), w: campoConOctava(ns[desp ? k + 1 : k - 1], ns) })));
   }
 };
 const SI_NO = ['Sí', 'No'];
@@ -1474,14 +1510,16 @@ const SOL_BASICO = RANGO.sol.notas, SOL_TODAS = RANGO.solAmplio.notas;
 
 /* ---------- El violín: dónde está cada nota (1-dic-2026) ----------
    [cuerda, semitonos desde la cuerda al aire, dedo, nombre, desde qué lección]: el mismo camino de «En el violín» de los
-   libros (Libro_Sprinkloud/contenido/violin.js): 1 las cuerdas al aire; 2 a 5 la cuerda La, Re, Sol y Mi; 15, 16 y 19 los
-   dedos altos de las escalas de Re y La; 22 el dedo 4; 31 y 33 los dedos bajos de las tonalidades con bemoles. */
+   libros (Libro_Sprinkloud/contenido/violin.js y violin-lecciones.js): 1 las cuerdas al aire y la escala de Do (libro 1);
+   8 Sol agudo; 11 las demás naturales, el mapa de la primera posición; 15, 16 y 19 los dedos altos de las escalas de Re y La;
+   22 el dedo 4; 31 y 33 los dedos bajos de las tonalidades con bemoles. (Hasta el 21-dic-2026 iban de una cuerda por
+   lección, el orden viejo del libro.) */
+const AIRE_MIDI = { sol: 55, re: 62, la: 69, mi: 76 };
 const NOTAS_VIOLIN = [
   ['sol', 0, 0, 'Sol', 1], ['re', 0, 0, 'Re', 1], ['la', 0, 0, 'La', 1], ['mi', 0, 0, 'Mi', 1],
-  ['la', 2, 1, 'Si', 2], ['la', 3, 2, 'Do', 2], ['la', 5, 3, 'Re', 2],
-  ['re', 2, 1, 'Mi', 3], ['re', 3, 2, 'Fa', 3], ['re', 5, 3, 'Sol', 3],
-  ['sol', 2, 1, 'La', 4], ['sol', 4, 2, 'Si', 4], ['sol', 5, 3, 'Do', 4],
-  ['mi', 1, 1, 'Fa', 5], ['mi', 3, 2, 'Sol', 5], ['mi', 5, 3, 'La', 5],
+  ['sol', 5, 3, 'Do', 1], ['re', 2, 1, 'Mi', 1], ['re', 3, 2, 'Fa', 1], ['re', 5, 3, 'Sol', 1], ['la', 2, 1, 'Si', 1], ['la', 3, 2, 'Do', 1],
+  ['mi', 3, 2, 'Sol', 8],
+  ['sol', 2, 1, 'La', 11], ['sol', 4, 2, 'Si', 11], ['la', 5, 3, 'Re', 11], ['mi', 1, 1, 'Fa', 11], ['mi', 5, 3, 'La', 11],
   ['la', 4, 2, 'Do♯', 15], ['re', 4, 2, 'Fa♯', 16],
   ['mi', 2, 1, 'Fa♯', 19], ['mi', 4, 2, 'Sol♯', 19],
   ['sol', 7, 4, 'Re', 22], ['re', 7, 4, 'La', 22], ['la', 7, 4, 'Mi', 22], ['mi', 7, 4, 'Si', 22],
@@ -1546,15 +1584,28 @@ const VF_FRASES = {
 };
 const DINAMICAS = ['pp', 'p', 'mp', 'mf', 'f', 'ff'], TEMPOS = ['Lento', 'Adagio', 'Andante', 'Moderato', 'Allegro', 'Presto'];
 const DO_A_DO = escala(nota(0), MAYOR).concat([nota(0, 0, 5)]);
+/* Lo que el alumno de violín ya toca en la lección 4 de la guía (la 5 de su libro), con las palabras del libro (16-dic-2026):
+   las 4 cuerdas al aire (lección 1, Libro_Sprinkloud/contenido/violin.js) y la escala de Do (lección 2 del libro de violín,
+   contenido/violin-lecciones.js): Do con el dedo 3 en la cuerda Sol; Re, Mi, Fa y Sol en la cuerda Re; La, Si y Do en la
+   cuerda La. m: altura real (MIDI), para calcular si sube o baja. */
+const VIOLIN_CUERDAS_Y_DO = [
+  { t: 'cuerda Sol', c: 'Sol', d: 0, m: 55 }, { t: 'Do central en la cuerda Sol', c: 'Sol', d: 3, m: 60 },
+  { t: 'cuerda Re', c: 'Re', d: 0, m: 62 }, { t: 'Mi central en la cuerda Re', c: 'Re', d: 1, m: 64 }, { t: 'Fa central en la cuerda Re', c: 'Re', d: 2, m: 65 }, { t: 'Sol central en la cuerda Re', c: 'Re', d: 3, m: 67 },
+  { t: 'cuerda La', c: 'La', d: 0, m: 69 }, { t: 'Si central en la cuerda La', c: 'La', d: 1, m: 71 }, { t: 'Do agudo en la cuerda La', c: 'La', d: 2, m: 72 },
+  { t: 'cuerda Mi', c: 'Mi', d: 0, m: 76 }];
+const VIOLIN_ESCALA_DO = ['Do central', 'Re central', 'Mi central', 'Fa central', 'Sol central', 'La central', 'Si central', 'Do agudo'];   // los nombres del libro de violín, lección 2
 function ejerciciosDe(s, ins) {
   const fa = ins === 'piano';
+  OCTAVAS = ins === 'violin';
   const M = {
     1: () => [T.pulsoParejo({}), T.verdaderoFalso({ frases: VF_FRASES[1] })],   // 10-nov-2026 (la dueña): sin las cuentas del metrónomo, difíciles para un niño de 8 años
     2: () => [T.silabas({ celdas: K1, cifra: false }), T.contarSonidos({ celdas: K1, conPulsos: true }), T.silabaFalta({ celdas: K1 })],
     3: () => [T.dondeSilencio({ celdas: K2 }), T.silabas({ celdas: K2, cifra: false }), T.contarSonidos({ celdas: K2, cant: 3 }), T.silabaFalta({ celdas: K2 }), T.verdaderoFalso({ frases: VF_FRASES[3], cant: 3 })],
     /* 4 y 5 (27-nov-2026): sin pentagrama, que se enseña en la lección 7; como los ejercicios del libro */
     4: () => [T.elegir({ titulo: '¿Agudo o grave?', ops: ['Agudo', 'Grave'], cant: 5, items: [['el «iii» de un ratoncito', 'Agudo'], ['el «ooo» de un oso', 'Grave'], ['el pío de un pajarito', 'Agudo'],
-      ['un tambor muy grande', 'Grave'], ['un silbato', 'Agudo'], ['un trueno', 'Grave'], ['una campanita', 'Agudo'], ['la bocina de un barco', 'Grave']] }), T.subeBajaEscalera({}), T.escalera({})],
+      ['un tambor muy grande', 'Grave'], ['un silbato', 'Agudo'], ['un trueno', 'Grave'], ['una campanita', 'Agudo'], ['la bocina de un barco', 'Grave']] }),
+      /* 16-dic-2026 (la dueña): en violín, en vez de escalones, las cuerdas y las notas de la escala de Do que ya toca */
+      ...(ins === 'violin' ? [T.subeBajaViolin({ notas: VIOLIN_CUERDAS_Y_DO }), T.escalera({ notas: VIOLIN_ESCALA_DO })] : [T.subeBajaEscalera({}), T.escalera({})])],
     /* 16-dic-2026 (libro de violín): el alumno de violín todavía no conoce el pentagrama; en vez de «¿cuál se escribe más
        arriba/abajo?», lo que enseña su «En el violín»: en la cuerda Re, mi es el dedo 1 y sol el dedo 3 */
     5: () => [T.elegir({ titulo: 'Sol o mi', ops: ['Sol', 'Mi'], items: [['¿Cuál es más aguda?', 'Sol'], ['¿Cuál es más grave?', 'Mi']].concat(ins === 'violin'
@@ -1587,11 +1638,11 @@ function ejerciciosDe(s, ins) {
     /* 20 a 23 (29-oct): piano, clave de fa y líneas adicionales; violín, cuerda Sol, cuerda Mi y líneas adicionales abajo y arriba */
     20: () => fa ? [T.nombrar({ notas: N([4, 2], [6, 2], [1, 3], [3, 3], [5, 3]), clave: 'bass', cant: 6, titulo: 'Clave de fa: las líneas' }), T.dibujar({ notas: N([4, 2], [6, 2], [1, 3], [3, 3], [5, 3]), clave: 'bass', cant: 4 }), T.subeBaja({ cant: 4 })]
       : [T.dedoNota({ cuerda: 'Sol' }), T.nombrar({ notas: N([4, 3], [5, 3], [6, 3], [0, 4]), cant: 6, titulo: 'Las notas de la cuerda Sol' }), T.rayitas({ notas: N([4, 3], [5, 3], [6, 3], [0, 4]) }),
-        T.ordenar({ titulo: 'De la más grave a la más aguda', orden: ['Sol', 'La', 'Si', 'Do'], tam: [3, 4], cant: 1 })],
+        T.ordenar({ titulo: 'De la más grave a la más aguda', orden: ['Sol grave', 'La grave', 'Si grave', 'Do central'], tam: [3, 4], cant: 1 })],
     21: () => fa ? [T.nombrar({ notas: N([5, 2], [0, 3], [2, 3], [4, 3]), clave: 'bass', cant: 6, titulo: 'Clave de fa: los espacios' }), T.nombrar({ notas: RANGO.fa.notas.slice(0, 9), clave: 'bass', cant: 6, titulo: 'Líneas y espacios mezclados' }),
         T.secuencia({ titulo: 'Clave de fa, de abajo hacia arriba', series: [N([4, 2], [5, 2], [6, 2], [0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3]).map(([l, o]) => nota(l, 0, o))], cant: 1 })]
       : [T.dedoNota({ cuerda: 'Mi' }), T.nombrar({ notas: N([2, 5], [3, 5, 1], [4, 5], [5, 5]), cant: 6, titulo: 'Las notas de la cuerda Mi' }), T.dibujar({ notas: N([2, 5], [4, 5], [5, 5]), cant: 3 }),
-        T.ordenar({ titulo: 'De la más grave a la más aguda', orden: ['Mi', 'Fa♯', 'Sol', 'La'], tam: [3, 4], cant: 1 })],
+        T.ordenar({ titulo: 'De la más grave a la más aguda', orden: ['Mi agudo', 'Fa♯ agudo', 'Sol agudo', 'La agudo'], tam: [3, 4], cant: 1 })],
     22: () => fa ? [T.nombrar({ notas: N([5, 3], [6, 3], [0, 4], [5, 5], [6, 5]), cant: 6, titulo: 'Clave de sol: líneas adicionales' }), T.rayitas({ notas: N([5, 3], [6, 3], [0, 4], [5, 5], [6, 5]) }), T.dibujar({ notas: N([0, 4], [6, 3], [5, 3], [5, 5]), cant: 4 })]
       : [T.nombrar({ notas: N([0, 4], [6, 3], [5, 3], [4, 3]), cant: 6, titulo: 'Líneas adicionales abajo' }), T.rayitas({ notas: N([0, 4], [6, 3], [5, 3], [4, 3]) }), T.dibujar({ notas: N([0, 4], [6, 3], [5, 3], [4, 3]), cant: 4 })],
     23: () => fa ? [T.nombrar({ notas: N([3, 2], [6, 3], [0, 4], [1, 4], [2, 4]), clave: 'bass', cant: 6, titulo: 'Clave de fa: líneas adicionales' }), T.rayitas({ notas: N([6, 3], [0, 4], [1, 4], [2, 4]), clave: 'bass' }), T.dibujar({ notas: N([0, 4], [6, 3], [1, 4], [3, 2]), clave: 'bass', cant: 4 })]

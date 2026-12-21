@@ -30,6 +30,14 @@ Sitio web público del Club Musical Sprinkloud, publicado en https://sprinkloud.
 - **`privacidad.html`:** sección «Si postulas para ser maestro» (`#postulantes`): qué se pide, para qué, quién lo ve, nunca dinero ni datos bancarios, y cómo borrarlo (correo «Borrar mi postulación», en 30 días). Fecha 19-dic; `sitemap.xml` con `lastmod` 2026-12-19 en `/trabaja` y `/privacidad`.
 - **Probado en el navegador** (servidor local, con la respuesta del servidor simulada): enviar vacío, enviar bien, «ya postulado», error del servidor y sin conexión; a 320, 390, 1024×600, 1280×720, 1366×768 y 1920×1080 sin scroll lateral; campos de 50 px; PageView y Lead llegan a Meta. Los errores de CSP de `facebook.com/tr` (formulario e iframe) son de una función extra del píxel que se bloquea sola: los eventos igual salen.
 
+## Violín: grave, central y agudo (21-dic-2026, pedido de la dueña; publicado ese día)
+- **La regla** (igual que en los libros, ver `Libro_Sprinkloud/CLAUDE.md`): octava 3 = grave, 4 = central, 5 = agudo, 6 = sobreagudo. Solo al ubicar o leer una nota; la teoría suelta lleva el nombre solo.
+- **`practica/hojas.html`:** `OCTAVAS` se enciende solo en violín. `campoConOctava()` pone el nombre y un selector grave/central/agudo, o la palabra ya escrita si todas las notas del ejercicio están en la misma octava. `campoNotaOct()` acepta «Fa» o «Fa central», pero no una octava equivocada. `enElViolin` acepta solo los lugares de esa altura exacta. `NOTAS_VIOLIN` sigue el orden del libro.
+- **`practica/violin.html`:** `octavaMidi()` y `conOctava()`: el modo libre dice la nota que se toca, y los juegos y las etiquetas la nombran con su octava. Las cuerdas se siguen llamando Sol, Re, La y Mi.
+- **`practica/leccion.js`:** `queNotas()` agrupa por octava («Sol, La y Si graves · Do central»); con más de 12 notas dice «de Re central a Mi agudo». Ojo: ese archivo usa CRLF.
+- **Probado:** `hojas_test.js` (4800 hojas, 5231 notas de violín con octava, 0 errores; en piano no aparece ninguna), las 60 hojas de piano iguales a las de antes, `revisar_hojas.js` a 320 y 390 px, lecciones 4 a 60, sin hallazgos, `violin_laptop.js` bien, y el violín virtual jugado a 320, 390, 1024 y 1366 px, sin errores.
+- **El bosque no se tocó.** Al publicar, `copiar_motores.py` no hace falta: en piano no cambia nada.
+
 ## La compra de Google Play (`api/play.js`, 18-dic-2026, publicado)
 - **Mismo precio en todo (18-dic-2026, publicado en `d4b3fb0`):** `index.html` («¿Solo quieres practicar teoría?») y `terminos.html` («Solo la app») dicen 9,99 USD al mes o 79,99 al año en cualquier dispositivo: en Android con Google Play y 14 días gratis; en iPhone o computadora, en la web por WhatsApp.
 - **Para qué:** la app de Android del bosque compra con Google Play y manda aquí el comprobante. `POST /api/play {token, k, nombre, local}` (cuerpo `text/plain`, sin preflight; CORS para `https://sprinkloud.github.io` y `http://localhost:8020`).
@@ -39,7 +47,7 @@ Sitio web público del Club Musical Sprinkloud, publicado en https://sprinkloud.
 
 ## Los libros llevan a Amazon (16-dic-2026, pedido de la dueña; publicado)
 - Cada libro 3D de la portada (el del hero y los 7 del estante) y de Material es un enlace (`<a class="libro3d">`, ventana nueva) a su página de Amazon Kindle. El del hero y los de Material van con `tabindex="-1"` porque están en un bloque `aria-hidden`; los del estante llevan `aria-label` «Comprar el libro N en Amazon».
-- Enlaces: libro 1 `B0H67VFV38`, 2 `B0GX2YKKTY`, 3 `B0HQF3LR33`, 4 `B0HQFTZX8K`, 5 `B0HVQK4D7H`, 6 `B0HW9XRF9T` (`https://www.amazon.com/dp/<código>`); la serie `B0HQ1SMLFN`. **El libro 7 lleva a la serie** hasta que esté en Amazon (sube el 20-dic): entonces cambiar su enlace en `index.html`.
+- Enlaces: libro 1 `B0H67VFV38`, 2 `B0GX2YKKTY`, 3 `B0HQF3LR33`, 4 `B0HQFTZX8K`, 5 `B0HVQK4D7H`, 6 `B0HW9XRF9T` (`https://www.amazon.com/dp/<código>`); la serie `B0HQ1SMLFN`. **El libro 7 lleva a la serie** hasta que esté en Amazon. La dueña lo subió a KDP el 21-dic, pero ese día la tienda todavía no lo mostraba: cuando aparezca, cambiar su enlace en `index.html`.
 - El botón «Ver en Amazon Kindle» de Material y `BOSQUE_CLUB.amazon` del bosque (`App_Bosque/js/config.js`) llevan a la serie.
 
 ## Avisos del bosque (`api/avisos.js`, 16-dic-2026, sin subir)
