@@ -158,8 +158,9 @@
     if (s === 21) return ['e/5', 'f/5', 'g/5', 'a/5'];                 // cuerda Mi, con Fa natural (21-dic-2026, como el libro)
     if (s === 22) return ['g/3', 'a/3', 'b/3', 'c/4', 'd/4', 'e/4'];   // líneas adicionales abajo, con las vecinas
     if (s === 23) return ['e/5', 'f/5', 'g/5', 'a/5', 'b/5'];          // líneas adicionales arriba
-    /* 25 (Las 12 notas): primera posición, con sostenidos y bemoles («dedos bajos y altos») */
-    if (s === 25) return ['d/4', 'd/4:#', 'e/4:b', 'e/4', 'f/4', 'f/4:#', 'g/4:b', 'g/4', 'g/4:#', 'a/4:b', 'a/4', 'a/4:#', 'b/4:b', 'b/4', 'c/5', 'c/5:#', 'd/5:b', 'd/5', 'd/5:#', 'e/5:b', 'e/5'];
+    /* 25 (Las 12 notas): las cuerdas Re y La con Fa♯ y Do♯ (dedo 2 alto), lo mismo que enseña el recuadro «En el violín»
+       del libro. 22-dic-2026 (la dueña): antes pedía todos los sostenidos y bemoles y confundía al alumno. */
+    if (s === 25) return ['d/4', 'e/4', 'f/4', 'f/4:#', 'g/4', 'a/4', 'b/4', 'c/5', 'c/5:#', 'd/5'];
     return null;
   }
 

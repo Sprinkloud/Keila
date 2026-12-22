@@ -1653,9 +1653,10 @@ function ejerciciosDe(s, ins) {
     26: () => [T.tonoSemitono({}), T.subirTono({})],
     /* 27 a 29: con el ejemplo de los dos pasos de su lección del libro (Do→Mi, Re→La, Mi→Do; 27-nov-2026) */
     /* 27 (7-dic-2026, revisión de los libros con las fuentes): también reconocer el número a la vista, en el pentagrama */
-    27: () => [T.intervalos({ cuales: [1, 2, 3, 4], ejemplo: { a: nota(0), n: '3ª mayor' } }), T.notaArriba({ cuales: ['2ª menor', '2ª mayor', '3ª menor', '3ª mayor'] }),
+    /* 22-dic-2026: «¿2ª o 3ª?» (líneas y espacios) solo en piano: en violín la dueña quitó ese párrafo de la lección */
+    27: () => [T.intervalos({ cuales: [1, 2, 3, 4], ejemplo: { a: nota(0), n: '3ª mayor' } }), T.notaArriba({ cuales: ['2ª menor', '2ª mayor', '3ª menor', '3ª mayor'] })].concat(fa ? [
       T.elegir({ titulo: '¿2ª o 3ª?', ops: ['2ª', '3ª'], items: [['Línea 1 → espacio 1', '2ª'], ['Línea 1 → línea 2', '3ª'], ['Espacio 2 → espacio 3', '3ª'], ['Línea 4 → espacio 3', '2ª'],
-        ['Línea 5 → línea 4', '3ª'], ['Espacio 1 → línea 2', '2ª'], ['Línea 2 → línea 3', '3ª'], ['Espacio 4 → línea 5', '2ª']] })],
+        ['Línea 5 → línea 4', '3ª'], ['Espacio 1 → línea 2', '2ª'], ['Línea 2 → línea 3', '3ª'], ['Espacio 4 → línea 5', '2ª']] })] : []),
     28: () => [T.intervalos({ cuales: [5, 6, 7, 12], ejemplo: { a: nota(1), n: '5ª justa' } }), T.notaArriba({ cuales: ['4ª justa', '5ª justa', '8ª justa'] })],
     29: () => [T.intervalos({ cuales: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], cant: 8, extra: ['2ª aumentada', '4ª aumentada', '5ª disminuida', '5ª aumentada'], ejemplo: { a: nota(2), n: '6ª menor' } }),
       T.notaArriba({ cuales: ['6ª menor', '6ª mayor', '7ª menor', '7ª mayor', '4ª aumentada', '5ª disminuida'] }), T.invertir({})],   // 8-dic-2026: + la inversión
