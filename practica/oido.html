@@ -156,7 +156,8 @@ function piano(t, midi, dur, gain, destino) {
    cada paso apaga al anterior cuando empieza */
 /* 16-dic-2026 (la dueña: «haz que suene a violín»): con ?i=violin (los enlaces del libro de violín) suena el violín de verdad
    de violin-sonido.js en vez del piano. Sin ?i=violin, el piano de siempre. */
-const VIOLIN = new URLSearchParams(location.search).get('i') === 'violin' && !!window.SprinkloudViolin;
+const ES_VIOLIN = new URLSearchParams(location.search).get('i') === 'violin';
+const VIOLIN = ES_VIOLIN && !!window.SprinkloudViolin;
 if (VIOLIN) ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => SprinkloudViolin.preparar(audio()),
   { capture: true, passive: true, once: true }));   // se decodifica con el primer toque, antes del «Escuchar»
 const voz = (t, m, dur, gain, destino) => VIOLIN ? SprinkloudViolin.tocar(ctx, t, m, dur, Math.min(.9, gain * 2.6), destino) : piano(t, m, dur, gain, destino);
@@ -430,7 +431,9 @@ function responder(op, boton) {
   const v = $('#veredicto');
   v.className = 'veredicto ' + (ok ? 'bien' : 'mal');
   v.textContent = (ok ? '¡Muy bien! ' : 'Era: ' + estado.actual.correcta + '. ') + (estado.actual.detalle ? '(' + estado.actual.detalle + ')' : '');
-  $('#teclado').innerHTML = teclado(estado.actual.notas);
+  /* 22-dic-2026: en el libro de violín (?i=violin) no se muestra el teclado del piano, solo los nombres de lo que sonó */
+  $('#teclado').innerHTML = ES_VIOLIN ? '<p style="text-align:center;font-weight:800;margin:.4em 0">Sonaron: ' + estado.actual.notas.map(nombre).join(', ') + '</p>'
+    : teclado(estado.actual.notas);
   $('#teclado').hidden = false;
   $('#aciertos').textContent = estado.aciertos; $('#intentos').textContent = estado.intentos; $('#racha').textContent = estado.racha;
 }

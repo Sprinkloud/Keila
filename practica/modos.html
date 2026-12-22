@@ -252,6 +252,8 @@ const EJERCICIOS = { falta: 'Completa el jónico', ver: '¿Qué modo es?', carac
 let modo = 'ver', visibles = Object.keys(EJERCICIOS).filter(k => k !== 'falta'), aprendidos = MODOS_G.length, actual = null, esperando = false;
 let aciertos = 0, intentos = 0, racha = 0;
 const conocidos = () => MODOS_G.slice(0, aprendidos);
+/* 22-dic-2026: en el libro de violín no hay teclado ni nota característica del eólico (el libro lo compara con la menor) */
+let ES_VIOLIN = new URLSearchParams(location.search).get('i') === 'violin';
 /* en una lección, el modo nuevo sale la mitad de las veces (7-nov-2026): antes podía no salir nunca */
 let enLeccion = false;
 const elegirModoG = lista => enLeccion && aprendidos > 1 && lista.includes(MODOS_G[aprendidos - 1]) && Math.random() < .5 ? MODOS_G[aprendidos - 1] : azar(lista);
@@ -298,11 +300,11 @@ function nueva() {
        (antes los 7, porque la lección 1 mostraba los 7 nombres; desde el 15-dic la lección 1 es solo el jónico) */
     const m = elegirModoG(conocidos()), e = escalaBlanca(m);
     actual = () => sonarModo(m, MIDI_BLANCA[m.blanca]);
-    $('#pregunta').textContent = 'Empieza en ' + e.nombres[0] + ', con las teclas blancas: ¿qué modo es?';
+    $('#pregunta').textContent = 'Empieza en ' + e.nombres[0] + (ES_VIOLIN ? ', con las notas naturales' : ', con las teclas blancas') + ': ¿qué modo es?';
     dibujar(e.claves); actual();
     botones(conocidos().map(x => x.n), m.n, BLANCAS_ES[m.blanca] + ' → ' + m.n.toLowerCase() + ': ' + m.que);
   } else if (modo === 'caracteristica') {
-    const m = elegirModoG(conocidos().filter(x => x.car !== null)) || MODOS_G[1], e = escalaBlanca(m);
+    const m = elegirModoG(conocidos().filter(x => x.car !== null && !(ES_VIOLIN && x.n === 'Eólico'))) || MODOS_G[2], e = escalaBlanca(m);
     actual = () => sonarModo(m, MIDI_BLANCA[m.blanca]);
     $('#pregunta').textContent = '¿Cuál es la nota característica de ' + e.nombres[0] + ' ' + m.n.toLowerCase() + '?';
     dibujar(e.claves); actual();
@@ -335,6 +337,7 @@ function pintarModos() {
 function prepararLeccion(n, ejercicio, instrumento) {
   aprendidos = Math.max(1, Math.min(MODOS_G.length, n));
   enLeccion = true;
+  if (instrumento === 'violin') ES_VIOLIN = true;
   /* lección 1 (15-dic-2026): solo el jónico, desde distintas notas; «¿Qué modo es?» con los 7 sale desde la lección 2 */
   visibles = aprendidos === 1 ? ['falta'] : aprendidos === 2 ? ['ver', 'oido'] : ['ver', 'caracteristica', 'oido'];
   if (instrumento !== 'violin') visibles = visibles.concat(aprendidos === 1 ? ['tocar', 'explorar'] : ['explorar', 'tocar']);

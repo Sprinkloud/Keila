@@ -21,6 +21,18 @@
     pentaMayor: { n: 'pentatónica mayor', st: [0, 2, 4, 7, 9], g: [0, 1, 2, 4, 5], quita: 'sin la 4ª ni la 7ª de la escala mayor' },
     pentaMenor: { n: 'pentatónica menor', st: [0, 3, 5, 7, 10], g: [0, 2, 3, 4, 6], quita: 'sin la 2ª ni la 6ª de la escala menor' }
   };
+  /* 22-dic-2026 (violín, libro 4; la dueña: «para los acordes… tendrás que usar el violín para pulsar los arpegios»): los
+     acordes, tocados nota por nota desde el bajo. acMayor / acMenor = estado fundamental; …1 y …2 = 1ª y 2ª inversión (la raíz
+     que se pasa es la fundamental: 'acMayor1:Do4' → Mi4, Sol4, Do5). grado1 … grado7 = el acorde de ese grado de la escala
+     mayor de la raíz ('grado2:Sol3' → La3, Do4, Mi4). */
+  var MAY = [0, 2, 4, 5, 7, 9, 11], stEsc = function (j) { return MAY[j % 7] + 12 * Math.floor(j / 7); };
+  [['Mayor', 'mayor', 4], ['Menor', 'menor', 3]].forEach(function (x) {
+    var t3 = x[2];
+    TIPOS['ac' + x[0]] = { acorde: x[1], inv: 0, st: [0, t3, 7], g: [0, 2, 4] };
+    TIPOS['ac' + x[0] + '1'] = { acorde: x[1], inv: 1, st: [t3, 7, 12], g: [2, 4, 7] };
+    TIPOS['ac' + x[0] + '2'] = { acorde: x[1], inv: 2, st: [7, 12, 12 + t3], g: [4, 7, 9] };
+  });
+  for (var k = 0; k < 7; k++) TIPOS['grado' + (k + 1)] = { grado: k, st: [stEsc(k), stEsc(k + 2), stEsc(k + 4)], g: [k, k + 2, k + 4] };
   var SIG = { '-1': '♭', 0: '', 1: '♯' }, VFALT = { '-1': 'b', 0: '', 1: '#' };
   /* 'Fa♯4', 'Si♭3', 'Sol3' → { l: letra, midi } */
   function raiz(r) {
@@ -37,8 +49,11 @@
       return { midi: real, nombre: ES[l] + SIG[alt], clave: VF[l] + '/' + oct, alt: VFALT[alt] };
     });
   }
+  var ROM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'], POS = ['estado fundamental', '1ª inversión', '2ª inversión'];
   function titulo(tipo, r) {
-    var nombre = String(r).replace(/\d$/, '');
+    var nombre = String(r).replace(/\d$/, ''), t = TIPOS[tipo];
+    if (t.grado != null) return 'el acorde del grado ' + ROM[t.grado] + ' de ' + nombre + ' mayor';
+    if (t.acorde) return nombre + ' ' + t.acorde + ' en ' + POS[t.inv] + (t.inv ? ' (' + nombre + (t.acorde === 'menor' ? 'm' : '') + '/' + armar(tipo, r)[0].nombre + ')' : '');
     return tipo === 'mayor' || tipo === 'menor' ? nombre + ' ' + TIPOS[tipo].n : 'la ' + TIPOS[tipo].n + ' de ' + nombre;
   }
   /* bien (opcional): [true, false, …] pinta cada nota en verde (bien) o rojo (mal) al corregir */

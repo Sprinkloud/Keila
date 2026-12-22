@@ -161,6 +161,9 @@
     /* 25 (Las 12 notas): las cuerdas Re y La con Fa♯ y Do♯ (dedo 2 alto), lo mismo que enseña el recuadro «En el violín»
        del libro. 22-dic-2026 (la dueña): antes pedía todos los sostenidos y bemoles y confundía al alumno. */
     if (s === 25) return ['d/4', 'e/4', 'f/4', 'f/4:#', 'g/4', 'a/4', 'b/4', 'c/5', 'c/5:#', 'd/5'];
+    /* 22-dic-2026 (revisión de los 7 libros): desde la 24, las naturales de primera posición (Sol grave a Si agudo, con el
+       dedo 4). Antes devolvía null y el violín pedía todas las notas, también ♯ y ♭ que el libro todavía no enseña. */
+    if (s >= 24) return ['g/3', 'a/3', 'b/3', 'c/4', 'd/4', 'e/4', 'f/4', 'g/4', 'a/4', 'b/4', 'c/5', 'd/5', 'e/5', 'f/5', 'g/5', 'a/5', 'b/5'];
     return null;
   }
 
@@ -185,12 +188,23 @@
       44: { tipo: 'escala', escalas: ['pentaMayor:Do4', 'pentaMenor:La4', 'pentaMayor:Do4'] }
     },
     violin: {
-      7: { tipo: 'lineaEspacio' }, 26: { tipo: 'tono' },
+      7: { tipo: 'lineaEspacio' },
+      /* 22-dic-2026: tono y semitono solo entre las notas que ya se tocan (naturales de primera posición, y Fa♯ y Do♯ de la 25-26) */
+      26: { tipo: 'tono', lugares: ['sol-0', 'sol-2', 'sol-4', 'sol-5', 'sol-7', 're-0', 're-2', 're-3', 're-4', 're-5', 're-7',
+        'la-0', 'la-2', 'la-3', 'la-4', 'la-5', 'la-7', 'mi-0', 'mi-1', 'mi-2', 'mi-3', 'mi-5', 'mi-7'] },
       13: { tipo: 'lectura' }, 24: { tipo: 'lectura' }, 50: { tipo: 'lectura' },
-      30: { tipo: 'escala', escalas: ['mayor:Sol3', 'mayor:Sol3', 'mayor:Re4', 'mayor:La4', 'mayor:Do4'] },
+      30: { tipo: 'escala', escalas: ['mayor:Sol3', 'mayor:Sol3', 'mayor:Do4'] },   // 22-dic-2026: sin Re ni La mayor (la dueña: solo la de Sol en esta lección)
       31: { tipo: 'escala', escalas: ['mayor:Sol3', 'mayor:Fa4'] },
       43: { tipo: 'escala', escalas: ['pentaMayor:Re4', 'pentaMenor:La4', 'pentaMayor:Sol3', 'pentaMenor:Mi4'] },
-      44: { tipo: 'escala', escalas: ['pentaMenor:La4', 'pentaMayor:Re4', 'pentaMenor:La4'] }   // 7-dic-2026: como en piano; La menor es la de «En el violín»
+      44: { tipo: 'escala', escalas: ['pentaMayor:Do4', 'pentaMenor:La4', 'pentaMayor:Do4'] },   // 22-dic-2026: la lección 44 improvisa en la pentatónica de Do   // 7-dic-2026: como en piano; La menor es la de «En el violín»
+      /* 22-dic-2026 (la dueña: «para los acordes… tendrás que usar el violín para pulsar los arpegios, ya que es un libro de violín»).
+         Antes, el libro de violín abría la app «Acordes» (pentagrama y teclado). Ahora se toca cada acorde nota por nota, desde
+         el bajo, en primera posición y con notas que ya conoce: 36, cualquier acorde de la lección (Do, Fa, Sol, Re mayor;
+         La, Re, Mi menor) en estado fundamental, 1ª o 2ª inversión; 37, el acorde de un grado de Do, Sol o Re mayor. */
+      36: { tipo: 'escala', acordes: true, boton: 'Empezar a tocar acordes', escalas: [['Mayor', 'Do4'], ['Mayor', 'Fa4'], ['Mayor', 'Sol3'], ['Mayor', 'Re4'], ['Menor', 'La3'], ['Menor', 'Re4'], ['Menor', 'Mi4']]
+        .reduce(function (l, x) { return l.concat(['', '1', '2'].map(function (i) { return 'ac' + x[0] + i + ':' + x[1]; })); }, []) },
+      37: { tipo: 'escala', acordes: true, grados: true, boton: 'Empezar a tocar acordes', escalas: ['Do4', 'Sol3', 'Re4']
+        .reduce(function (l, t) { return l.concat([1, 2, 3, 4, 5, 6, 7].map(function (k) { return 'grado' + k + ':' + t; })); }, []) }
     }
   };
   /* modos: el ejercicio que pide el libro en cada lección (etapa 7) */
@@ -233,9 +247,10 @@
     var instrumento = app === 'violin' ? 'en el violín' : 'en el teclado';
     if (especial && especial.tipo === 'cuerdas') return ['Toca <b>Empezar</b>.', 'Toca la <b>cuerda</b> que sale.', 'Junta <b>5 estrellas</b>.'];
     if (especial && (especial.tipo === 'dedos' || especial.tipo === 'tercera')) return ['Toca <b>Empezar</b>.', 'Toca el <b>círculo</b> de la nota.', 'Junta <b>5 estrellas</b>.'];
+    if (especial && especial.acordes) return ['Toca <b>Empezar</b>.', 'Toca el <b>acorde</b>, nota por nota.', 'Junta <b>5 estrellas</b>.'];   // 22-dic-2026: 36 y 37 del violín
     if (especial && especial.tipo === 'escala') return ['Toca <b>Empezar</b>.', 'Toca la escala, <b>subiendo</b>.', 'Junta <b>5 estrellas</b>.'];
     if (especial && especial.tipo === 'lineaEspacio') return ['Toca <b>Empezar</b>.', '¿<b>Línea</b> o <b>espacio</b>?', 'Junta <b>5 estrellas</b>.'];
-    if (especial && especial.tipo === 'lectura') return ['Toca <b>Empezar</b>.', '<b>Di cada nota</b> a tiempo.', 'Tócala ' + instrumento + '.'];
+    if (especial && especial.tipo === 'lectura') return ['Toca <b>Empezar</b>.', '<b>Di cada nota</b> a tiempo.', app === 'violin' ? 'Lee <b>sin parar</b>.' : 'Tócala ' + instrumento + '.'];
     if (semana === 26 && (app === 'piano' || app === 'violin')) return ['Toca <b>Empezar</b>.', 'Sube <b>tono o semitono</b>.', 'Junta <b>5 estrellas</b>.'];
     /* 27-nov-2026: los dos pasos del libro (notas → número, semitonos → nombre) */
     if (app === 'piano' && INTERVALOS[semana]) return ['Toca <b>Empezar</b>.', 'Cuenta <b>notas</b> y <b>semitonos</b>.', 'Junta <b>5 estrellas</b>.'];

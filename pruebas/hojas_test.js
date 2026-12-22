@@ -65,11 +65,29 @@ const sinOctava = x => x.replace(/ (grave|central|agudo)$/, '');
 const AIRE_V = { Sol: 55, Re: 62, La: 69, Mi: 76 }, PC_V = { Do: 0, Re: 2, Mi: 4, Fa: 5, Sol: 7, La: 9, Si: 11 };
 const pcV = n => (PC_V[n.replace(/[♯♭]/, '')] + (n.includes('♯') ? 1 : n.includes('♭') ? -1 : 0) + 12) % 12;
 const VERIF = {
+  /* 22-dic-2026: acorde invertido (notas desde el bajo) → fundamental, m si es menor, /bajo */
+  '¿Qué acorde es? Escríbelo con barra': (t, rs) => { const ns = t.replace(' (desde el bajo)', '').split(' · '), pc = ns.map(pcV);
+    for (const r of pc) { const iv = pc.map(p => (p - r + 12) % 12).sort((a, b) => a - b).join();
+      if (iv === '0,4,7' || iv === '0,3,7') { const nom = ns[pc.indexOf(r)] + (iv === '0,3,7' ? 'm' : '') + '/' + ns[0];
+        return nom === rs[0] ? true : 'esperaba ' + nom; } }
+    return 'no es triada'; },
   /* cada lugar de la solución, en la cuerda y con el dedo que dice, tiene que dar esa nota en esa octava */
   'Toca en el violín y escribe el dedo': (t, rs, it, suyos) => { const m = suyos[0].solucion.match(/^(\S+) (grave|central|agudo): (.*)$/);
     if (!m || t !== m[1] + ' ' + m[2]) return 'sin octava: ' + suyos[0].solucion;
     return m[3].split(' · ').every(l => { const q = l.match(/^cuerda (\S+?),? (?:al aire \((0)\)|dedo (\d))$/), a = AIRE_V[q[1]], st = (pcV(m[1]) - a % 12 + 12) % 12, d = Number(q[2] || q[3]);
       return OCTAVA_MIDI(a + st) === m[2] && [[0], [1], [1], [2], [2, 3], [3], [3, 4], [4]][st].includes(d); }) || ('lugar equivocado: ' + suyos[0].solucion); },
+  /* 22-dic-2026: el arpegio en el violín: las 4 notas del acorde (y la fundamental arriba), cada una en un lugar que da esa
+     nota en esa octava, subiendo */
+  'Toca el arpegio en el violín': (t, rs, it, suyos) => { const m = t.match(/^(\S+) (mayor|menor|aumentada|disminuida)$/), r = L.nota(m[1]);
+    const esperadas = L.triada(r, m[2]).concat([r]).map(L.nombre), pasos = suyos[0].solucion.split(' → ');
+    if (pasos.length !== 4) return 'no son 4 notas: ' + suyos[0].solucion;
+    let antes = -1;
+    return pasos.every((x, j) => { const q = x.match(/^(\S+) (grave|central|agudo) \(cuerda (\S+?)(?: al aire|, dedo (\d))\)$/); if (!q || q[1] !== esperadas[j]) return false;
+      const a = AIRE_V[q[3]], st = (pcV(q[1]) - a % 12 + 12) % 12, d = Number(q[4] || 0), midi = a + st;
+      const bien = OCTAVA_MIDI(midi) === q[2] && [[0], [1], [1], [2], [2, 3], [3], [3, 4], [4]][st].includes(d) && midi > antes; antes = midi; return bien; }) || ('arpegio equivocado: ' + suyos[0].solucion); },
+  /* 22-dic-2026: desde la nota 1 de una escala mayor, todos los intervalos son mayores o justos */
+  'Mide desde la nota 1': (t, [r]) => { const m = t.match(/^(\S+)–(\S+) en (\S+) mayor$/), e = L.escala(L.nota(m[3]), L.MAYOR).map(L.nombre);
+    const k = m[2] === m[1] ? 7 : e.indexOf(m[2]); return m[1] === m[3] && k > 0 && r === [, '2ª mayor', '3ª mayor', '4ª justa', '5ª justa', '6ª mayor', '7ª mayor', '8ª justa'][k]; },
   '¿Qué nota es?': (t, rs, it, suyos) => { const q = t.match(/^Cuerda (\S+), (?:dedo (\d)|al aire \(0\))$/), a = AIRE_V[q[1]], st = (pcV(rs[0]) - a % 12 + 12) % 12, o = OCTAVA_MIDI(a + st);
     return [[0], [1], [1], [2], [2, 3], [3]][st].includes(Number(q[2] || 0)) && suyos[0].solucion === rs[0] + ' ' + o && (rs[1] ? rs[1] === o : it.textContent.includes(o)); },
   '¿Qué nota viene, subiendo?': (t, rs) => { const v = rs.length > 1, E = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'].map(n => n + ' central').concat('Do agudo'), m = t.match(/^(Después|Antes) de (.*)$/);

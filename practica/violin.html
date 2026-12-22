@@ -987,18 +987,27 @@
     do { elegida = lista[Math.floor(Math.random() * lista.length)]; } while (secuencia && lista.length > 1 && elegida === secuencia.clave);
     const [tipo, raiz] = elegida.split(':'), t = SprinkloudEscalas.TIPOS[tipo];
     secuencia = { clave: elegida, tipo, notas: SprinkloudEscalas.armar(tipo, raiz), tocadas: [] };
+    /* 22-dic-2026: los acordes (lecciones 36 y 37 del libro de violín). En los de un grado no se dice la primera nota (es lo que
+       se busca): el pentagrama muestra la tónica de la escala */
+    if (juegoLeccion.grados) { const t0 = SprinkloudEscalas.armar('acMayor', raiz)[0]; renderizarPentagrama(t0.clave, t0.alt || 'n');
+      return avisar('Toca ' + SprinkloudEscalas.titulo(tipo, raiz) + ': sus 3 notas, desde la fundamental, subiendo. Al final te digo cuáles están bien.', 'var(--dorado)'); }
     renderizarPentagrama(secuencia.notas[0].clave, secuencia.notas[0].alt || 'n');
+    if (juegoLeccion.acordes) return avisar('Toca ' + SprinkloudEscalas.titulo(tipo, raiz) + ', nota por nota, desde el bajo. Al final te digo cuáles están bien. Empieza en ' + conOctava(nombreMidi(secuencia.notas[0].midi), secuencia.notas[0].midi) + ':', 'var(--dorado)');
     if (juegoLeccion.texto) { avisar(juegoLeccion.texto, 'var(--dorado)'); return; }   // 16-dic-2026: lecciones propias del violín, con las palabras de su libro (sin T-T-S)
     avisar('Toca ' + SprinkloudEscalas.titulo(tipo, raiz) + ', nota por nota, subiendo' + (t.formula ? ' (' + t.formula + ')' : ': sus 5 notas') + '. Pon todas las notas y al final te digo cuáles están bien. Empieza en ' + conOctava(nombreMidi(secuencia.notas[0].midi), secuencia.notas[0].midi) + ':', 'var(--dorado)');
   }
   function nuevoTono() {
     esperandoSiguiente = false; limpiarSecuencia();
     // una nota natural desde la que el tono todavía entra en la misma cuerda (hasta el semitono 10)
-    const opciones = posiciones.map((p, i) => [p, i]).filter(([p]) => p.n.tipo === 'natural' && p.k <= 8);
-    let desde, st;
-    do { desde = opciones[Math.floor(Math.random() * opciones.length)]; st = Math.random() < .5 ? 1 : 2; }
-    while (secuencia && secuencia.desde === desde[1] && secuencia.st === st);
-    const [p, i] = desde;
+    /* 22-dic-2026: con lugares (lección 26), la nota de salida y la de llegada tienen que ser notas que el libro ya enseñó */
+    const lugares = juegoLeccion && juegoLeccion.lugares ? new Set(juegoLeccion.lugares) : null;
+    const opciones = posiciones.map((p, i) => [p, i]).filter(([p]) => p.n.tipo === 'natural' && p.k <= 8)
+      .flatMap(([p, i]) => [1, 2].map(st => [p, i, st]))
+      .filter(([p, , st]) => !lugares || (lugares.has(p.id + '-' + p.k) && lugares.has(p.id + '-' + (p.k + st))));
+    let desde;
+    do { desde = opciones[Math.floor(Math.random() * opciones.length)]; }
+    while (opciones.length > 1 && secuencia && secuencia.desde === desde[1] && secuencia.st === desde[2]);
+    const [p, i, st] = desde;
     secuencia = { desde: i, st, inicio: midiDeFrec(p.freq), meta: midiDeFrec(p.freq) + st, nombre: bonito(p.n.label) };
     const n = nodo(i); if (n) n.classList.add('desde');
     renderizarPentagrama(p.n.vfKey, p.n.acc);
@@ -1049,7 +1058,7 @@
       limpia ? (gano ? 'var(--dorado)' : 'var(--acierto)') : 'var(--error)');
     if (gano) sonidoEstrella(); else if (!limpia) emitirSonidoError();
     const r = document.getElementById('respuestas-juego'); r.hidden = false; r.replaceChildren();
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = limpia ? 'Otra escala' : 'Intentar otra escala';
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = juegoLeccion.acordes ? 'Otro acorde' : limpia ? 'Otra escala' : 'Intentar otra escala';
     b.addEventListener('click', () => { if (juegoActivo && juegoLeccion) nuevaEscala(); });
     r.append(b);
   }
