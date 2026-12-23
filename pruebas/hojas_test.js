@@ -44,9 +44,10 @@ const VF = new Proxy(function () {}, { get: (t, p) => p === Symbol.toPrimitive ?
 const html = fs.readFileSync(path.join(__dirname, '..', 'practica', 'hojas.html'), 'utf8').split('\n');
 const i0 = html.findIndex(l => l.startsWith('/* ---------- La guía (semana')), i1 = html.findIndex(l => l.startsWith('const tieneHoja'));
 /* 21-dic-2026: las hojas de las lecciones propias del violín (PROPIAS_HOJA: el vibrato y la tercera posición) */
-const p0 = html.findIndex(l => l.startsWith('const PROPIAS_HOJA = {')), p1 = html.findIndex((l, i) => i > p0 && l.startsWith('};'));
+/* 22-dic-2026: desde aumentadosDisminuidos(), que la hoja 4-3 comparte con la del libro de piano */
+const p0 = html.findIndex(l => l.startsWith('function aumentadosDisminuidos')), p1 = html.findIndex((l, i) => i > p0 && l.startsWith('};'));
 const codigo = html.slice(i0, i1 + 1).concat(html.slice(p0, p1 + 1)).join('\n');
-const H = new Function('document', 'Vex', codigo + `\nreturn { ejerciciosDe, GUIA, SIN_HOJA, PROPIAS_HOJA, armar(s, ins, sem) { semilla = sem; campos = []; idCampo = 0; LISTA_OCTAVAS = ['grave', 'central', 'agudo']; if (PROPIAS_HOJA[s]) { OCTAVAS = true; if (PROPIAS_HOJA[s].sobreagudo) LISTA_OCTAVAS.push('sobreagudo'); return { secciones: PROPIAS_HOJA[s].ejercicios(), campos }; } return { secciones: [].concat(ejerciciosDe(s, ins)), campos }; } };`)(documento, { Flow: VF });
+const H = new Function('document', 'Vex', codigo + `\nreturn { ejerciciosDe, GUIA, SIN_HOJA, PROPIAS_HOJA, armar(s, ins, sem) { semilla = sem; campos = []; idCampo = 0; LISTA_OCTAVAS = ['grave', 'central', 'agudo']; if (PROPIAS_HOJA[s] && ins === 'piano') { OCTAVAS = false; return { secciones: aumentadosDisminuidos(), campos }; } if (PROPIAS_HOJA[s]) { OCTAVAS = true; if (PROPIAS_HOJA[s].sobreagudo) LISTA_OCTAVAS.push('sobreagudo'); return { secciones: PROPIAS_HOJA[s].ejercicios(), campos }; } return { secciones: [].concat(ejerciciosDe(s, ins)), campos }; } };`)(documento, { Flow: VF });
 
 /* ---------- La teoría de los libros (comprobar_soluciones.js sin su recorrido de los libros) ---------- */
 const comp = fs.readFileSync(path.join(__dirname, '..', '..', 'Libro_Sprinkloud', 'herramientas', 'comprobar_soluciones.js'), 'utf8');
@@ -224,7 +225,7 @@ let octavas = 0, errores = 0, items = 0, campos = 0, verificados = 0;
 const tipos = {};
 const falla = m => { if (errores++ < 40) console.log('✗ ' + m); };
 const LECCIONES = Array.from({ length: 60 }, (_, k) => k + 1).concat(Object.keys(H.PROPIAS_HOJA));
-for (const s of LECCIONES) for (const ins of H.PROPIAS_HOJA[s] ? ['violin'] : ['piano', 'violin']) for (let v = 1; v <= SEMILLAS; v++) {
+for (const s of LECCIONES) for (const ins of H.PROPIAS_HOJA[s] ? (s === '4-3' ? ['piano', 'violin'] : ['violin']) : ['piano', 'violin']) for (let v = 1; v <= SEMILLAS; v++) {
   let r;
   try { r = H.armar(s, ins, (H.PROPIAS_HOJA[s] ? H.PROPIAS_HOJA[s].semilla : s) * 9973 + v * 131); } catch (e) { falla(`${s} ${ins} v${v}: ${e.stack.split('\n').slice(0, 3).join(' ')}`); continue; }
   if (!r.secciones.length) falla(`${s} ${ins}: sin ejercicios`);
@@ -266,6 +267,6 @@ for (const s of LECCIONES) for (const ins of H.PROPIAS_HOJA[s] ? ['violin'] : ['
     }
   }
 }
-console.log(`${(60 * 2 + Object.keys(H.PROPIAS_HOJA).length) * SEMILLAS} hojas, ${items} ítems, ${campos} campos; ${verificados} respuestas recalculadas con teoría; ${octavas} notas de violín con su octava; ${errores} errores.`);
+console.log(`${(60 * 2 + Object.keys(H.PROPIAS_HOJA).length + 1) * SEMILLAS} hojas, ${items} ítems, ${campos} campos; ${verificados} respuestas recalculadas con teoría; ${octavas} notas de violín con su octava; ${errores} errores.`);
 console.log('Tipos de ejercicio:', Object.keys(tipos).length);
 process.exit(errores ? 1 : 0);

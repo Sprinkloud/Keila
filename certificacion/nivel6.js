@@ -1,23 +1,25 @@
 /* Certificación de maestros · lecturas del NIVEL 6 (21-nov-2026): «Enseñar a un adulto que empieza» y «Partituras con
    acordes, las hojas de práctica y el entrenador de oído» (título cambiado el 8-dic-2026, para no confundirla con las partituras del club). No son secretas: van en el sitio para que abran al instante.
    Las preguntas que salen de estas lecturas están en Registro_Sprinkloud/maestros/CertBanco6.js: si cambia un párrafo,
-   hay que revisar que sus preguntas sigan saliendo de aquí. Sin citas bíblicas (regla de la dueña). */
+   hay que revisar que sus preguntas sigan saliendo de aquí. Sin citas bíblicas (regla de la dueña).
+   23-dic-2026: lo que lleva data-ins="…" solo lo ve esa pista (piano, violin, ambos); lo de teclas, piano y teclado no lo
+   ve el maestro solo de violín. */
 window.CERT_LECTURAS = window.CERT_LECTURAS || {};
 window.CERT_LECTURAS[6] = {
   educador: { titulo: 'Enseñar a un adulto que empieza', minutos: 8, html: `
-    <p>En Sprinkloud lo decimos sin dudar: <b>nunca es tarde para aprender</b>. Un adulto puede empezar desde cero, sin haber tocado nunca una tecla, y llegar a tocar las canciones que quiere.</p>
+    <p>En Sprinkloud lo decimos sin dudar: <b>nunca es tarde para aprender</b>. Un adulto puede empezar desde cero, sin haber tocado nunca <span data-ins="piano ambos">una tecla,</span><span data-ins="violin">un violín,</span> y llegar a tocar las canciones que quiere.</p>
     <p>Pero enseñarle no es igual que enseñarle a un niño. Este nivel es para que sepas recibirlo, acompañarlo y lograr que se quede.</p>
 
     <h3>Quién es el adulto que llega a tu clase</h3>
     <p>Casi siempre es alguien que quiso aprender música de pequeño y no tuvo la oportunidad. En su casa no se pudo, no había un instrumento, o alguien le dijo que no servía para eso. Lleva años con esa espina.</p>
     <p>Por eso su primera clase no es una clase cualquiera. Está empezando algo que esperó mucho tiempo. Si en esa clase te cuenta su historia, recíbela como algo valioso, y dile con toda calma que hoy sí empieza.</p>
-    <p>Y llega con miedo. No a la música: <b>a verse torpe</b>. Un adulto está acostumbrado a hacer bien su trabajo, a resolver, a saber. Frente al piano vuelve a ser principiante, delante de otra persona. Eso da vergüenza.</p>
+    <p>Y llega con miedo. No a la música: <b>a verse torpe</b>. Un adulto está acostumbrado a hacer bien su trabajo, a resolver, a saber. <span data-ins="piano ambos">Frente al piano</span><span data-ins="violin">Frente al violín</span> vuelve a ser principiante, delante de otra persona. Eso da vergüenza.</p>
     <p>La vas a reconocer enseguida: se ríe nervioso, se disculpa por cada error, dice «soy muy torpe» o «a mi edad ya no se puede». No está pidiendo permiso para dejarlo. Está pidiendo que alguien le diga que sí puede.</p>
 
     <h3>Cada avance es un pequeño triunfo</h3>
     <p>Un adulto no ve su propio avance. Solo ve lo que le falta. Tu trabajo es <b>hacer visible cada triunfo</b>, con una prueba concreta:</p>
     <div class="clave">«Este compás que hoy te sale no te salía la semana pasada.»</div>
-    <p>Esa frase vale más que diez «muy bien». No es un elogio vacío: es un hecho que él puede comprobar. Cuando Rosa toca por primera vez las dos manos juntas, aunque sean dos compases, te detienes y se lo haces notar: «Hace un mes esto era imposible».</p>
+    <p>Esa frase vale más que diez «muy bien». No es un elogio vacío: es un hecho que él puede comprobar. <span data-ins="piano ambos">Cuando Rosa toca por primera vez las dos manos juntas, aunque sean dos compases, te detienes y se lo haces notar: «Hace un mes esto era imposible».</span></p>
     <p>Los alumnos adultos se quedan cuando sienten que están logrando pequeños triunfos. Se van cuando cada clase les recuerda lo lejos que están.</p>
 
     <h3>En qué se diferencia un adulto al aprender</h3>
@@ -105,10 +107,10 @@ window.CERT_LECTURAS[6] = {
       <li><b>Otra hoja:</b> arma otros ejercicios de la misma lección. El mismo enlace muestra siempre la misma hoja, así que tú y tu alumno ven lo mismo.</li>
       <li><b>Imprimir:</b> sale sin los botones, con lugar para el nombre y la fecha.</li>
     </ul>
-    <p>En piano, las hojas incluyen la clave de fa.</p>
+    <p data-ins="piano ambos">En piano, las hojas incluyen la clave de fa.</p>
 
     <h3>El entrenador de oído</h3>
-    <p>Está pensado para el <b>«minuto de oído»</b> de la clase por videollamada: compartes la pantalla, suena el ejercicio y el alumno responde con botones grandes. Después de cada respuesta, un teclado muestra qué notas sonaron, con su nombre. Lleva la cuenta de aciertos, intentos y racha.</p>
+    <p>Está pensado para el <b>«minuto de oído»</b> de la clase por videollamada: compartes la pantalla, suena el ejercicio y el alumno responde con botones grandes. <span data-ins="piano ambos">Después de cada respuesta, un teclado muestra qué notas sonaron, con su nombre.</span> Lleva la cuenta de aciertos, intentos y racha.</p>
     <p>Sus ejercicios, y cuándo usarlos:</p>
     <ul>
       <li><b>¿Sube o baja?</b>, para los que empiezan (agudo y grave).</li>

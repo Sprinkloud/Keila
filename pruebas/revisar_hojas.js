@@ -22,7 +22,7 @@ const variantes = Number(process.argv[4]) || 1;
     page.on('console', m => { if (m.type() === 'error') hallazgos.push(donde + ' consola: ' + m.text().slice(0, 200)); });
     /* 21-dic-2026: después de las lecciones de la guía, las propias del libro de violín (vibrato y tercera posición) */
     const lista = []; for (let s = desde; s <= hasta; s++) lista.push([s, 'piano'], [s, 'violin']);
-    if (hasta === 60) lista.push(['3-10', 'violin'], ['4-3', 'violin'], ['6-6', 'violin']);
+    if (hasta === 60) lista.push(['3-10', 'violin'], ['4-3', 'violin'], ['4-3', 'piano'], ['6-6', 'violin']);
     for (const [s, ins] of lista) for (let v = 1; v <= variantes; v++) {
       donde = w + 'px ' + ins + ' ' + s + (v > 1 ? ' v' + v : '');
       const [e, l] = String(s).split('-');

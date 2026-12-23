@@ -196,7 +196,7 @@ const GUIA = /*GUIA*/[[1,"1 · Cuerpo y pulso","El pulso","Explica qué es el pu
 const TEMAS_VIOLIN = { 'Intervalos 3: sextas, séptimas, aumentados y disminuidos': 'Intervalos 3: sextas y séptimas' };
 function parteDe(texto, ins) {
   const t = String(texto || ''), m = t.match(/^Piano: (.*?) Violín: (.*)$/);
-  if (ins === 'violin' && TEMAS_VIOLIN[t]) return TEMAS_VIOLIN[t];
+  if (TEMAS_VIOLIN[t]) return TEMAS_VIOLIN[t];   // 22-dic-2026: también en piano (los dos libros partieron intervalos 3)
   if (m) return ins === 'violin' ? m[2] : m[1];
   const p = t.split(' / ');
   return p.length === 2 ? p[ins === 'violin' ? 1 : 0] : t;
@@ -248,7 +248,9 @@ const TONALIDADES = [
   { t: nota(3), n: -1 }, { t: nota(6, -1), n: -2 }, { t: nota(2, -1), n: -3 }, { t: nota(5, -1), n: -4 }
 ];
 /* los modos en el orden del libro 7: b = tecla blanca de inicio (0 = Do), car = grado característico */
-const MODOS_HOJA = [{ n: 'Jónico', b: 0, car: null }, { n: 'Eólico', b: 5, car: 2 }, { n: 'Mixolidio', b: 4, car: 6 }, { n: 'Dórico', b: 1, car: 5 },
+/* 22-dic-2026: la nota característica del eólico es la sexta menor (la que lo distingue del dórico); antes, la tercera, que el
+   dórico y el frigio también tienen. El libro de piano la enseña en el dórico (lección 4 del libro 7) */
+const MODOS_HOJA = [{ n: 'Jónico', b: 0, car: null }, { n: 'Eólico', b: 5, car: 5 }, { n: 'Mixolidio', b: 4, car: 6 }, { n: 'Dórico', b: 1, car: 5 },
   { n: 'Lidio', b: 3, car: 3 }, { n: 'Frigio', b: 2, car: 1 }, { n: 'Locrio', b: 6, car: 4 }];
 const NOMBRES_BLANCAS = ['Do', 'Re', 'Mi', 'Fa', 'Sol', 'La', 'Si'];
 const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
@@ -1292,17 +1294,7 @@ const T = {
      está en dos lugares, vale cualquiera, con tal de que el arpegio suba. El acorde lleva el nombre solo (es teoría); la
      solución dice dónde va cada nota, con su octava. */
   arpegioViolin({ tipos, s, cant = 3 }) {
-    const pool = NOTAS_VIOLIN.filter(n => n[4] <= s).map(n => ({ c: n[0], k: n[1], dedo: n[2], nom: n[3], midi: AIRE_MIDI[n[0]] + n[1] }));
-    const raices = [0, 1, 2, 3, 4, 5, 6].map(l => nota(l)).concat([nota(3, 1), nota(0, 1), nota(4, 1), nota(6, -1), nota(2, -1)]);
-    const camino = noms => {   // el arpegio más grave que sube por lugares que ya conoce y abarca una octava justa (o null)
-      for (const ini of pool.filter(q => q.nom === noms[0]).sort((a, b) => a.midi - b.midi)) {   /* 22-dic-2026 (revisión de los libros de violín 1 a 7): prueba cada lugar de partida */
-        const r = [ini]; let m = ini.midi;
-        for (const nom of noms.slice(1)) { const p = pool.filter(q => q.nom === nom && q.midi > m).sort((a, b) => a.midi - b.midi)[0]; if (!p) break; r.push(p); m = p.midi; }
-        if (r.length === noms.length && r[r.length - 1].midi - r[0].midi === 12) return r;
-      }
-      return null; };
-    const posibles = raices.flatMap(r => tipos.map(tipo => { const ns = triada(r, tipo); if (!simple(ns)) return null;
-      const noms = ns.concat([r]).map(nombre), c = camino(noms); return c && { r, tipo, noms, c }; })).filter(Boolean);
+    const { pool, posibles } = arpegiosPosibles(tipos, s);
     const lista = distintos(cant, () => uno(posibles), x => nombre(x.r) + x.tipo);
     const conOct = p => p.nom + ' ' + LISTA_OCTAVAS[Math.floor(p.midi / 12) - 4];
     const textoLugar = p => 'cuerda ' + CUERDA_NOMBRE[p.c] + (p.dedo === 0 ? ' al aire' : ', dedo ' + p.dedo);
@@ -1634,6 +1626,24 @@ function mastilTocable(cont, kmax = 5) {
   cont.append(svg);
   return { svg, posiciones };
 }
+/* Los arpegios que el alumno de violín ya puede tocar en la lección s: los acordes de `tipos` cuyas 4 notas (fundamental,
+   tercera, quinta y la fundamental arriba) están en lugares que ya conoce (NOTAS_VIOLIN). Lo usan «Toca el arpegio en el
+   violín» de esta hoja y la práctica del bosque (22-dic-2026: salió de T.arpegioViolin para que los dos pidan lo mismo).
+   Devuelve { pool, posibles: [{ r, tipo, noms, c: [lugar…], titulo: 'Mi menor' }] }. */
+function arpegiosPosibles(tipos, s) {
+  const pool = NOTAS_VIOLIN.filter(n => n[4] <= s).map(n => ({ c: n[0], k: n[1], dedo: n[2], nom: n[3], midi: AIRE_MIDI[n[0]] + n[1] }));
+  const raices = [0, 1, 2, 3, 4, 5, 6].map(l => nota(l)).concat([nota(3, 1), nota(0, 1), nota(4, 1), nota(6, -1), nota(2, -1)]);
+  const camino = noms => {   // el arpegio más grave que sube por lugares que ya conoce y abarca una octava justa (o null)
+    for (const ini of pool.filter(q => q.nom === noms[0]).sort((a, b) => a.midi - b.midi)) {   /* 22-dic-2026 (revisión de los libros de violín 1 a 7): prueba cada lugar de partida */
+      const r = [ini]; let m = ini.midi;
+      for (const nom of noms.slice(1)) { const p = pool.filter(q => q.nom === nom && q.midi > m).sort((a, b) => a.midi - b.midi)[0]; if (!p) break; r.push(p); m = p.midi; }
+      if (r.length === noms.length && r[r.length - 1].midi - r[0].midi === 12) return r;
+    }
+    return null; };
+  const posibles = raices.flatMap(r => tipos.map(tipo => { const ns = triada(r, tipo); if (!simple(ns)) return null;
+    const noms = ns.concat([r]).map(nombre), c = camino(noms); return c && { r, tipo, noms, c, titulo: nombre(r) + ' ' + tipo }; })).filter(Boolean);
+  return { pool, posibles };
+}
 /* Las figuras que el alumno ya conoce en cada lección: el ritmo de repaso de todas las hojas («ritmo, haz algo que
    constantemente tenga que estar practicando el alumno», la dueña, 1-dic-2026) */
 function celdasHasta(s) {
@@ -1745,9 +1755,10 @@ function ejerciciosDe(s, ins) {
       T.elegir({ titulo: '¿2ª o 3ª?', ops: ['2ª', '3ª'], items: [['Línea 1 → espacio 1', '2ª'], ['Línea 1 → línea 2', '3ª'], ['Espacio 2 → espacio 3', '3ª'], ['Línea 4 → espacio 3', '2ª'],
         ['Línea 5 → línea 4', '3ª'], ['Espacio 1 → línea 2', '2ª'], ['Línea 2 → línea 3', '3ª'], ['Espacio 4 → línea 5', '2ª']] })] : []),
     28: () => [T.intervalos({ cuales: [5, 6, 7, 12], ejemplo: { a: nota(1), n: '5ª justa' } }), T.notaArriba({ cuales: ['4ª justa', '5ª justa', '8ª justa'] })],
-    /* 22-dic-2026: en violín, aumentados, disminuidos y la inversión van en su lección propia ('4-3', PROPIAS_HOJA) */
-    29: () => [T.intervalos({ cuales: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], cant: 8, extra: fa ? ['2ª aumentada', '4ª aumentada', '5ª disminuida', '5ª aumentada'] : [], ejemplo: { a: nota(2), n: '6ª menor' } }),
-      T.notaArriba({ cuales: ['6ª menor', '6ª mayor', '7ª menor', '7ª mayor'].concat(fa ? ['4ª aumentada', '5ª disminuida'] : []) })].concat(fa ? [T.invertir({})] : []),   // 8-dic-2026: + la inversión
+    /* 22-dic-2026: aumentados y disminuidos van en la lección propia de cada libro ('4-3', PROPIAS_HOJA); la inversión de
+       intervalos ya no se enseña (primero en violín; en piano, la dueña: «igual que violín») */
+    29: () => [T.intervalos({ cuales: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], cant: 8, ejemplo: { a: nota(2), n: '6ª menor' } }),
+      T.notaArriba({ cuales: ['6ª menor', '6ª mayor', '7ª menor', '7ª mayor'] })],
     /* 22-dic-2026 (la dueña: «si se enseña la fórmula de las escalas, en los ejercicios puede estar cualquier escala mayor, ya que el
        alumno con la fórmula podrá armar cualquiera»): en violín, las mismas tonalidades que en piano. Solo en violín, además, «Mide
        desde la nota 1» (el «Lo logré» de la lección: «…y mido sus intervalos»); el piano queda como estaba */
@@ -1831,7 +1842,7 @@ function ejerciciosDe(s, ins) {
   function modos(k, tonicas) {
     const cuales = Array.from({ length: k + 1 }, (_, j) => j), nombres = MODOS_HOJA.filter((_, j) => cuales.includes(j)).map(m => m.n);
     /* 15-dic-2026: «La nota característica» desde la lección 3 (mixolidio), donde el libro enseña el término */
-    return [T.queModo({ cuales }), T.escalaModo({ cuales }), k >= 2 ? T.notaCaracteristica({ cuales, sinEolico: !fa }) : null,
+    return [T.queModo({ cuales }), T.escalaModo({ cuales }), k >= 2 ? T.notaCaracteristica({ cuales, sinEolico: !fa || k < 3 }) : null,   // 22-dic-2026: el eólico, desde el dórico (k 3) y solo en piano
       T.modoDesde({ modos: [MODOS_HOJA[k].n], tonicas, cant: 2 }), T.queModoDesde({ modos: nombres, cant: Math.min(4, nombres.length) })].filter(Boolean);
   }
   const lista = (M[s] || (() => []))();
@@ -1867,13 +1878,14 @@ function semanaDe(e, l) { const g = GUIA.filter(x => parseInt(x[1], 10) === e)[l
 /* 21-dic-2026: lecciones propias del violín CON hoja (libros 3 y 6). El libro las abre con ?vl=E-L, su número en el libro de
    violín. La del vibrato repasa las lecciones pasadas del libro 3 (la dueña: «para la práctica repasamos lecciones pasadas»);
    la de la tercera posición pregunta notas y dedos. Desde ellas, la lista de lecciones lleva los números del libro de violín. */
+function aumentadosDisminuidos() {
+  return [T.intervalos({ cuales: [3, 4, 5, 7], cant: 8, extra: ['2ª aumentada', '4ª aumentada', '5ª disminuida', '5ª aumentada'] }),
+    T.notaArriba({ cuales: ['4ª justa', '4ª aumentada', '5ª justa', '5ª disminuida', '5ª aumentada', '2ª aumentada'], cant: 5 })];
+}
 const PROPIAS_HOJA = {
   /* 22-dic-2026 (la dueña): aumentados y disminuidos, con su lección propia en el libro 4 de violín. Sin la inversión
      (la dueña, más tarde: «un tema innecesario») */
-  '4-3': { tema: 'Aumentados y disminuidos', semilla: 29, ejercicios: () => [
-    T.intervalos({ cuales: [3, 4, 5, 7], cant: 8, extra: ['2ª aumentada', '4ª aumentada', '5ª disminuida', '5ª aumentada'] }),
-    T.notaArriba({ cuales: ['4ª justa', '4ª aumentada', '5ª justa', '5ª disminuida', '5ª aumentada', '2ª aumentada'], cant: 5 }),
-    T.enElViolin({ s: 29 })] },
+  '4-3': { tema: 'Aumentados y disminuidos', semilla: 29, ejercicios: () => aumentadosDisminuidos().concat([T.enElViolin({ s: 29 })]) },
   '3-10': { tema: 'El vibrato', semilla: 27, ejercicios: () => [
     T.verdaderoFalso({ frases: [['En el vibrato, la nota baja un poquito y vuelve.', true], ['El dedo rueda hacia el caracol y vuelve a la nota.', true], ['El dedo rueda hacia el puente.', false],
       ['El pulgar aprieta fuerte el mango.', false], ['El vaivén es pequeño y parejo.', true], ['Se empieza sin arco y despacio.', true], ['Primero se practica rápido y después lento.', false]], cant: 3 }),
@@ -1895,31 +1907,36 @@ const PROPIAS_HOJA = {
     T.secuencia({ titulo: 'La escala de Do en las cuerdas La y Mi', series: [[nota(0, 0, 5), nota(1, 0, 5), nota(2, 0, 5), nota(3, 0, 5), nota(4, 0, 5), nota(5, 0, 5), nota(6, 0, 5), nota(0, 0, 6)]], cant: 1 }),
     T.silabas({ celdas: TK3, metodo: 'Takadimi', cant: 2 })] }
 };
-const enRutaViolin = /\/hojas\/violin\//.test(location.pathname);
-let propiaVl = enRutaViolin && PROPIAS_HOJA[params.get('vl')] ? params.get('vl') : '';
+/* 22-dic-2026: el libro 4 de piano también tiene su lección propia de aumentados y disminuidos (Libro_Sprinkloud/contenido/
+   piano-lecciones.js), la misma hoja sin «Toca en el violín». PROPIAS[ins], PROPIAS_TRAS[ins] y QUITADAS[ins] por instrumento. */
+const PROPIAS = { violin: PROPIAS_HOJA, piano: {
+  '4-3': { tema: 'Aumentados y disminuidos', semilla: 29, ejercicios: () => aumentadosDisminuidos() } } };
+const insRutaHoja = (location.pathname.match(/\/hojas\/(piano|violin)\//) || [])[1] || '';
+let propiaVl = insRutaHoja && PROPIAS[insRutaHoja][params.get('vl')] ? params.get('vl') : '';
 const VN = Number(params.get('vn')) || (propiaVl ? Number(propiaVl.split('-')[1]) : 0);
 const PROPIAS_VIOLIN_TRAS = { 1: [1], 3: [13], 4: [2], 6: [5] };   // 3: el vibrato, al final; 6: la tercera posición (21-dic-2026); 4: aumentados y disminuidos (22-dic-2026)
 /* QUITADAS_VIOLIN: lecciones de la guía que no están en el libro de violín (violin-lecciones.js, `quitadas`). 16-dic-2026,
    la dueña: sol-mi (etapa 1, lección 5) sin pentagrama no tiene objetivo en violín; sol y mi ya salen en su escala de Do. */
 const QUITADAS_VIOLIN = { 1: [5], 3: [6, 7, 8, 9] };   // 3: cuerda Sol, cuerda Mi y líneas adicionales, que ya están en el libro 2 (21-dic-2026)
-const quitadaVn = (s, ins) => { if (!VN || ins !== 'violin') return false; const [e, l] = etapaLeccion(s); return (QUITADAS_VIOLIN[e] || []).includes(l); };
+const PROPIAS_TRAS = { violin: PROPIAS_VIOLIN_TRAS, piano: { 4: [2] } }, QUITADAS = { violin: QUITADAS_VIOLIN, piano: {} };
+const quitadaVn = (s, ins) => { if (!VN || !QUITADAS[ins]) return false; const [e, l] = etapaLeccion(s); return (QUITADAS[ins][e] || []).includes(l); };
 const corrimientoVn = (s, ins) => {
-  if (!VN || ins !== 'violin') return 0;
+  if (!VN || !PROPIAS_TRAS[ins]) return 0;
   const [e, l] = etapaLeccion(s);
-  return (PROPIAS_VIOLIN_TRAS[e] || []).filter(t => l > t).length - (QUITADAS_VIOLIN[e] || []).filter(t => l > t).length;
+  return (PROPIAS_TRAS[ins][e] || []).filter(t => l > t).length - (QUITADAS[ins][e] || []).filter(t => l > t).length;
 };
 const nivel = (s, ins) => { const [e, l] = etapaLeccion(s); return 'Etapa ' + e + ' · Lección ' + (l + corrimientoVn(s, ins)); };
 /* Enlace de cada lección: /practica/hojas/violin/etapa-1-leccion-2. Los viejos /semana-2 y ?semana=2&i=violin también sirven. */
 const ruta = location.pathname.match(/\/hojas\/(piano|violin)\/(?:semana-(\d+)|etapa-(\d+)-leccion-(\d+))/);
 const semanaRuta = ruta ? (ruta[2] ? Number(ruta[2]) : semanaDe(Number(ruta[3]), Number(ruta[4]))) : 0;
 let variante = Number(params.get('v')) || 1;
-function armarPropia(vl) {
-  const p = PROPIAS_HOJA[vl], [e, l] = vl.split('-');
-  propiaVl = vl; semilla = p.semilla * 9973 + 57 + variante * 131; campos = []; idCampo = 0; OCTAVAS = true; UNA_LINEA = false;
+function armarPropia(vl, ins) {
+  const p = PROPIAS[ins][vl], [e, l] = vl.split('-');
+  propiaVl = vl; semilla = p.semilla * 9973 + 57 + variante * 131; campos = []; idCampo = 0; OCTAVAS = ins === 'violin'; UNA_LINEA = false;
   LISTA_OCTAVAS = ['grave', 'central', 'agudo'].concat(p.sobreagudo ? ['sobreagudo'] : []);
   ['#otra', '#imprimir', '.acciones'].forEach(x => { $(x).hidden = false; });
   $('#resultado').hidden = true;
-  history.replaceState(null, '', '/practica/hojas/violin/etapa-' + e + '-leccion-' + l + '?vl=' + vl + (variante > 1 ? '&v=' + variante : ''));
+  history.replaceState(null, '', '/practica/hojas/' + ins + '/etapa-' + e + '-leccion-' + l + '?vl=' + vl + (variante > 1 ? '&v=' + variante : ''));
   $('#hoja').replaceChildren(el('div', { class: 'hoja-cabeza' },
     el('span', { class: 'etapa', text: 'Etapa ' + e + ' · Lección ' + l }),
     el('h2', { text: p.tema }),
@@ -1927,9 +1944,9 @@ function armarPropia(vl) {
   p.ejercicios().forEach(x => $('#hoja').append(x));
 }
 function armar() {
-  if ($('#instrumento').value === 'violin' && PROPIAS_HOJA[$('#semana').value]) return armarPropia($('#semana').value);
+  if (PROPIAS[$('#instrumento').value][$('#semana').value]) return armarPropia($('#semana').value, $('#instrumento').value);
   propiaVl = '';
-  if (isNaN(Number($('#semana').value))) $('#semana').value = '1';   // en piano no existe la lección propia del violín
+  if (isNaN(Number($('#semana').value))) $('#semana').value = '1';   // en el otro instrumento no existe esa lección propia
   LISTA_OCTAVAS = LISTA_OCTAVAS.slice(0, 3);
   const s = Number($('#semana').value), ins = $('#instrumento').value, g = GUIA.find(x => x[0] === s);
   semilla = s * 9973 + variante * 131;
@@ -1939,7 +1956,7 @@ function armar() {
   ['#otra', '#imprimir', '.acciones'].forEach(x => { $(x).hidden = !conHoja; });
   $('#resultado').hidden = true;
   const [e, l] = etapaLeccion(s);
-  const vn = VN && ins === 'violin' ? l + corrimientoVn(s, ins) : 0;   // el número del libro de violín sigue en la dirección
+  const vn = VN && PROPIAS_TRAS[ins] ? l + corrimientoVn(s, ins) : 0;   // el número del libro sigue en la dirección
   const extra = [variante > 1 ? 'v=' + variante : '', vn ? 'vn=' + vn : ''].filter(Boolean).join('&');
   history.replaceState(null, '', '/practica/hojas/' + ins + '/etapa-' + e + '-leccion-' + l + (extra ? '?' + extra : ''));
   if (!conHoja) {
@@ -1985,10 +2002,10 @@ function iniciar() {
   GUIA.forEach(([s, et, tema]) => {
     if (et !== etapa) { etapa = et; sel.append(el('optgroup', { label: 'Etapa ' + et })); }
     if (quitadaVn(s, ruta && ruta[1])) return;   // 16-dic-2026: la lección no está en el libro de violín
-    sel.lastChild.append(el('option', { value: s, text: 'Lección ' + (etapaLeccion(s)[1] + corrimientoVn(s, ruta && ruta[1])) + '. ' + (ruta && ruta[1] === 'violin' && TEMAS_VIOLIN[tema] || tema) + (tieneHoja(s) ? '' : ' (sin hoja)') }));
-    if (VN && ruta && ruta[1] === 'violin') {   // las lecciones propias del violín, en su lugar de la lista
-      const [e, l] = etapaLeccion(s), n = l + corrimientoVn(s, 'violin') + 1, p = PROPIAS_HOJA[e + '-' + n];
-      if (p && (PROPIAS_VIOLIN_TRAS[e] || []).includes(l)) sel.lastChild.append(el('option', { value: e + '-' + n, text: 'Lección ' + n + '. ' + p.tema }));
+    sel.lastChild.append(el('option', { value: s, text: 'Lección ' + (etapaLeccion(s)[1] + corrimientoVn(s, ruta && ruta[1])) + '. ' + (TEMAS_VIOLIN[tema] || tema) + (tieneHoja(s) ? '' : ' (sin hoja)') }));
+    if (VN && ruta && PROPIAS[ruta[1]]) {   // las lecciones propias de ese libro, en su lugar de la lista
+      const [e, l] = etapaLeccion(s), n = l + corrimientoVn(s, ruta[1]) + 1, p = PROPIAS[ruta[1]][e + '-' + n];
+      if (p && (PROPIAS_TRAS[ruta[1]][e] || []).includes(l)) sel.lastChild.append(el('option', { value: e + '-' + n, text: 'Lección ' + n + '. ' + p.tema }));
     }
   });
   sel.value = propiaVl || String(Math.min(Math.max(semanaRuta || Number(params.get('semana')) || 1, 1), GUIA.length));
@@ -2005,7 +2022,7 @@ function iniciar() {
 }
 iniciar();
 </script>
-<script>window.SprinkloudPractica = { app: 'Hojas de práctica', detalle: function () { var vl = document.querySelector('#semana').value, pr = PROPIAS_HOJA[vl]; if (pr) { var rs = document.querySelector('#resultado'); return 'Etapa ' + vl.replace('-', ' · Lección ') + ': ' + pr.tema + (rs && !rs.hidden ? ' · ' + rs.textContent : ''); } var s = Number(vl), g = GUIA.find(function (x) { return x[0] === s; }), r = document.querySelector('#resultado'); return nivel(s, document.querySelector('#instrumento').value) + ': ' + parteDe(g[2], document.querySelector('#instrumento').value) + (r && !r.hidden ? ' · ' + r.textContent : ''); } };</script>
+<script>window.SprinkloudPractica = { app: 'Hojas de práctica', detalle: function () { var vl = document.querySelector('#semana').value, pr = PROPIAS[document.querySelector('#instrumento').value][vl]; if (pr) { var rs = document.querySelector('#resultado'); return 'Etapa ' + vl.replace('-', ' · Lección ') + ': ' + pr.tema + (rs && !rs.hidden ? ' · ' + rs.textContent : ''); } var s = Number(vl), g = GUIA.find(function (x) { return x[0] === s; }), r = document.querySelector('#resultado'); return nivel(s, document.querySelector('#instrumento').value) + ': ' + parteDe(g[2], document.querySelector('#instrumento').value) + (r && !r.hidden ? ' · ' + r.textContent : ''); } };</script>
 <script src="/practica/comprobante.js"></script>
 </body>
 </html>

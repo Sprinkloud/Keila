@@ -41,6 +41,7 @@
   <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.2/build/cjs/vexflow.js" integrity="sha384-NOpv0+9OuhqtqeXLSoULPF4d3UCwlWkmcHkJklpAosC7LpqYvhFCFqqu9QElzbjS" crossorigin="anonymous"></script>
   <script src="/practica/leccion.js"></script>
   <script src="/practica/sonido-comun.js"></script>
+  <script src="/practica/violin-sonido.js"></script>
 </head>
 <body>
   <div class="barra">
@@ -97,7 +98,17 @@ const mezclar = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0
 let ctx = null;
 function audio() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); return ctx; }
 const MIDI = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
+const ES_VIOLIN = new URLSearchParams(location.search).get('i') === 'violin';
+/* 22-dic-2026 (la dueña: «bonus, opción a»): en el libro de violín (?i=violin) suena el violín de violin-sonido.js, como el
+   entrenador de oído; lo que el violín no alcanza (debajo de Sol grave) sube una octava. Sin ?i=violin, el piano de siempre. */
 function piano(t, midi, dur, gain, destino) {
+  if (!(ES_VIOLIN && window.SprinkloudViolin)) return pianoSint(t, midi, dur, gain, destino);
+  while (midi < 55) midi += 12;
+  SprinkloudViolin.tocar(ctx, t, midi, dur, Math.min(.9, gain * 2.6), destino || SprinkloudSonido.salida(ctx));
+}
+['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (ES_VIOLIN && window.SprinkloudViolin) SprinkloudViolin.preparar(audio()); },
+  { capture: true, passive: true, once: true }));
+function pianoSint(t, midi, dur, gain, destino) {
   const out = ctx.createGain(), hz = 440 * Math.pow(2, (midi - 69) / 12);
   out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(gain, t + .006); out.gain.setTargetAtTime(0.0001, t + dur, .2);
   [[1, 1], [2, .4], [3, .15]].forEach(([h, a]) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = hz * h; g.gain.value = a; o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + .6); });

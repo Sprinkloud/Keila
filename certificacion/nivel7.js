@@ -1,7 +1,8 @@
 /* Certificación de maestros Sprinkloud · Nivel 7 (21-nov-2026): lo que se lee.
    «Ser educador»: enseñar a enseñar (los papás) y el cierre de toda la certificación. «Herramientas»: el ecosistema
    completo. Las preguntas y sus respuestas viven en Registro_Sprinkloud/maestros/CertBanco7.js: si cambia una lectura,
-   hay que revisar que las preguntas sigan saliendo de ella. Sin citas religiosas (regla de la dueña). */
+   hay que revisar que las preguntas sigan saliendo de ella. Sin citas religiosas (regla de la dueña).
+   23-dic-2026: por instrumento. data-ins="piano ambos" (etc.) muestra esa parte solo en esas pistas. */
 window.CERT_LECTURAS = window.CERT_LECTURAS || {};
 window.CERT_LECTURAS[7] = {
   educador: { titulo: 'Enseñar a enseñar: los papás y el maestro que no se puede reemplazar', minutos: 10, html: `
@@ -88,26 +89,26 @@ window.CERT_LECTURAS[7] = {
     <p>Un video no nota que hoy llegaste triste. Un curso grabado no se alegra contigo cuando por fin te sale. Ninguna máquina se acuerda de que el sábado le ibas a tocar la canción a tu abuela, ni te pregunta el lunes cómo te fue.</p>
     <div class="clave">La compañía, la calidez y la ternura del maestro no se pueden reemplazar. Eso es lo que certifica Sprinkloud.</div>
     <p>Sirve para el niño de cinco años, y sirve igual para el adulto que empieza algo que de pequeño no tuvo la oportunidad de aprender, y que con cada canción siente que consigue un pequeño triunfo. Los dos necesitan lo mismo: alguien que camine a su lado.</p>
-    <p class="fuente">Shinichi Suzuki, «Educados con amor» (el método de la lengua materna y el papel de los padres). Charlotte Mason, «Home Education» (un hábito a la vez). Grover Whitehurst, lectura dialógica; llevarla a la práctica musical es una adaptación de Sprinkloud. Las ideas sobre el educador de esta era son de Keila Espín, fundadora del club.</p>` },
+    <p class="fuente">Shinichi Suzuki, «Educados con amor» (el método de la lengua materna y el papel de los padres). Charlotte Mason, «Home Education» (un hábito a la vez). Grover Whitehurst, lectura dialógica; llevarla a la práctica musical es una adaptación de Sprinkloud. Las ideas sobre el educador de esta era son de Sprinkloud.</p>` },
 
   herramientas: { titulo: 'Todo el ecosistema Sprinkloud, de punta a punta', minutos: 5, html: `
     <p>En los niveles anteriores conociste cada herramienta por separado. Aquí está el mapa completo: qué tienes y para qué sirve cada cosa. Un maestro certificado sabe elegir la herramienta justa para lo que su alumno necesita hoy.</p>
     <h3>Los libros</h3>
-    <p>Son 7 libros, uno por etapa, con 60 lecciones en total. Van del pulso (etapa 1) a los modos griegos (etapa 7). Son la teoría del club. Recuerda el orden: la teoría va tercera, después de la experiencia y de tocar canciones.</p>
+    <p>Son 7 libros, uno por etapa, con <span data-ins="piano ambos">61</span><span data-ins="violin">59</span> lecciones en total. Van del pulso (etapa 1) a los modos griegos (etapa 7). Son la teoría del club. Recuerda el orden: la teoría va tercera, después de la experiencia y de tocar canciones.</p>
     <h3>El bosque: la práctica diaria como juego</h3>
     <ul>
       <li><b>El camino:</b> una parada por lección. La de hoy abre la práctica del día, con ejercicios nuevos cada día.</li>
       <li><b>La fogata</b> es la racha de días de práctica, y <b>los malvaviscos</b> son las monedas que gana al practicar.</li>
       <li><b>La casita y el álbum:</b> con sus malvaviscos compra calcomanías y decora. Es su recompensa por volver cada día.</li>
       <li><b>La biblioteca:</b> ahí están los libros de las etapas a las que ya llegó, para volver a cualquier lección.</li>
-      <li><b>Cómo avanza:</b> pasa de lección cuando termina 2 prácticas con 70 % o más de aciertos. Pueden ser el mismo día.</li>
+      <li><b>Cómo avanza:</b> pasa de lección cuando termina 3 prácticas con 70 % o más de aciertos. Pueden ser el mismo día. Cada práctica es un botón del camino.</li>
       <li><b>Cómo entra:</b> con el enlace que le manda el club. Tú no tienes que mandarlo.</li>
     </ul>
-    <p>Por ahora el bosque usa el libro de piano para todos los alumnos, también los de violín.</p>
+    <p>En el bosque, cada alumno sigue el libro de su instrumento<span data-ins="ambos">, piano o violín</span>.<span data-ins="violin ambos"> El alumno de violín practica en el mástil y la app suena a violín.</span></p>
     <h3>Las apps del sitio</h3>
     <p>Son las herramientas de práctica de la página del club. Cada una sirve para una cosa:</p>
     <ul>
-      <li><b>Piano</b> y <b>violín</b> virtuales: leer notas en el pentagrama y tocarlas.</li>
+      <li><span data-ins="ambos"><b>Piano</b> y <b>violín</b> virtuales</span><span data-ins="piano"><b>Piano</b> virtual</span><span data-ins="violin"><b>Violín</b> virtual</span>: leer notas en el pentagrama y tocarlas.</li>
       <li><b>Ritmo:</b> armar ritmos con tarjetas y seguirlos con el tambor.</li>
       <li><b>Oído:</b> reconocer si sube o baja, intervalos, mayor o menor y más.</li>
       <li><b>Hojas de práctica:</b> una por cada lección; al revisar marca cada respuesta y pone la correcta debajo de las que fallaron.</li>
@@ -115,7 +116,7 @@ window.CERT_LECTURAS[7] = {
       <li><b>Modos griegos:</b> la del libro de este nivel.</li>
       <li><b>Palabras de música:</b> el vocabulario, hasta la etapa del alumno.</li>
       <li><b>Partituras con acordes:</b> canciones tradicionales y clásicas, para ver en notas o en pentagrama.</li>
-      <li><b>Afinador de violín:</b> dice si hay que ajustar o aflojar, y si toca usar la clavija o el microafinador.</li>
+      <li data-ins="violin ambos"><b>Afinador de violín:</b> dice si hay que ajustar o aflojar, y si toca usar la clavija o el microafinador.</li>
     </ul>
     <p><b>El modo lección:</b> cuando el enlace trae la etapa y la lección, la app se abre ya preparada para ese tema, con una tarjeta «¿Qué hago?» que muestra el tema, la meta y los pasos en pocas palabras.</p>
     <h3>La app de modos griegos, con más detalle</h3>
@@ -123,10 +124,10 @@ window.CERT_LECTURAS[7] = {
       <li><b>¿Qué modo es?</b> Se reconoce cada modo por su nota casa.</li>
       <li><b>Su nota característica:</b> al responder, la nota se pinta en ocre, igual que en el libro.</li>
       <li><b>De oído:</b> suenan los modos, todos desde Do, y hay que decir cuál es.</li>
-      <li><b>Formar en el piano:</b> se elige un modo, se toca una tecla y el modo se arma desde ahí, con su teclado, su pentagrama y su sonido.</li>
-      <li><b>Toca el modo:</b> pide, por ejemplo, «Toca Sol mixolidio». El alumno toca sus 8 notas en orden y al final ve cuáles estuvieron bien y cuáles no.</li>
+      <li data-ins="piano ambos"><b>Formar en el piano:</b> se elige un modo, se toca una tecla y el modo se arma desde ahí, con su teclado, su pentagrama y su sonido.</li>
+      <li data-ins="piano ambos"><b>Toca el modo:</b> pide, por ejemplo, «Toca Sol mixolidio». El alumno toca sus 8 notas en orden y al final ve cuáles estuvieron bien y cuáles no.</li>
     </ul>
-    <p>En modo lección la app deja solo los modos que el alumno ya aprendió. Con el violín no aparecen los dos ejercicios de piano.</p>
+    <p>En modo lección la app deja solo los modos que el alumno ya aprendió.<span data-ins="ambos"> Con el violín no aparecen los dos ejercicios de piano.</span></p>
     <h3>El comprobante de práctica: la camarita</h3>
     <p>Las apps de práctica cuentan los minutos del día mientras el alumno las usa. La camarita arma una imagen con su nombre, la fecha, los minutos de hoy hacia la meta de 15 y lo que hizo. El alumno te la manda por WhatsApp. Es la forma más simple de celebrar que practicó.</p>
     <h3>Tu panel</h3>

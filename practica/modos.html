@@ -39,6 +39,7 @@
   </style>
   <script src="/practica/leccion.js"></script>
   <script src="/practica/sonido-comun.js"></script>
+  <script src="/practica/violin-sonido.js"></script>
 </head>
 <body>
   <div class="barra">
@@ -70,7 +71,8 @@
    semitonos desde la nota casa; car: el grado de la nota característica (null en el jónico). Lo copia el bosque. */
 const MODOS_G = [
   { n: 'Jónico', blanca: 0, st: [0, 2, 4, 5, 7, 9, 11], car: null, que: 'la escala mayor' },
-  { n: 'Eólico', blanca: 5, st: [0, 2, 3, 5, 7, 8, 10], car: 2, que: 'la menor natural: su tercera es menor' },
+  /* 22-dic-2026: su nota característica es la sexta menor (la que lo distingue del dórico), como enseña el libro de piano */
+  { n: 'Eólico', blanca: 5, st: [0, 2, 3, 5, 7, 8, 10], car: 5, que: 'la menor natural: su sexta es menor' },
   { n: 'Mixolidio', blanca: 4, st: [0, 2, 4, 5, 7, 9, 10], car: 6, que: 'mayor con la séptima menor' },
   { n: 'Dórico', blanca: 1, st: [0, 2, 3, 5, 7, 9, 10], car: 5, que: 'menor con la sexta mayor' },
   { n: 'Lidio', blanca: 3, st: [0, 2, 4, 6, 7, 9, 11], car: 3, que: 'mayor con la cuarta aumentada' },
@@ -113,7 +115,16 @@ const mezclar = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0
 /* ---------- Sonido ---------- */
 let ctx = null;
 function audio() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.state === 'suspended') ctx.resume(); return ctx; }
+/* 22-dic-2026 (la dueña: «bonus, opción a»): en el libro de violín (?i=violin) suena el violín de violin-sonido.js, como el
+   entrenador de oído; lo que el violín no alcanza (debajo de Sol grave) sube una octava. Sin ?i=violin, el piano de siempre. */
 function piano(t, midi, dur, gain, destino) {
+  if (!(ES_VIOLIN && window.SprinkloudViolin)) return pianoSint(t, midi, dur, gain, destino);
+  while (midi < 55) midi += 12;
+  SprinkloudViolin.tocar(ctx, t, midi, dur, Math.min(.9, gain * 2.6), destino || SprinkloudSonido.salida(ctx));
+}
+['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (ES_VIOLIN && window.SprinkloudViolin) SprinkloudViolin.preparar(audio()); },
+  { capture: true, passive: true, once: true }));
+function pianoSint(t, midi, dur, gain, destino) {
   const out = ctx.createGain(), hz = 440 * Math.pow(2, (midi - 69) / 12);
   out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(gain, t + .006); out.gain.setTargetAtTime(0.0001, t + dur, .15);
   [[1, 1], [2, .4], [3, .15]].forEach(([h, a]) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = hz * h; g.gain.value = a; o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + .5); });
@@ -304,7 +315,9 @@ function nueva() {
     dibujar(e.claves); actual();
     botones(conocidos().map(x => x.n), m.n, BLANCAS_ES[m.blanca] + ' → ' + m.n.toLowerCase() + ': ' + m.que);
   } else if (modo === 'caracteristica') {
-    const m = elegirModoG(conocidos().filter(x => x.car !== null && !(ES_VIOLIN && x.n === 'Eólico'))) || MODOS_G[2], e = escalaBlanca(m);
+    /* 22-dic-2026: la del eólico se pregunta desde el dórico (el libro la enseña ahí), y nunca en violín (su libro no la enseña) */
+    const sinEolico = ES_VIOLIN || !conocidos().some(x => x.n === 'Dórico');
+    const m = elegirModoG(conocidos().filter(x => x.car !== null && !(sinEolico && x.n === 'Eólico'))) || MODOS_G[2], e = escalaBlanca(m);
     actual = () => sonarModo(m, MIDI_BLANCA[m.blanca]);
     $('#pregunta').textContent = '¿Cuál es la nota característica de ' + e.nombres[0] + ' ' + m.n.toLowerCase() + '?';
     dibujar(e.claves); actual();

@@ -1,6 +1,7 @@
 /* Certificación de maestros · lecturas del NIVEL 5 (21-nov-2026): «Corregir sin apagar» y las herramientas del nivel.
    Las preguntas que salen de aquí están en Registro_Sprinkloud/maestros/CertBanco5.js: si cambia una lectura, revisarlas.
-   Sin citas bíblicas (regla de la dueña). Solo h3, p, ul, ol, li, b, i, kbd, div.clave y p.fuente. */
+   Sin citas bíblicas (regla de la dueña). Solo h3, p, ul, ol, li, b, i, kbd, span, div.clave y p.fuente.
+   Por instrumento (22-dic-2026): data-ins="piano ambos" / "violin" / … muestra esa etiqueta solo en esas pistas; «ambos» es la lectura de siempre. */
 window.CERT_LECTURAS = window.CERT_LECTURAS || {};
 window.CERT_LECTURAS[5] = {
   educador: { titulo: 'Corregir sin apagar', minutos: 8, html: `
@@ -17,13 +18,13 @@ window.CERT_LECTURAS[5] = {
     <p>En una clase se ve así: la misma regla, dicha con cariño y cumplida siempre. Si la clase termina a las cinco, termina a las cinco también para el que llegó tarde, y se lo dices con una sonrisa, no con un reproche.</p>
 
     <h3>3. Nombra lo que siente y mantén el límite</h3>
-    <p>Lucía tiene 7 años. Falla el mismo compás por cuarta vez y golpea las teclas con rabia.</p>
-    <p>Lo que no sirve: «No es para tanto», «así no vas a aprender», o un sermón sobre cuidar el piano. En medio del enojo, nadie escucha un sermón.</p>
+    <p>Lucía tiene 7 años. Falla el mismo compás por cuarta vez y golpea <span data-ins="piano ambos">las teclas con rabia.</span><span data-ins="violin">el violín con el arco, con rabia.</span></p>
+    <p>Lo que no sirve: «No es para tanto», «así no vas a aprender», o un sermón sobre cuidar <span data-ins="piano ambos">el piano.</span><span data-ins="violin">el violín.</span> En medio del enojo, nadie escucha un sermón.</p>
     <p>Lo que sirve tiene un orden, que John Gottman describió para los papás y vale igual en una clase:</p>
     <ol>
       <li><b>Notas la emoción</b> y la tomas como un momento para acercarte, no como una molestia.</li>
       <li><b>Le pones nombre:</b> «Estás frustrada porque no te sale».</li>
-      <li><b>Mantienes el límite:</b> «Puedes estar enojada; el piano no se golpea».</li>
+      <li><b>Mantienes el límite:</b> <span data-ins="piano ambos">«Puedes estar enojada; el piano no se golpea».</span><span data-ins="violin">«Puedes estar enojada; el violín no se golpea».</span></li>
       <li><b>Buscas el paso que sigue:</b> «Probemos solo estas dos notas».</li>
     </ol>
     <div class="clave">Todas las emociones se aceptan. No todas las conductas.</div>
@@ -37,9 +38,9 @@ window.CERT_LECTURAS[5] = {
     <p>La vergüenza es lo que más rápido apaga a un alumno. En una clase grupal, el error de uno no se corrige delante de todos: sigues la clase y lo ves aparte, con cariño. Tampoco se compara: ni con el compañero, ni con el hermano, ni con «los otros niños de tu edad». A cada alumno se lo compara solo con él mismo hace un mes.</p>
 
     <h3>6. Espera sin rescatar</h3>
-    <p>Don Ernesto tiene 58 años y siempre quiso tocar el piano. Lleva un minuto buscando una nota en el teclado. Tú sabes cuál es. Las ganas de decírsela son enormes.</p>
+    <p>Don Ernesto tiene 58 años y siempre quiso tocar <span data-ins="piano ambos">el piano. Lleva un minuto buscando una nota en el teclado.</span><span data-ins="violin">el violín. Lleva un minuto buscando una nota en el mástil.</span> Tú sabes cuál es. Las ganas de decírsela son enormes.</p>
     <p>Los maestros japoneses de preescolar tienen una palabra para lo que toca hacer ahí: <i>mimamoru</i>, observar de cerca y esperar. No es abandonar al alumno; es estar atento y aguantar las ganas de intervenir. Akiko Hayashi y Joseph Tobin, que estudiaron a esos maestros, cuentan que mirar y esperar les exige más paciencia que intervenir.</p>
-    <p>Cuenta hasta 10 antes de ayudar. Si Don Ernesto encuentra la nota solo, sonríe, y ese es su pequeño triunfo del día: para un adulto que empieza algo que de pequeño no pudo, cada avance se siente así. Si le dices cuál es, el triunfo es tuyo. Y cuando lo logre, díselo con detalle: «La encontraste tú solo: contaste desde el Do».</p>
+    <p>Cuenta hasta 10 antes de ayudar. Si Don Ernesto encuentra la nota solo, sonríe, y ese es su pequeño triunfo del día: para un adulto que empieza algo que de pequeño no pudo, cada avance se siente así. Si le dices cuál es, el triunfo es tuyo. Y cuando lo logre, díselo con detalle: <span data-ins="piano ambos">«La encontraste tú solo: contaste desde el Do».</span><span data-ins="violin">«La encontraste tú solo: contaste desde la cuerda al aire».</span></p>
     <p>Lo mismo con el error que el alumno no notó. Si Camila usó un dedo equivocado en la escala, déjala terminar y pregúntale: «¿Qué dedo usaste en el Fa?». Que lo descubra ella enseña más que decírselo tú.</p>
 
     <h3>7. Las tres preguntas de un buen comentario</h3>
@@ -101,7 +102,7 @@ window.CERT_LECTURAS[5] = {
     <p>En la ficha de cada alumno está su cuaderno. Guarda tres cosas:</p>
     <ul>
       <li><b>La canción en la que trabaja.</b></li>
-      <li><b>Lo que trabaja en el instrumento</b> (por ejemplo, cuerdas sueltas, notas o vibrato).</li>
+      <li><b>Lo que trabaja en el instrumento</b><span data-ins="violin ambos"> (por ejemplo, cuerdas sueltas, notas o vibrato).</span><span data-ins="piano">.</span></li>
       <li><b>Tus notas con fecha.</b></li>
     </ul>
     <p>La canción y lo del instrumento se quedan guardados hasta que tú los cambies. Las notas con fecha son tu memoria: ahí escribes, al terminar una clase difícil, qué le costó y qué vas a cambiar para la siguiente.</p>
@@ -120,7 +121,7 @@ window.CERT_LECTURAS[5] = {
     </ul>
 
     <h3>El entrenador de oído</h3>
-    <p>Sirve para el «minuto de oído» de la clase: compartes su pestaña con sonido y responden juntos. Después de cada respuesta, un teclado muestra qué notas sonaron, con su nombre, y un marcador lleva los aciertos, los intentos y la racha. Sus ejercicios:</p>
+    <p>Sirve para el «minuto de oído» de la clase: compartes su pestaña con sonido y responden juntos. <span data-ins="piano ambos">Después de cada respuesta, un teclado muestra qué notas sonaron, con su nombre, y un marcador lleva los aciertos, los intentos y la racha.</span><span data-ins="violin">Después de cada respuesta, un marcador lleva los aciertos, los intentos y la racha.</span> Sus ejercicios:</p>
     <ul>
       <li><b>¿Sube o baja?</b></li>
       <li><b>Intervalos,</b> por niveles.</li>

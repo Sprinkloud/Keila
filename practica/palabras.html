@@ -49,7 +49,10 @@
    otras muy comunes (palabras-datos.js, generado por Libro_Sprinkloud/herramientas/palabras.js). ?etapa=N limita las
    palabras a las de las etapas 1 a N; las que se fallan vuelven a salir más tarde. */
 const $ = s => document.querySelector(s);
-const TODAS = window.PALABRAS_MUSICA || [];
+/* 22-dic-2026: las palabras del instrumento. Con ?ins=violin, sin las que son solo de piano (la clave de fa) y con la
+   definición del libro de violín cuando cambia; sin ?ins, las de piano, como siempre. */
+const INS = new URLSearchParams(location.search).get('ins') === 'violin' ? 'violin' : 'piano';
+const TODAS = (window.PALABRAS_MUSICA || []).filter(x => !x.i || x.i === INS).map(x => INS === 'violin' && x.v ? Object.assign({}, x, { d: x.v }) : x);
 const ETAPAS = Math.max(...TODAS.map(x => x.e));
 const mezclar = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 let hasta = Math.min(ETAPAS, Number(new URLSearchParams(location.search).get('etapa')) || ETAPAS);

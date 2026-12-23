@@ -32,8 +32,8 @@ window.CERT_LECTURAS[4] = {
 
     <h3>Sentirse capaz: metas pequeñas</h3>
     <p>Nadie se siente capaz frente a una canción entera. Se siente capaz frente a cuatro compases. Así se avanza en Sprinkloud: una sola cosa concreta, que se puede lograr en una o dos semanas. Cuando sale, viene la siguiente.</p>
-    <p><b>Con una niña pequeña.</b> Lucía tiene 7 años y hoy le toca la mano izquierda. En vez de «vamos a aprender la canción», le dices: «Hoy vamos a conquistar solo estos dos acordes: Do y Sol. Cuando te salgan tres veces seguidas, los tocas mientras yo canto la melodía». A los diez minutos le salen. Ella toca y tú cantas siguiéndola. Lucía se va sabiendo que hoy pudo.</p>
-    <p><b>Con un adulto que empieza.</b> Don Ernesto tiene 58 años. De niño quiso aprender piano y en su casa no se pudo. Llega a cada clase pidiendo perdón por sus dedos. Para él, tocar ocho compases de la canción que le cantaba su mamá no es un ejercicio: es un pequeño triunfo que esperó cincuenta años. Tu trabajo es que lo note: «Hace un mes buscabas cada nota. Hoy tocaste la frase entera sin parar». Un adulto necesita que alguien le muestre su avance, porque él solo ve lo que le falta.</p>
+    <p data-ins="piano ambos"><b>Con una niña pequeña.</b> Lucía tiene 7 años y hoy le toca la mano izquierda. En vez de «vamos a aprender la canción», le dices: «Hoy vamos a conquistar solo estos dos acordes: Do y Sol. Cuando te salgan tres veces seguidas, los tocas mientras yo canto la melodía». A los diez minutos le salen. Ella toca y tú cantas siguiéndola. Lucía se va sabiendo que hoy pudo.</p>
+    <p><b>Con un adulto que empieza.</b> Don Ernesto tiene 58 años. De niño quiso aprender <span data-ins="piano ambos">piano</span><span data-ins="violin">violín</span> y en su casa no se pudo. Llega a cada clase pidiendo perdón por sus dedos. Para él, tocar ocho compases de la canción que le cantaba su mamá no es un ejercicio: es un pequeño triunfo que esperó cincuenta años. Tu trabajo es que lo note: «Hace un mes buscabas cada nota. Hoy tocaste la frase entera sin parar». Un adulto necesita que alguien le muestre su avance, porque él solo ve lo que le falta.</p>
 
     <h3>Lo que dices cuando sale bien</h3>
     <p>En unos experimentos muy conocidos de Claudia Mueller y Carol Dweck, a unos niños se les elogió la inteligencia («qué listo eres») y a otros el esfuerzo («trabajaste mucho en esto»). Después, los primeros tendieron a evitar los retos difíciles, por miedo a dejar de parecer listos. Los segundos los buscaron.</p>
@@ -99,22 +99,22 @@ window.CERT_LECTURAS[4] = {
       <li><b>Cómo se escribe con barra</b> (Do/Mi, Do/Sol).</li>
       <li><b>Los 7 acordes de Do,</b> con su grado.</li>
     </ul>
-    <p>Úsala después de explicar las inversiones (Etapa 4 · Lección 9) y los acordes de la escala (Etapa 4 · Lección 10).</p>
+    <p>Úsala después de explicar las inversiones (Etapa 4 · Lección 10) y los acordes de la escala (Etapa 4 · Lección 11).</p>
 
     <h3>La app de armaduras</h3>
-    <p>Acompaña las lecciones del orden de los sostenidos y de los bemoles (Etapa 4 · Lecciones 5 y 6). Tiene cuatro ejercicios: ordenar los sostenidos o los bemoles, descubrir en qué tonalidad mayor está una armadura, decir cuántas alteraciones tiene una tonalidad y encontrar la relativa menor.</p>
+    <p>Acompaña las lecciones del orden de los sostenidos y de los bemoles (Etapa 4 · Lecciones 6 y 7). Tiene cuatro ejercicios: ordenar los sostenidos o los bemoles, descubrir en qué tonalidad mayor está una armadura, decir cuántas alteraciones tiene una tonalidad y encontrar la relativa menor.</p>
     <p>En el ejercicio de ordenar, la app pide una cantidad (por ejemplo, los 4 primeros sostenidos), va anotando lo que el alumno toca en «Tu orden» y al final pone debajo «El orden» correcto, para que compare solo.</p>
 
     <h3>La etapa 4: la canción con acordes</h3>
     <p>En la etapa 4 de las partituras del club, la canción lleva los acordes escritos con letras sobre la melodía.</p>
     <ul>
-      <li><b>En piano,</b> la mano izquierda toca esos acordes. Primero la izquierda sola, escuchando; después las dos manos.</li>
-      <li><b>En violín,</b> la etapa 4 es para leer sin nombres, con el piano que acompaña: en el mezclador apagas el violín y tu alumno toca con la pista (nivel 1).</li>
+      <li data-ins="piano ambos"><b>En piano,</b> la mano izquierda toca esos acordes. Primero la izquierda sola, escuchando; después las dos manos.</li>
+      <li data-ins="violin ambos"><b>En violín,</b> la etapa 4 es para leer sin nombres, con el piano que acompaña: en el mezclador apagas el violín y tu alumno toca con la pista (nivel 1).</li>
     </ul>
     <p>Recuérdale al alumno la equivalencia de las letras: C es Do, D es Re, E es Mi, F es Fa, G es Sol, A es La y B es Si. Una «m» después de la letra quiere decir menor: Am es La menor.</p>
 
     <h3>Cómo leer los acordes</h3>
-    <p>Lo dice la lección 10 del libro: en toda escala mayor, los acordes I, IV y V son mayores. En Do mayor son Do, Fa y Sol; en Sol mayor, Sol, Do y Re. Con esos tres se acompaña la gran mayoría de las canciones. Cuando tu alumno vea esas letras en la etapa 4, ya sabe de dónde salen.</p>
+    <p>Lo dice la lección 11 del libro: en toda escala mayor, los acordes I, IV y V son mayores. En Do mayor son Do, Fa y Sol; en Sol mayor, Sol, Do y Re. Con esos tres se acompaña la gran mayoría de las canciones. Cuando tu alumno vea esas letras en la etapa 4, ya sabe de dónde salen.</p>
 
     <h3>Tus entregas de este nivel</h3>
     <ol>

@@ -110,6 +110,7 @@
 
   /* el libro */
   .libro-barra { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0; }
+  .libro-ins { display: flex; justify-content: center; gap: 8px; margin: 12px 0 0; }   /* quien enseña piano y violín elige el libro */
   .libro-barra span { font-size: .85rem; color: var(--tinta-2); font-weight: 600; text-align: center; }
   .libro-hoja { background: #fffdf8; color: #2b2622; border: 1px solid var(--linea); border-radius: var(--radio); padding: clamp(14px, 4vw, 30px); box-shadow: var(--sombra); overflow-wrap: anywhere; }
   .libro-hoja img { max-width: 100%; height: auto; }
@@ -185,7 +186,7 @@
     .cabeza, .volver, .fila, .aviso { display: none !important; }
     main { padding: 0; max-width: none; }
     .diploma { box-shadow: none; margin: 8mm; }
-    .libro-hoja, .libro-barra { display: none !important; }
+    .libro-hoja, .libro-barra, .libro-ins { display: none !important; }
     .acredita { break-before: page; box-shadow: none; border: 0; margin: 8mm; }
   }
 </style>
@@ -256,6 +257,19 @@ async function mandar(d) { const r = await fetch(API, { method: 'POST', headers:
 let estado = guardado.leer('cert-estado-7');         // lo último que se vio: la página abre con eso, sin esperar
 let leidas = guardado.leer('cert-leidas-7') || {};   // lecturas marcadas como leídas, «nivel-cuál» (en este navegador)
 const libros = {}, librosPromesa = {};               // el libro de cada nivel, una vez bajado
+/* las pistas (22-dic-2026, pedido de la dueña): piano para piano, violín para violín, y quien enseña los dos sigue como
+   siempre. El servidor dice la pista del maestro (estado.pista); las lecturas muestran solo lo de su pista (data-ins="piano
+   ambos" en una etiqueta = solo en esas pistas) y el libro es el de su instrumento. Quien enseña los dos lee el de piano y
+   puede cambiar al de violín (insLibro). */
+const pista = () => (estado && estado.pista) || 'ambos';
+let insLibro = 'piano';
+const claveLibro = n => n + (pista() === 'ambos' && insLibro === 'violin' ? '|violin' : '');
+function paraPista(html) {
+  if (!/data-ins=/.test(html)) return html;
+  const t = document.createElement('template'); t.innerHTML = html;
+  t.content.querySelectorAll('[data-ins]').forEach(x => { if (x.dataset.ins.split(/\s+/).indexOf(pista()) < 0) x.remove(); });
+  return t.innerHTML;
+}
 const respuestas = guardado.leer('cert-respuestas') || {}, borradores = guardado.leer('cert-borradores') || {};
 let vista = { v: 'inicio' }, nivelVisto = 0;
 const $ = s => document.querySelector(s);
@@ -289,7 +303,11 @@ async function refrescar() {
   }
   catch (e) { if (!estado) { $('#app').innerHTML = `<div class="vacio vista"><h2>No pudimos abrir tu certificación</h2><p>${esc(e.message)}</p></div>`; } }
 }
-function traerLibro(n) { return librosPromesa[n] || (librosPromesa[n] = pedir({ api: 'certLibro', n }).then(l => (libros[n] = l)).catch(e => { delete librosPromesa[n]; throw e; })); }
+function traerLibro(n) {
+  const k = claveLibro(n), q = { api: 'certLibro', n };
+  if (k !== String(n)) q.ins = 'violin';
+  return librosPromesa[k] || (librosPromesa[k] = pedir(q).then(l => (libros[k] = l)).catch(e => { delete librosPromesa[k]; throw e; }));
+}
 
 /* ---------- pantallas ---------- */
 const OSITO = '/sitio/img/osito-cargando.webp';
@@ -365,7 +383,7 @@ function programa() {
       <ul>
         <li>Vas a tu ritmo: no hay fechas. Un nivel se abre cuando enviaste todo lo del anterior.</li>
         <li>No hace falta tener alumnos para empezar: las entregas del nivel 1 se hacen antes de tu primera clase.</li>
-        <li>Por ahora todos se certifican con los libros de piano, también quienes enseñan violín.</li>
+        <li>Te certificas con los libros de tu instrumento: piano o violín. Si enseñas los dos, la certificación es de los dos.</li>
       </ul>
       <div class="fila"><button class="btn" data-ir="inicio">${empezo ? 'Seguir con mi nivel' : 'Empezar el nivel 1'}</button></div>
     </article></div>`;
@@ -375,7 +393,7 @@ function lectura(id) {
   const n = nivelVisto, l = (window.CERT_LECTURAS[n] || {})[id];
   if (!l) { setTimeout(() => { if (vista.v === id) pintar(); }, 400); return `<div class="vista">${volver}${cargando('Abriendo la lectura…')}</div>`; }
   return `<div class="vista">${volver}
-    <article class="hoja lectura"><h2>${esc(l.titulo)}</h2><p class="minutos">Nivel ${n} · lectura de ${l.minutos} minutos</p>${l.html}
+    <article class="hoja lectura"><h2>${esc(l.titulo)}</h2><p class="minutos">Nivel ${n} · lectura de ${l.minutos} minutos</p>${paraPista(l.html)}
     ${id === 'herramientas' && window.CERT_ANEXO && /anexo/i.test(l.html) ? `<p><button class="enlace" data-ir="anexo">Abrir el anexo: MuseScore Studio (opcional)</button></p>` : ''}
     <div class="fila"><button class="btn" data-leida="${id}">${leidas[n + '-' + id] ? 'Listo' : 'Ya la leí'}</button></div></article></div>`;
 }
@@ -390,7 +408,7 @@ function anexo() {
 }
 
 function verLibro() {
-  const n = nivelVisto, libro = libros[n];
+  const n = nivelVisto, libro = libros[claveLibro(n)];
   if (!libro) { traerLibro(n).then(() => { if (vista.v === 'libro' && nivelVisto === n) pintar(); }).catch(e => { aviso(e.message); ir({ v: 'inicio' }); }); return `<div class="vista">${volver}${cargando('Abriendo el libro…')}</div>`; }
   if (!$('#css-libro')) {   // el estilo del libro, encerrado en su hoja
     const css = libro.css.replace(/@font-face[^}]*}/g, '').replace(/([^{}]+)\{/g, (m, sel) => sel.split(',').map(x => { x = x.trim(); return x === 'body' ? '.libro-hoja' : '.libro-hoja ' + x; }).join(', ') + ' {');
@@ -398,6 +416,7 @@ function verLibro() {
   }
   const i = Math.max(0, Math.min(libro.paginas.length - 1, vista.i || 0)), pg = libro.paginas[i], ultima = i === libro.paginas.length - 1;
   return `<div class="vista">${volver}
+    ${pista() === 'ambos' ? `<div class="libro-ins" role="group" aria-label="Libro de">${['piano', 'violin'].map(x => `<button class="btn${insLibro === x ? '' : ' blanco'}" data-libro-ins="${x}" aria-pressed="${insLibro === x}">${x === 'piano' ? 'Piano' : 'Violín'}</button>`).join('')}</div>` : ''}
     <div class="libro-barra"><button class="btn blanco" data-hoja="${i - 1}" ${i ? '' : 'disabled'} aria-label="Hoja anterior">◀</button>
       <span>${esc(pg.titulo)}<br>${i + 1} de ${libro.paginas.length}</span>
       <button class="btn blanco" data-hoja="${i + 1}" ${ultima ? 'disabled' : ''} aria-label="Hoja siguiente">▶</button></div>
@@ -481,7 +500,7 @@ function pintar() {
   const v = vista.v;
   app.innerHTML = v === 'educador' || v === 'herramientas' ? lectura(v) : v === 'libro' ? verLibro() : v === 'prueba' ? prueba() : v === 'resultado' ? resultado()
     : v === 'entregas' ? entregas() : v === 'certificado' ? certificado() : v === 'programa' ? programa() : v === 'anexo' ? anexo() : inicio();
-  const hoja = $('#hoja-libro'), libro = libros[nivelVisto];
+  const hoja = $('#hoja-libro'), libro = libros[claveLibro(nivelVisto)];
   if (hoja && libro) {
     hoja.querySelectorAll('[data-img]').forEach(im => { const d = libro.imgs[im.dataset.img]; if (d) im.src = 'data:image/webp;base64,' + d.replace(/-/g, '+').replace(/_/g, '/'); });
     hoja.querySelectorAll('a[href]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
@@ -499,6 +518,7 @@ document.addEventListener('click', ev => {
   if (b.dataset.ir) return ir({ v: b.dataset.ir });
   if (b.dataset.leida) { leidas[nivelVisto + '-' + b.dataset.leida] = true; guardado.poner('cert-leidas-7', leidas); return ir({ v: 'inicio' }); }
   if (b.dataset.hoja != null) return ir({ v: 'libro', i: Number(b.dataset.hoja) });
+  if (b.dataset.libroIns) { insLibro = b.dataset.libroIns; return ir({ v: 'libro', i: 0 }); }   // quien enseña los dos: el libro de piano o el de violín
   if (b.dataset.pregunta != null) return ir({ v: 'prueba', i: Number(b.dataset.pregunta) });
   if (b.dataset.elegir != null) {
     const q = nivel().prueba.preguntas[vista.i]; respuestas[q.id] = Number(b.dataset.elegir); guardado.poner('cert-respuestas', respuestas);
@@ -551,7 +571,7 @@ document.addEventListener('change', ev => {
 });
 document.addEventListener('contextmenu', ev => { if (ev.target.closest && ev.target.closest('.libro-hoja')) ev.preventDefault(); });
 document.addEventListener('keydown', ev => {
-  const libro = libros[nivelVisto];
+  const libro = libros[claveLibro(nivelVisto)];
   if (vista.v === 'libro' && libro && (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft')) {
     const i = (vista.i || 0) + (ev.key === 'ArrowRight' ? 1 : -1);
     if (i >= 0 && i < libro.paginas.length) { vista = { v: 'libro', i }; pintar(); const v = $('#app .vista'); if (v) v.style.animation = 'none'; }   // con el teclado, sin animación de entrada

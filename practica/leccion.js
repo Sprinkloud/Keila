@@ -56,7 +56,12 @@
               notas: ['g/3', 'a/3', 'b/3', 'c/4', 'd/4', 'e/4', 'f/4', 'f/4:#', 'g/4', 'a/4', 'b/4', 'c/5', 'c/5:#', 'd/5', 'e/5', 'f/5', 'f/5:#', 'g/5', 'a/5', 'b/5'] },
     '6-6': { tema: 'La tercera posición', meta: 'Decir qué nota da cada dedo en tercera posición.', especial: { tipo: 'tercera' } }
   };
-  var propia = (app === 'violin' || (rutaNueva && rutaNueva[1] === 'violin' && q.get('modo') === 'leccion')) && PROPIAS_VIOLIN[q.get('vl')];
+  /* 22-dic-2026: la hoja de aumentados y disminuidos, lección propia del libro 4 de violín y de piano. Sin esto, su tarjeta
+     tomaba la lección 3 de la guía (la escala mayor). */
+  var AUM = { tema: 'Aumentados y disminuidos', meta: 'Reconocer intervalos aumentados y disminuidos.' };
+  var PROPIAS_HOJAS = { violin: { '4-3': AUM }, piano: { '4-3': AUM } };
+  var propia = (app === 'violin' || (rutaNueva && rutaNueva[1] === 'violin' && q.get('modo') === 'leccion')) && PROPIAS_VIOLIN[q.get('vl')]
+    || (app === 'hojas' && rutaNueva && q.get('modo') === 'leccion' && PROPIAS_HOJAS[rutaNueva[1]][q.get('vl')]);
   if (propia) { semana = 0; NIVEL = 'Etapa ' + q.get('vl').replace('-', ' · Lección '); }
   if (!app || !(propia || (semana >= 1 && semana <= 60))) return;
   /* el instrumento (en las hojas sale de la dirección) y el texto de cada uno: los temas «piano / violín» de la guía */

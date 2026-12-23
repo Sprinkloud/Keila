@@ -1,6 +1,8 @@
 /* Certificación de maestros Sprinkloud · Nivel 3 (Ritmo). Las dos lecturas del nivel: «Ser educador» y «Tus herramientas».
    Las preguntas y sus respuestas viven en el servidor (Registro_Sprinkloud/maestros/CertBanco3.js): si cambia una
-   lectura, hay que revisar que las preguntas sigan saliendo de ella. Sin citas religiosas (regla de la dueña). */
+   lectura, hay que revisar que las preguntas sigan saliendo de ella. Sin citas religiosas (regla de la dueña).
+   23-dic-2026, por instrumento: data-ins="piano ambos" / "violin" muestra una etiqueta solo en esas pistas. El maestro
+   de violín lee al adulto y a Roberto con violín, y no lee la parte de la etapa 3 de las partituras (mano izquierda). */
 window.CERT_LECTURAS = window.CERT_LECTURAS || {};
 window.CERT_LECTURAS[3] = {
   educador: { titulo: 'La música entra por el cuerpo y la voz', minutos: 9, html: `
@@ -23,7 +25,7 @@ window.CERT_LECTURAS[3] = {
     <p>El pulso es un latido. Se camina, se balancea, o se toca en una sola nota del instrumento. Antes de explicar un ritmo nuevo, haz que el alumno lo sienta: marquen el pulso con los pies mientras tú dices el ritmo con la voz. Después cambien. Después él solo. En línea, uno guía y el otro lo sigue: es la regla del retraso del nivel 1.</p>
     <div class="clave">Todo lo que se puede hacer con las palmas se puede hacer con una sola nota en el instrumento. Así, mientras aprende el ritmo, el alumno ya está tocando.</div>
     <p>El libro 3 lo dice con una imagen que puedes usar tal cual: una parte del cuerpo marca el pulso, parejo como un reloj, y otra dice o toca el ritmo, que cambia. Un alumno que puede hacer las dos cosas a la vez ya entendió, aunque todavía no sepa escribirlo.</p>
-    <p>Esto no es solo para niños. Un adulto sentado y tieso frente al piano cuenta «un, dos, tres, cua…» y se pierde. Ese mismo adulto, de pie, balanceándose de un lado a otro, encuentra el pulso en un minuto. El cuerpo sabe cosas que la cabeza todavía no.</p>
+    <p>Esto no es solo para niños. Un adulto sentado y tieso <span data-ins="piano ambos">frente al piano</span><span data-ins="violin">con su violín</span> cuenta «un, dos, tres, cua…» y se pierde. Ese mismo adulto, de pie, balanceándose de un lado a otro, encuentra el pulso en un minuto. El cuerpo sabe cosas que la cabeza todavía no.</p>
     <h3>Después la voz: las sílabas del club</h3>
     <p>Decir un ritmo es mucho más fácil que contarlo. Por eso en el club cada figura tiene su sílaba, la misma en los libros, en la app de ritmo y en tu clase:</p>
     <ul>
@@ -61,7 +63,7 @@ window.CERT_LECTURAS[3] = {
       <li><b>Cierra con algo que sí le sale.</b> Que lo último que toque en la clase sea un pequeño triunfo.</li>
     </ol>
     <p>Y recuerda la regla del club: no esperes dos o tres clases. Antes de la siguiente, prepara algo: un ejercicio más corto, el ritmo cargado en la app a un tempo más lento, o una canción donde ese ritmo aparezca.</p>
-    <p><b>Una escena con Roberto, 46 años.</b> Empezó piano hace dos meses; de niño no tuvo la oportunidad. Hoy se traba en la síncopa de una cumbia que le encanta, lo intenta tres veces y dice: «Es que yo no tengo ritmo». La maestra no le explica otra vez qué es una síncopa. Se ríe con él: «Usted baila cumbia, ¿verdad? Entonces ritmo tiene». Se ponen de pie, marcan el pulso con los pies y dicen el ritmo con la voz, muy lento. A la cuarta vuelta sale. Vuelven al piano, un solo compás, despacio. Roberto lo toca y se queda mirando sus manos. Para él no fue un compás: fue la prueba de que sí puede.</p>
+    <p><b>Una escena con Roberto, 46 años.</b> <span data-ins="piano ambos">Empezó piano</span><span data-ins="violin">Empezó violín</span> hace dos meses; de niño no tuvo la oportunidad. Hoy se traba en la síncopa de una cumbia que le encanta, lo intenta tres veces y dice: «Es que yo no tengo ritmo». La maestra no le explica otra vez qué es una síncopa. Se ríe con él: «Usted baila cumbia, ¿verdad? Entonces ritmo tiene». Se ponen de pie, marcan el pulso con los pies y dicen el ritmo con la voz, muy lento. A la cuarta vuelta sale. Vuelven <span data-ins="piano ambos">al piano,</span><span data-ins="violin">al violín,</span> un solo compás, despacio. Roberto lo toca y se queda mirando sus manos. Para él no fue un compás: fue la prueba de que sí puede.</p>
     <p>Un adulto que empieza vive cada avance así, como un pequeño triunfo. Tu trabajo es que no pase desapercibido: díselo.</p>
     <h3>Cómo sí y cómo no</h3>
     <ul>
@@ -100,9 +102,9 @@ window.CERT_LECTURAS[3] = {
       <li>Cuando salga todo verde, que suba un poco el tempo o cambie una tarjeta.</li>
     </ol>
     <div class="clave">Lo rojo no es una mala nota: es el mapa de lo que toca practicar. Dilo así, con una sonrisa.</div>
-    <h3>La etapa 3: el ritmo en una sola nota</h3>
-    <p>En la etapa 3 de las partituras del club, la melodía va sin nombres y la mano izquierda toca una sola nota, con el ritmo del acompañamiento. Es la idea de esta lectura: primero el ritmo, con poco más.</p>
-    <ol>
+    <h3 data-ins="piano ambos">La etapa 3: el ritmo en una sola nota</h3>
+    <p data-ins="piano ambos">En la etapa 3 de las partituras del club, la melodía va sin nombres y la mano izquierda toca una sola nota, con el ritmo del acompañamiento. Es la idea de esta lectura: primero el ritmo, con poco más.</p>
+    <ol data-ins="piano ambos">
       <li>Escuchen el pedazo a tempo lento.</li>
       <li>El alumno dice con sílabas el ritmo de la izquierda.</li>
       <li>Toca la izquierda sola y después las dos manos.</li>
