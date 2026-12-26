@@ -351,6 +351,7 @@ Hojas de teoría para escribir: una por cada semana de la guía de Sprinkloud (4
 - **Libros 1 y 2 sin desfase (27-nov-2026):** cada hoja pide solo lo que el libro ya enseñó.
   - **3:** «¿En qué pulso está el silencio?» (`T.dondeSilencio`).
   - **4 y 5:** sin pentagrama. Usan `T.elegir` («¿Agudo o grave?», «Sol o mi», «¿Sube, baja o se queda igual?») y `T.subeBajaEscalera`.
+  - **5, «Escribe la melodía» (27-dic-2026, la dueña):** dice «salta arriba / salta abajo». Con «sube», «empieza en mi, sube» lleva a fa, no a sol.
   - **7:** «Toca donde va la nota» por lugar (`dibujar` con `porLugar`: «Línea 2»).
   - **9:** solo do, re y mi.
   - **11:** `leerNumero` acepta «½», «medio» y «2 y medio».

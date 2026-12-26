@@ -1702,7 +1702,8 @@ function ejerciciosDe(s, ins) {
         ? [['En la cuerda Re, ¿cuál es el dedo 1?', 'Mi'], ['En la cuerda Re, ¿cuál es el dedo 3?', 'Sol']]
         : [['¿Cuál se escribe más arriba?', 'Sol'], ['¿Cuál se escribe más abajo?', 'Mi']]) }),
       T.elegir({ titulo: '¿Sube, baja o se queda igual?', ops: ['Sube', 'Baja', 'Se queda igual'], cant: 3, items: [['sol → mi', 'Baja'], ['mi → sol', 'Sube'], ['mi → mi', 'Se queda igual'], ['sol → sol', 'Se queda igual']] }),
-      T.melodiaDescrita({ notas: [nota(2), nota(4)], movs: [['sube', 1], ['baja', -1], ['se queda igual', 0]] }), T.contarNotas({ notas: [nota(4), nota(2)] })],
+      // 27-dic-2026 (la dueña): de mi a sol no es «sube» (eso sería mi-fa) sino un salto: «salta arriba / salta abajo»
+      T.melodiaDescrita({ notas: [nota(2), nota(4)], movs: [['salta arriba', 1], ['salta abajo', -1], ['se queda igual', 0]] }), T.contarNotas({ notas: [nota(4), nota(2)] })],
     6: () => [T.ostinato({ celdas: K2, tipo: 'es' }), T.ostinato({ celdas: K2, tipo: 'medir', cant: 2 }), T.ostinato({ celdas: K2, tipo: 'continuar' }), T.verdaderoFalso({ frases: VF_FRASES[6], cant: 3 })],
     7: () => [T.lineaEspacio({}), T.posicion({}), T.dibujar({ notas: N([2, 4], [4, 4], [6, 4], [1, 5], [3, 5], [3, 4], [5, 4], [0, 5], [2, 5]), porLugar: true })],
     8: () => [T.nombrar({ notas: N([4, 4], [2, 4], [5, 4]) }), T.dibujar({ notas: N([4, 4], [2, 4], [5, 4]) })],
@@ -1914,7 +1915,7 @@ const PROPIAS = { violin: PROPIAS_HOJA, piano: {
 const insRutaHoja = (location.pathname.match(/\/hojas\/(piano|violin)\//) || [])[1] || '';
 let propiaVl = insRutaHoja && PROPIAS[insRutaHoja][params.get('vl')] ? params.get('vl') : '';
 const VN = Number(params.get('vn')) || (propiaVl ? Number(propiaVl.split('-')[1]) : 0);
-const PROPIAS_VIOLIN_TRAS = { 1: [0, 1], 3: [13], 4: [2], 6: [5] };   // 1: la postura, antes de la 1 (26-dic-2026), y la escala de Do, después   // 3: el vibrato, al final; 6: la tercera posición (21-dic-2026); 4: aumentados y disminuidos (22-dic-2026)
+const PROPIAS_VIOLIN_TRAS = { 1: [1], 3: [13], 4: [2], 6: [5] };   // (la postura salió del libro el 27-dic-2026)   // 3: el vibrato, al final; 6: la tercera posición (21-dic-2026); 4: aumentados y disminuidos (22-dic-2026)
 /* QUITADAS_VIOLIN: lecciones de la guía que no están en el libro de violín (violin-lecciones.js, `quitadas`). 16-dic-2026,
    la dueña: sol-mi (etapa 1, lección 5) sin pentagrama no tiene objetivo en violín; sol y mi ya salen en su escala de Do. */
 const QUITADAS_VIOLIN = { 1: [5], 3: [6, 7, 8, 9] };   // 3: cuerda Sol, cuerda Mi y líneas adicionales, que ya están en el libro 2 (21-dic-2026)
