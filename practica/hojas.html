@@ -1914,7 +1914,7 @@ const PROPIAS = { violin: PROPIAS_HOJA, piano: {
 const insRutaHoja = (location.pathname.match(/\/hojas\/(piano|violin)\//) || [])[1] || '';
 let propiaVl = insRutaHoja && PROPIAS[insRutaHoja][params.get('vl')] ? params.get('vl') : '';
 const VN = Number(params.get('vn')) || (propiaVl ? Number(propiaVl.split('-')[1]) : 0);
-const PROPIAS_VIOLIN_TRAS = { 1: [1], 3: [13], 4: [2], 6: [5] };   // 3: el vibrato, al final; 6: la tercera posición (21-dic-2026); 4: aumentados y disminuidos (22-dic-2026)
+const PROPIAS_VIOLIN_TRAS = { 1: [0, 1], 3: [13], 4: [2], 6: [5] };   // 1: la postura, antes de la 1 (26-dic-2026), y la escala de Do, después   // 3: el vibrato, al final; 6: la tercera posición (21-dic-2026); 4: aumentados y disminuidos (22-dic-2026)
 /* QUITADAS_VIOLIN: lecciones de la guía que no están en el libro de violín (violin-lecciones.js, `quitadas`). 16-dic-2026,
    la dueña: sol-mi (etapa 1, lección 5) sin pentagrama no tiene objetivo en violín; sol y mi ya salen en su escala de Do. */
 const QUITADAS_VIOLIN = { 1: [5], 3: [6, 7, 8, 9] };   // 3: cuerda Sol, cuerda Mi y líneas adicionales, que ya están en el libro 2 (21-dic-2026)

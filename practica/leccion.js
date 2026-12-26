@@ -43,9 +43,11 @@
   var PROPIAS_VIOLIN = {
     /* 16-dic-2026, la dueña: en la lección 1 (el pulso) el botón del violín abre el violín virtual, no la app de ritmo,
        para trabajar el nombre de las cuerdas (su «En el violín»): sale el nombre y toca su cuerda al aire */
-    '1-1': { tema: 'El pulso · Las 4 cuerdas', meta: 'Decir el nombre de cada cuerda del violín: Sol, Re, La y Mi.',
+    /* 26-dic-2026: la lección 1 del libro de violín es «La postura» (su botón abre el bosque); todas las del libro 1 se
+       corrieron un número: el pulso es la 1-2 y la escala de Do la 1-3 */
+    '1-2': { tema: 'El pulso · Las 4 cuerdas', meta: 'Decir el nombre de cada cuerda del violín: Sol, Re, La y Mi.',
              especial: { tipo: 'cuerdas' } },
-    '1-2': { tema: 'La escala de Do en tu violín', meta: 'Decir en qué cuerda y con qué dedo va cada nota de la escala de Do.',
+    '1-3': { tema: 'La escala de Do en tu violín', meta: 'Decir en qué cuerda y con qué dedo va cada nota de la escala de Do.',
              especial: { tipo: 'dedos' } },   // 16-dic-2026, la dueña: el alumno no conoce el pentagrama: sale el nombre y toca su círculo (con el número de dedo)
     /* (16-dic-2026: la lección «Sol-mi» salió del libro de violín; su modo '1-6' se quitó. El juego `dedos` sigue aceptando
        `pide: [...]` para pedir solo algunos círculos.) */
