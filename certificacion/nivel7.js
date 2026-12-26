@@ -101,7 +101,7 @@ window.CERT_LECTURAS[7] = {
       <li><b>La fogata</b> es la racha de días de práctica, y <b>los malvaviscos</b> son las monedas que gana al practicar.</li>
       <li><b>La casita y el álbum:</b> con sus malvaviscos compra calcomanías y decora. Es su recompensa por volver cada día.</li>
       <li><b>La biblioteca:</b> ahí están los libros de las etapas a las que ya llegó, para volver a cualquier lección.</li>
-      <li><b>Cómo avanza:</b> pasa de lección cuando termina 3 prácticas con 70 % o más de aciertos. Pueden ser el mismo día. Cada práctica es un botón del camino.</li>
+      <li><b>Cómo avanza:</b> pasa de lección cuando termina 4 prácticas con 65 % o más de aciertos. Pueden ser el mismo día. Cada práctica es un botón del camino, y la cuarta es una práctica de ritmo con toques.</li>
       <li><b>Cómo entra:</b> con el enlace que le manda el club. Tú no tienes que mandarlo.</li>
     </ul>
     <p>En el bosque, cada alumno sigue el libro de su instrumento<span data-ins="ambos">, piano o violín</span>.<span data-ins="violin ambos"> El alumno de violín practica en el mástil y la app suena a violín.</span></p>

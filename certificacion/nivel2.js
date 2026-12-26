@@ -86,7 +86,7 @@ window.CERT_LECTURAS[2] = {
     <ul>
       <li><b>Qué hace cada día:</b> la práctica de hoy, que son 3 o 4 actividades cortas de su lección. Cada actividad empieza con un ejemplo, y los ejercicios cambian cada día.</li>
       <li><b>Qué lo anima:</b> la fogata, que es su racha de días; los malvaviscos, que son sus monedas; y su casita y su álbum, que decora con lo que compra.</li>
-      <li><b>Cómo avanza:</b> pasa a la lección siguiente cuando termina 3 prácticas con 70 % o más. Pueden ser el mismo día. Cada práctica es un botón del camino.</li>
+      <li><b>Cómo avanza:</b> pasa a la lección siguiente cuando termina 4 prácticas con 65 % o más. Pueden ser el mismo día. Cada práctica es un botón del camino, y la cuarta es una práctica de ritmo con toques.</li>
       <li><b>Los libros:</b> en la biblioteca del bosque lee los libros de las etapas a las que ya llegó.</li>
     </ul>
     <p><span data-ins="ambos">Cada alumno sigue en el bosque el libro de su instrumento, piano o violín: el de violín practica en el mástil y la app le suena a violín.</span><span data-ins="piano">En el bosque, tu alumno sigue el libro de piano.</span><span data-ins="violin">En el bosque, tu alumno sigue el libro de violín: practica en el mástil y la app le suena a violín.</span></p>

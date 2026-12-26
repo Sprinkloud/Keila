@@ -5,3 +5,7 @@ src/
 *.iml
 .DS_Store
 Thumbs.db
+
+# 26-dic-2026 (revisión de seguridad): claves y configuración local de Vercel
+.env*
+.vercel/
