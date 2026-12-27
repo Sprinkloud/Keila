@@ -18,7 +18,9 @@ http.createServer((req, res) => {
   let f = path.join(RAIZ, p);
   if (!path.extname(f) && fs.existsSync(f + '.html')) f += '.html';
   if (!f.startsWith(path.normalize(RAIZ)) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.statusCode = 404; f = path.join(RAIZ, '404.html'); }  // como Vercel: la 404 propia
-  v.headers[0].headers.forEach(h => { if (h.key !== 'Strict-Transport-Security') res.setHeader(h.key, h.value.replace('; upgrade-insecure-requests', '')); });
+  // como Vercel: se aplican todas las reglas cuya ruta coincide (/app tiene su propia CSP para Paddle)
+  const ruta = decodeURIComponent(crudo);
+  v.headers.filter(x => patron(x.source).test(ruta)).forEach(x => x.headers.forEach(h => { if (h.key !== 'Strict-Transport-Security') res.setHeader(h.key, h.value.replace('; upgrade-insecure-requests', '')); }));
   res.setHeader('Content-Type', tipos[path.extname(f).toLowerCase()] || 'application/octet-stream');
   fs.createReadStream(f).pipe(res);
 }).listen(8010, () => console.log('listo en http://localhost:8010'));
