@@ -130,12 +130,22 @@ section { padding: clamp(64px, 9vw, 120px) clamp(16px, 5vw, 64px); max-width: 12
 .e-tel { position: absolute; height: 92%; width: auto; border-radius: 30px; border: 7px solid #0b1022; box-shadow: var(--sombra-alta); }
 .e-tel1 { right: 2%; top: 0; transform: translateZ(-80px) rotate(4deg); filter: brightness(.82); }
 .e-tel2 { right: 30%; top: 6%; transform: translateZ(0); }
-.e-libro { position: absolute; left: 2%; bottom: -2%; width: clamp(130px, 14vw, 190px); transform: translateZ(70px) rotateY(24deg) rotate(-4deg); }
+/* 28-dic-2026, la dueña: «me gustaría que el libro se viera más como libro». Antes quedaba casi de frente (24° contra
+   los −16° de la escena = 8°) y se veía como una tarjeta. Ahora gira hacia el otro lado y muestra el canto de las hojas,
+   con más grosor, el lomo redondeado y la contratapa del color del libro. */
+.e-libro { position: absolute; left: 2%; bottom: -2%; width: clamp(130px, 14vw, 190px); --contratapa: #56693f;
+  transform: translateZ(90px) rotateY(-30deg) rotateX(4deg) rotate(-2deg); }
+.libro3d.e-libro { --grosor: clamp(22px, 2.2vw, 30px); }   /* .libro3d (más abajo) pone 16px: hace falta ganarle */
+/* 28-dic-2026, la dueña: «las hojas… con ese verde pierde la forma de libro… hojas blancas»: en el libro de la portada,
+   lo que se ve a la derecha es papel (las hojas y la cara de atrás), no el verde de la contratapa */
+.libro3d.e-libro::before { background: linear-gradient(90deg, rgb(0 0 0 / .06), transparent 35%, transparent 70%, rgb(0 0 0 / .10)), repeating-linear-gradient(90deg, #ffffff 0 2px, #ecebe6 2px 3px); }
+.libro3d.e-libro::after { background: linear-gradient(90deg, #f4f2ec, #ffffff); }
+.e-libro .tapa { box-shadow: 0 1px 0 rgb(255 255 255 / .35) inset, var(--sombra); }
 @media (max-width: 900px) {
   .hero-in { grid-template-columns: 1fr; }
   .escena { height: 400px; max-width: 460px; width: 100%; margin: 8px auto 0; }
 }
-@media (max-width: 520px) { .escena { height: 340px; } .e-tel1 { right: -4%; } .e-tel2 { right: 26%; } .e-libro { width: 120px; left: 0; } }
+@media (max-width: 520px) { .escena { height: 340px; } .e-tel1 { right: -4%; } .e-tel2 { right: 26%; } .e-libro { width: 120px; left: 0; } .libro3d.e-libro { --grosor: 18px; } }
 @media (prefers-reduced-motion: no-preference) {
   .hero-txt > * { animation: sube .8s var(--ease) both; }
   .hero-txt > :nth-child(2) { animation-delay: .08s; }
@@ -155,9 +165,11 @@ a.libro3d:focus-visible { outline: 3px solid var(--verde, #2f6b3f); outline-offs
 /* brillo del pliegue junto al lomo */
 .libro3d .tapa::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / .28) 0, rgb(255 255 255 / .22) 2.5%, rgb(0 0 0 / .08) 5%, transparent 9%, transparent 85%, rgb(255 255 255 / .08)); pointer-events: none; }
 /* las hojas: el canto derecho, de papel */
-.libro3d::before { content: ''; position: absolute; top: 3px; bottom: 3px; right: 0; width: var(--grosor); transform-origin: right center; transform: translateX(calc(var(--grosor) / 2)) rotateY(90deg) translateX(calc(var(--grosor) / 2)); background: repeating-linear-gradient(90deg, #fbfaf6 0 2px, #e4e1d8 2px 3px); }
+.libro3d::before { content: ''; position: absolute; top: 3px; bottom: 3px; right: 0; width: var(--grosor); transform-origin: right center; transform: translateX(calc(var(--grosor) / 2)) rotateY(90deg) translateX(calc(var(--grosor) / 2)); background: linear-gradient(90deg, rgb(0 0 0 / .10), transparent 30%, transparent 70%, rgb(0 0 0 / .14)), repeating-linear-gradient(90deg, #fbfaf6 0 2px, #e4e1d8 2px 3px); }
+/* el lomo, del lado izquierdo (28-dic-2026): solo el libro de la portada lo trae (<span class="lomo">) */
+.libro3d .lomo { position: absolute; top: 0; bottom: 0; left: 0; width: var(--grosor); transform-origin: left center; transform: translateZ(calc(var(--grosor) / -2)) rotateY(-90deg); background: linear-gradient(90deg, rgb(0 0 0 / .25), rgb(255 255 255 / .12) 40%, rgb(0 0 0 / .2)), var(--contratapa, #1d2747); border-radius: 3px; }
 /* la contratapa, que da la sombra en el suelo */
-.libro3d::after { content: ''; position: absolute; inset: 0; transform: translateZ(calc(var(--grosor) / -2)); background: #1d2747; border-radius: 2px 6px 6px 2px; box-shadow: 0 30px 40px -20px rgb(20 27 51 / .55); }
+.libro3d::after { content: ''; position: absolute; inset: 0; transform: translateZ(calc(var(--grosor) / -2)); background: var(--contratapa, #1d2747); border-radius: 2px 6px 6px 2px; box-shadow: 0 30px 40px -20px rgb(20 27 51 / .55); }
 
 /* ---------- Cifras grandes que se montan sobre el borde del hero ---------- */
 .cifras { position: relative; z-index: 2; margin-top: -150px; padding-top: 0; padding-bottom: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }

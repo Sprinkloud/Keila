@@ -57,6 +57,17 @@ Sitio web público del Club Musical Sprinkloud, publicado en https://sprinkloud.
 - **Variables de Vercel:** `PLAY_CUENTA` (el JSON completo de la cuenta de servicio; lo pone la dueña) y `AVISOS_SECRETO` (ya está). Sin ellas responde 503. `vercel.json` le da hasta 60 s (`functions`).
 - **Prueba:** `node pruebas/play_test.js` (40, Google y el sistema falsos, firma verificada con la llave pública).
 
+## La imagen de la app, en primavera (28-dic-2026, sin subir)
+- La dueña: «actualiza la imagen de la app en la página, utiliza la imagen de primavera». `sitio/img/app-camino.webp` (390 × 844) ahora es el camino del bosque con el **mapa B**, el que aprobó la dueña (`App_Bosque/assets/tapiz/mapa-primavera.webp`). Se capturó en vivo de `?demo=1&navidad=0` y se pasó a WebP con calidad 86 (86 KB). La primera vez se usó por error una captura del sendero descartado: la dueña lo notó y ese sendero se borró. Tiene el mismo nombre y tamaño, así que cambia sola en los tres lugares donde aparece: el teléfono del hero, «Su camino de lecciones» de la portada y el encabezado de `/app`. La vieja quedó en el scratchpad de la sesión.
+- **Las otras capturas de la app, también nuevas** (la dueña: «la imagen de celular que aparece a lado también cámbiala, ya que conserva el fondo antiguo»): `app-libro.webp` (Libro 1, hoja 3 «El pulso», con el fondo verde claro de ahora), `app-casita.webp` (la casita con las pastillas de los mapas) y `app-practica.webp` (el tambor, «Toca el tambor con el pulso»). Las tres se capturaron en vivo del bosque local (`?demo=1&navidad=0`) a 390 × 844 y se pasaron a WebP con calidad 86.
+- **El libro del hero parece libro** (la dueña: «me gustaría que el libro se viera más como libro»). En `sitio/estilo.css`:
+  - `.e-libro` gira más (`rotateY(-30deg)`) y es más grueso: `.libro3d.e-libro { --grosor: clamp(22px, 2.2vw, 30px) }` (18 px en el celular). Va con las dos clases porque `.libro3d { --grosor: 16px }` está más abajo y le ganaba;
+  - `--contratapa: #56693f`: la contratapa y el lomo son verdes, como la portada (antes, marino);
+  - `<span class="lomo">` dentro del enlace (`index.html`) y la regla `.libro3d .lomo`: el lomo a la izquierda, con sombra redonda;
+  - el canto de las hojas (`.libro3d::before`) tiene sombra en los bordes.
+  - **Hojas blancas** (la dueña: «con ese verde pierde la forma de libro… hojas blancas»): en el libro de la portada, `.libro3d.e-libro::before` (el canto) es blanco con rayitas grises, y `.libro3d.e-libro::after` (la cara de atrás, que se asomaba verde a la derecha) es de papel. El lomo sigue verde.
+  - Los 7 libros del estante no cambian: no llevan `.lomo` y siguen con 16 px. Revisado a 320, 390, 1366 y 1920 px, sin scroll lateral.
+
 ## Los libros llevan a Amazon (16-dic-2026, pedido de la dueña; publicado)
 - Cada libro 3D de la portada (el del hero y los 7 del estante) y de Material es un enlace (`<a class="libro3d">`, ventana nueva) a su página de Amazon Kindle. El del hero y los de Material van con `tabindex="-1"` porque están en un bloque `aria-hidden`; los del estante llevan `aria-label` «Comprar el libro N en Amazon».
 - Enlaces: libro 1 `B0H67VFV38`, 2 `B0GX2YKKTY`, 3 `B0HQF3LR33`, 4 `B0HQFTZX8K`, 5 `B0HVQK4D7H`, 6 `B0HW9XRF9T` (`https://www.amazon.com/dp/<código>`); la serie `B0HQ1SMLFN`. **El libro 7 lleva a la serie** hasta que esté en Amazon. La dueña lo subió a KDP el 21-dic, pero ese día la tienda todavía no lo mostraba: cuando aparezca, cambiar su enlace en `index.html`.
