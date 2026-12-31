@@ -14,7 +14,7 @@
     precios: { mensual: '', anual: '' },   // pri_… de cada plan
     portal: ''                   // el enlace del portal del cliente de Paddle (Checkout → Customer portal)
   };
-  var VALOR = { mensual: 9.99, anual: 79.99 };
+  var VALOR = { mensual: 5.99, anual: 49.99 };
   var SISTEMA = 'https://script.google.com/macros/s/AKfycbyyS3H2cdaXUz9zj1oilSdmsrF6ANcy0zPkGD4NuZZNUMj7QdO8A29pioM-jYNlf7YL/exec';
   var BOSQUE = 'https://sprinkloud.github.io/sprinkloud/';
   var WA = 'https://wa.me/593987999154?text=';
